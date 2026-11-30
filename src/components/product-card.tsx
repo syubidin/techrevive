@@ -22,7 +22,7 @@ export function ProductCard({ product: p, locale, t, priority }: { product: Publ
         ) : (
           <div className="bg-grid muted absolute inset-0 grid place-items-center" aria-hidden><Icon name={categoryIcon(p.category?.slug ?? "")} size={40} /></div>
         )}
-        {p.grade && <div className="pointer-events-none absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3"><GradeBadge grade={p.grade} t={t} focusable={false} anchored className="pointer-events-auto shadow-sm" /></div>}
+        {p.grade && <GradeBadge grade={p.grade} t={t} focusable={false} className="absolute bottom-2 left-2 shadow-sm sm:bottom-3 sm:left-3" />}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:gap-2 sm:p-4">
         <p className="muted truncate text-xs font-semibold uppercase tracking-wide">{p.brand.name} · {t.condition[p.condition]}</p>

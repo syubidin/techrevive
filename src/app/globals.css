@@ -292,13 +292,8 @@ dialog.nav-search::backdrop { background: rgb(4 15 28 / .45); }
 @media (min-width: 640px) { .brand-tile { height: 5.5rem; width: 13rem; } }
 .brand-tile:hover, .brand-tile:focus-visible { transform: scale(1.05); }
 
-/* Tooltip badge (grade & status): hover/fokus, tanpa JS. Satu tooltip saja (tanpa atribut title). */
-.has-tip { position: relative; cursor: help; }
-.tip { pointer-events: none; position: absolute; left: 0; bottom: calc(100% + .4rem); z-index: 30; width: max-content; max-width: min(15rem, 70vw); padding: .5rem .65rem; border-radius: .6rem; background: var(--color-ink-900); color: #fff; font-size: .72rem; font-weight: 500; line-height: 1.4; white-space: normal; text-align: left; opacity: 0; visibility: hidden; transform: translateY(2px); transition: opacity .15s, transform .15s, visibility .15s; box-shadow: 0 8px 24px -8px rgb(0 0 0 / .4); }
-.has-tip:hover > .tip, .has-tip:focus > .tip { opacity: 1; visibility: visible; transform: none; }
-/* Di dalam kartu produk (overflow tersembunyi): lebih sempit agar tidak terpotong. Badge grade menempel ke area gambar. */
-.card .tip { max-width: 8.5rem; }
-.card .has-tip.tip-static { position: static; }
-.card .has-tip.tip-static > .tip { left: 0; right: 0; width: auto; max-width: none; }
-@media (prefers-color-scheme: dark) { .tip { background: var(--color-ink-100); color: var(--color-ink-950); } }
-@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+/* Tooltip badge (grade & status): dirender komponen Tip ke <body>, posisi fixed di atas badge. */
+.tip-pop { pointer-events: none; position: fixed; z-index: 70; width: max-content; max-width: 15rem; transform: translate(-50%, calc(-100% - .5rem)); padding: .5rem .7rem; border-radius: .6rem; background: var(--color-ink-900); color: #fff; font-size: .75rem; font-weight: 500; line-height: 1.4; text-align: left; box-shadow: 0 8px 24px -8px rgb(0 0 0 / .4); animation: tip-in .15s ease-out; }
+@keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-color-scheme: dark) { .tip-pop { background: var(--color-ink-100); color: var(--color-ink-950); } }
+@media (prefers-reduced-motion: reduce) { .tip-pop { animation: none; } }
