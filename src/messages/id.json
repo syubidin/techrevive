@@ -875,5 +875,11 @@
     "A": "Fisik sangat mulus (95–99%), nyaris tanpa bekas pakai, fungsi normal 100%, baterai min. 85%.",
     "B": "Bekas pakai ringan atau lecet halus, layar bersih, fungsi normal 100%, baterai min. 80%.",
     "C": "Bekas pakai terlihat (goresan atau penyok minor), fungsi utama normal 100%, lolos QC."
+  },
+  "availabilityTip": {
+    "CHECK": "Unit sudah di pusat TechRevive dan sedang dites (QC & verifikasi spek).",
+    "VERIFIED": "Lolos QC, spesifikasi terverifikasi, siap dipesan.",
+    "PREORDER": "Bisa dipesan lebih awal; estimasi tunggu diinfokan saat pesan.",
+    "SOLD_OUT": "Sudah terjual. Tanyakan unit serupa via WhatsApp."
   }
 }

@@ -9,8 +9,13 @@ const tone = {
   SOLD_OUT: "chip-tone-mute",
 } as const;
 
-/** Satu teks yang sama di mobile dan desktop: "Tersedia", "Check QC", "Pre-order", "Habis". */
-export function AvailabilityBadge({ product, t }: { product: Pick<PublicProduct, "availability" | "verifiedAt">; t: Messages; locale?: Locale }) {
+/** Satu teks yang sama di mobile dan desktop: "Tersedia", "Check QC", "Pre-order", "Habis". Tooltip menjelaskan artinya. */
+export function AvailabilityBadge({ product, t, focusable = true }: { product: Pick<PublicProduct, "availability" | "verifiedAt">; t: Messages; locale?: Locale; focusable?: boolean }) {
   const status = effectiveAvailability(product);
-  return <span className={`chip ${tone[status]}`}>{t.availabilityShort[status]}</span>;
+  return (
+    <span tabIndex={focusable ? 0 : undefined} className={`chip has-tip ${tone[status]}`}>
+      {t.availabilityShort[status]}
+      <span role="tooltip" className="tip">{t.availabilityTip[status]}</span>
+    </span>
+  );
 }

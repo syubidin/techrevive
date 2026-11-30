@@ -875,5 +875,11 @@
     "A": "Very clean body (95–99%), almost no signs of use, 100% working, battery at least 85%.",
     "B": "Light wear or fine scratches, clean screen, 100% working, battery at least 80%.",
     "C": "Visible wear (minor scratches or dents), core functions 100% working, passed QC."
+  },
+  "availabilityTip": {
+    "CHECK": "Already at TechRevive's center and being tested (QC & spec check).",
+    "VERIFIED": "Passed QC, specs verified, ready to order.",
+    "PREORDER": "Order early; the estimated wait is shared when you order.",
+    "SOLD_OUT": "Already sold. Ask about a similar unit on WhatsApp."
   }
 }
