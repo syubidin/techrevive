@@ -870,5 +870,10 @@
     },
     "empty": "Belum ada unit yang pas dengan jawaban Anda.",
     "emptyHint": "Coba longgarkan anggaran atau prioritas, atau tanya tim kami lewat WhatsApp."
+  },
+  "gradeTip": {
+    "A": "Fisik sangat mulus (95–99%), nyaris tanpa bekas pakai, fungsi normal 100%, baterai min. 85%.",
+    "B": "Bekas pakai ringan atau lecet halus, layar bersih, fungsi normal 100%, baterai min. 80%.",
+    "C": "Bekas pakai terlihat (goresan atau penyok minor), fungsi utama normal 100%, lolos QC."
   }
 }

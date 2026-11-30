@@ -870,5 +870,10 @@
     },
     "empty": "No unit matches your answers yet.",
     "emptyHint": "Try loosening the budget or priority, or ask our team on WhatsApp."
+  },
+  "gradeTip": {
+    "A": "Very clean body (95–99%), almost no signs of use, 100% working, battery at least 85%.",
+    "B": "Light wear or fine scratches, clean screen, 100% working, battery at least 80%.",
+    "C": "Visible wear (minor scratches or dents), core functions 100% working, passed QC."
   }
 }

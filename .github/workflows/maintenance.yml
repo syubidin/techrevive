@@ -1,5 +1,6 @@
 # Menjalankan pekerjaan terjadwal TechRevive tiap 10 menit (cadangan gratis bila hosting tidak punya cron).
-# Secrets repo: SITE_URL (mis. https://techrevive.id) dan CRON_SECRET (sama dengan di server).
+# Secrets repo: SITE_URL (alamat situs live, mis. https://techrevive.id, tanpa garis miring di akhir) dan CRON_SECRET
+# (sama persis dengan CRON_SECRET di server/Vercel).
 name: maintenance
 on:
   schedule:
@@ -10,7 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Panggil endpoint maintenance
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl --fail --silent --show-error --max-time 30 \
-            -X POST -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ secrets.SITE_URL }}/api/cron/maintenance"
+          if [ -z "$SITE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::error::Secret SITE_URL atau CRON_SECRET belum diisi (Settings > Secrets and variables > Actions)."; exit 1
+          fi
+          url="${SITE_URL%/}/api/cron/maintenance"
+          code=$(curl --silent --show-error --max-time 30 -o /tmp/out.txt -w "%{http_code}" \
+            -X POST -H "Authorization: Bearer $CRON_SECRET" "$url")
+          echo "HTTP $code"; cat /tmp/out.txt; echo
+          case "$code" in
+            2*) ;;
+            401) echo "::error::401: CRON_SECRET di GitHub berbeda dengan di server."; exit 1 ;;
+            404) echo "::error::404: alamat SITE_URL salah, atau deployment di alamat itu belum berisi /api/cron/maintenance (belum di-merge ke production?)."; exit 1 ;;
+            *) echo "::error::Gagal dengan status $code."; exit 1 ;;
+          esac
