@@ -100,9 +100,9 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
         </div>
       ) : (
         <>
-          <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label={t.compare.view}>
-            <Link href={base} aria-current={!onlyDiff ? "true" : undefined} className={`chip !min-h-9 ${!onlyDiff ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>{t.compare.showAll}</Link>
-            <Link href={`${base}&diff=1`} aria-current={onlyDiff ? "true" : undefined} className={`chip !min-h-9 ${onlyDiff ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>{t.compare.onlyDiff}</Link>
+          <nav className="tabs mt-6" aria-label={t.compare.view}>
+            <Link href={base} aria-current={!onlyDiff ? "page" : undefined} className="tab">{t.compare.showAll}</Link>
+            <Link href={`${base}&diff=1`} aria-current={onlyDiff ? "page" : undefined} className="tab">{t.compare.onlyDiff}</Link>
           </nav>
 
           <div className="card mt-4 overflow-x-auto">

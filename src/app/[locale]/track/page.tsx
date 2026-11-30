@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/config/site";
-import { waLink } from "@/lib/contact";
 import { getMessages } from "@/lib/i18n";
+import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { TrackForm } from "@/components/track-form";
 
@@ -18,7 +19,13 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageHero title={t.track.title} intro={t.track.intro} icon="package" />
-      <div className="container-x py-8 sm:py-10"><TrackForm locale={locale} t={t} waHref={waLink()} /></div>
+      <div className="container-x py-8 sm:py-10">
+        <p className="muted mb-6 flex max-w-2xl items-start gap-2 text-sm leading-relaxed">
+          <Icon name="shield-check" size={18} className="mt-0.5 shrink-0" />
+          <span>{t.track.policyNote}{" "}<Link href={`/${locale}/policy#returns`} className="font-semibold text-[var(--color-brand-600)] underline-offset-4 hover:underline dark:text-[var(--color-brand-300)]">{t.track.policyLink}</Link></span>
+        </p>
+        <TrackForm locale={locale} t={t} contactHref={`/${locale}/contact`} />
+      </div>
     </>
   );
 }

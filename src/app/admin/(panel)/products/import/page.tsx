@@ -13,9 +13,9 @@ export default async function ImportPage() {
       <div><BackLink href="/admin/products">Produk</BackLink><h1 className="mt-1 text-2xl font-extrabold tracking-tight">Impor produk dari CSV / Excel</h1></div>
 
       <ol className="card grid gap-4 p-5 text-sm sm:grid-cols-3">
-        <li className="space-y-1"><span className="chip">1</span><p className="font-semibold">Unduh template</p><p className="muted">Isi satu produk per baris. Hapus 2 baris contoh.</p></li>
-        <li className="space-y-1"><span className="chip">2</span><p className="font-semibold">Isi data</p><p className="muted">Kolom bertanda wajib: nama_id, kategori, merk, harga_modal. Sisanya boleh kosong.</p></li>
-        <li className="space-y-1"><span className="chip">3</span><p className="font-semibold">Unggah</p><p className="muted">Maks. {MAX_ROWS} produk. Jika ada yang salah, tidak ada yang disimpan.</p></li>
+        <li className="space-y-1"><span className="muted font-extrabold">1.</span><p className="font-semibold">Unduh template</p><p className="muted">Isi satu produk per baris. Hapus 2 baris contoh.</p></li>
+        <li className="space-y-1"><span className="muted font-extrabold">2.</span><p className="font-semibold">Isi data</p><p className="muted">Kolom bertanda wajib: nama_id, kategori, merk, harga_modal. Sisanya boleh kosong.</p></li>
+        <li className="space-y-1"><span className="muted font-extrabold">3.</span><p className="font-semibold">Unggah</p><p className="muted">Maks. {MAX_ROWS} produk. Jika ada yang salah, tidak ada yang disimpan.</p></li>
       </ol>
 
       <div className="flex flex-wrap gap-2">

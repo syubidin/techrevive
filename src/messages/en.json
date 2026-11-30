@@ -14,11 +14,8 @@
     "about": "About Us"
   },
   "hero": {
-    "badge": "Second-hand premium & customizable",
     "title": "Curated tech, honestly graded.",
     "subtitle": "Upgrade your devices with quality laptops, smartphones and gadgets, new to refurbished, to fit your needs and budget. Transparent product info, easy ordering on WhatsApp.",
-    "browse": "Browse Catalog",
-    "how": "How to Order",
     "searchPlaceholder": "Search laptops, phones or brands…",
     "search": "Search",
     "chips": [
@@ -26,10 +23,7 @@
       "Replies within 15 min",
       "Jabodetabek delivery"
     ],
-    "floatA": "Grade A",
-    "floatAd": "Mint units, real photos",
-    "floatB": "Manually checked",
-    "floatBd": "QC-checked by our team"
+    "browse": "Browse catalog"
   },
   "home": {
     "featured": "Latest Picks",
@@ -38,34 +32,37 @@
     "why": [
       {
         "t": "Honest grading",
-        "d": "Every unit gets an A/B/C grade with real photos and battery health where applicable."
+        "d": "Every unit gets an A/B/C grade with real photos and battery health where applicable.",
+        "s": "A/B/C, real unit photos"
       },
       {
         "t": "QC-checked & warrantied",
-        "d": "Every unit is inspected by us before it is sold and covered by a full 1-month warranty. Condition and grade are disclosed honestly from the start."
+        "d": "Every unit is inspected by us before it is sold and covered by a full 1-month warranty. Condition and grade are disclosed honestly from the start.",
+        "s": "QC + 1-month warranty"
       },
       {
         "t": "Real people",
-        "d": "Order through WhatsApp and get answers from our team, not a chatbot."
+        "d": "Order through WhatsApp and get answers from our team, not a chatbot.",
+        "s": "Real team, not a bot"
       }
     ],
     "stepsTitle": "How to order",
     "steps": [
       {
-        "t": "Pick a product",
+        "t": "Pick a unit",
         "d": "Use spec, brand and feature filters to match your needs."
       },
       {
-        "t": "Choose & order",
-        "d": "Enter your name and WhatsApp number; the message is pre-filled."
+        "t": "Confirm on WhatsApp",
+        "d": "Enter your name and WhatsApp number. Price & stock are locked for 24 hours."
       },
       {
-        "t": "We confirm",
-        "d": "We confirm the unit's QC result, the final price and the delivery schedule."
+        "t": "Pay to the official account",
+        "d": "Transfer to TechRevive's official account within 24 hours."
       },
       {
-        "t": "Pay & receive",
-        "d": "Pay once the unit is confirmed ready. Delivery within Greater Jakarta."
+        "t": "Final check & ship",
+        "d": "Once payment is confirmed: final check, safe packing, then shipping."
       }
     ],
     "brandsTitle": "Brands we carry",
@@ -95,8 +92,7 @@
     "faqAll": "See all FAQs",
     "ctaTitle": "Can't find what you need?",
     "ctaDesc": "Tell us your needs and budget. Our team will find a matching unit and prepare it for you.",
-    "ctaButton": "Ask on WhatsApp",
-    "ctaWaText": "Hi TechRevive, I'm looking for a device with these needs: ",
+    "ctaButton": "Contact us",
     "whyIcons": [
       "badge-check",
       "shield-check",
@@ -109,7 +105,6 @@
       "truck"
     ],
     "compare": {
-      "chip": "Featured tool",
       "title": "Compare before you decide",
       "sub": "Torn between two or three units? Put them side by side and see the differences on one screen.",
       "points": [
@@ -163,12 +158,17 @@
           "best": 0
         }
       ],
-      "note": "Sample layout for illustration only, not units for sale."
-    }
+      "note": "Sample layout for illustration only, not units for sale.",
+      "howTitle": "Tap this icon",
+      "howDesc": "at the top right of a product card to add the unit to your comparison (max 4), then open the Compare page."
+    },
+    "prev": "Previous",
+    "next": "Next",
+    "stepNext": "Next step",
+    "stepAgain": "Start over"
   },
   "catalog": {
     "title": "Catalog",
-    "searchPlaceholder": "Search product, brand or SKU…",
     "results": "{n} products",
     "empty": "No matching products. Try removing some filters.",
     "reset": "Reset",
@@ -196,11 +196,30 @@
     "showResults": "Show results",
     "closeFilters": "Close filters",
     "sortLabel": "Sort by",
-    "searchLabel": "Search products",
     "searching": "Results for",
     "filtersCount": "Filters ({n})",
     "sortRelevance": "Best match",
-    "compareTip": "Tip: tap the compare icon on a product card to see 2 to 4 units side by side."
+    "compareTip": "Tip: tap the compare icon on a product card to see 2 to 4 units side by side.",
+    "legendTitle": "What the status means",
+    "legend": [
+      {
+        "k": "Available",
+        "v": "passed QC, ready to order"
+      },
+      {
+        "k": "QC Check",
+        "v": "at our center, being tested"
+      },
+      {
+        "k": "Pre-order",
+        "v": "can be ordered early"
+      },
+      {
+        "k": "Sold out",
+        "v": "sold, ask for a similar unit"
+      }
+    ],
+    "legendMore": "Details"
   },
   "product": {
     "specs": "Specifications",
@@ -223,9 +242,11 @@
     "gallery": "Photo gallery",
     "image": "Photo {n}",
     "from": "Price",
-    "askWa": "Ask on WhatsApp",
+    "askWa": "Ask about this unit",
     "askWaText": "Hi TechRevive, I'm interested in {name} ({sku}).",
-    "priceNote": "Final price is locked for 24 hours after confirmation."
+    "priceNote": "Final price is locked for 24 hours after confirmation.",
+    "askSimilar": "Ask similar unit",
+    "askSimilarText": "Hi TechRevive, {name} ({sku}) is sold out. Do you have a similar unit?"
   },
   "availability": {
     "CHECK": "QC Check",
@@ -253,7 +274,11 @@
     "area": "Delivery area",
     "areaPlaceholder": "Select area",
     "note": "Variant / notes (optional)",
-    "submit": "Continue to WhatsApp"
+    "submit": "Continue to WhatsApp",
+    "consent": "By continuing to WhatsApp, you agree to TechRevive's {link}.",
+    "consentLink": "Policies",
+    "errName": "Please enter your name (at least 2 characters).",
+    "errPhone": "Please enter a valid WhatsApp number. Example: 0812-3456-7890."
   },
   "errors": {
     "INVALID_PHONE": "Invalid WhatsApp number. Example: 0812-3456-7890.",
@@ -273,26 +298,130 @@
   },
   "policy": {
     "title": "Policies",
+    "toc": "On this page",
     "sections": [
       {
-        "t": "Warranty & servicing",
-        "d": "Every unit has a full warranty for 1 month from delivery. If something goes wrong, contact us on WhatsApp: our team can pick up the unit and deliver it back. After the warranty period, servicing continues for a fee, and we tell you the cost before any work starts. You can file a claim directly on the Track Order page with your order code and WhatsApp number."
-      },
-      {
+        "id": "status",
         "t": "Unit status & pricing",
-        "d": "'QC Check' means the unit is going through, or about to go through, our quality check before it is ready to ship. 'Available' means it has passed QC and is ready. The final price and schedule are confirmed over WhatsApp and then locked for 24 hours. Payment is only requested once the unit is confirmed ready."
+        "d": "The status shown in the catalog tells you where a unit is in our process.",
+        "items": [
+          {
+            "k": "QC Check",
+            "v": "The unit has arrived from the supplier at our center and is going through a full quality check (QC) and spec verification before it is opened for purchase."
+          },
+          {
+            "k": "Available",
+            "v": "The unit has passed QC, its specs are verified, and it is ready to order and processed right after payment is confirmed."
+          },
+          {
+            "k": "Pre-order",
+            "v": "The unit is in our next preparation batch and can be ordered early. The estimated wait is shared when you order."
+          },
+          {
+            "k": "Sold out",
+            "v": "The unit has been sold. You can still message us on WhatsApp to ask about a similar unit."
+          },
+          {
+            "k": "Price & stock lock",
+            "v": "The unit's price and availability are locked for 24 hours from the moment the order is confirmed on WhatsApp."
+          }
+        ],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
       },
       {
-        "t": "Payment",
-        "d": "Bank transfer, virtual account or QRIS. Payment details are sent after you approve the quote."
+        "id": "payment",
+        "t": "Ordering & payment",
+        "d": "Transaction flow: the order is handled on TechRevive's official WhatsApp, then the buyer pays in full within 24 hours. Once payment is confirmed, the unit goes through a final check and packing before it ships. Pay by bank transfer, virtual account or QRIS.",
+        "items": [],
+        "warnT": "Account safety warning",
+        "warn": "Payment is valid only if transferred to TechRevive's official account, as shared through the official contacts on this website. Beware of scams using TechRevive's name on WhatsApp. We are not responsible for payments sent to any other account.",
+        "listT": "",
+        "list": []
       },
       {
+        "id": "delivery",
         "t": "Delivery",
-        "d": "Items are shipped to us first for inspection. They are then delivered by our own team or sent via courier, depending on your address and what we agree at confirmation. Service area: Greater Jakarta. Estimates and delivery fees are given at confirmation."
+        "d": "We deliver with TechRevive's own courier within the Jabodetabek areas we cover, or with third-party couriers. Fees and estimates are shared at confirmation.",
+        "items": [],
+        "warnT": "Insurance & wooden packing (mandatory)",
+        "warn": "Shipments by third-party couriers must use shipping insurance and wooden packing. Loss or damage caused by the courier's fault after the tracking number is issued is handled through the courier's insurance claim.",
+        "listT": "",
+        "list": []
       },
       {
+        "id": "warranty",
+        "t": "Warranty & servicing",
+        "d": "Full functional warranty for 1 month from delivery, covering internal functional faults that are not user-caused. Pick-up & delivery is available in covered areas, and paid servicing continues after the warranty ends (we tell you the cost before any work). File a claim on the Track Order page with your order code and WhatsApp number.",
+        "items": [],
+        "warnT": "",
+        "warn": "",
+        "listT": "The warranty is void if:",
+        "list": [
+          "The TechRevive warranty seal is broken, torn or missing.",
+          "Damage from liquid, excessive moisture or corrosion.",
+          "Physical damage from user negligence (drops, cracked screen, dents or pressure).",
+          "Operating system modification (jailbreak, root or custom ROM).",
+          "The unit was opened or repaired by anyone other than a TechRevive technician."
+        ]
+      },
+      {
+        "id": "returns",
+        "t": "Returns & refunds",
+        "d": "To keep claims quick to process, every complaint follows these rules.",
+        "items": [
+          {
+            "k": "Unboxing video (required)",
+            "v": "Complaints about physical condition, completeness or spec mismatch must include an unedited unboxing video, from the package still tightly sealed until the unit is powered on and checked. Complaints without an unboxing video cannot be processed."
+          },
+          {
+            "k": "Reporting window",
+            "v": "Report a complaint within 1x24 hours after the delivery status says the package was received."
+          },
+          {
+            "k": "Resolution",
+            "v": "If the claim is approved, we first offer a replacement unit of equal spec and grade. A full refund is given if no replacement stock is available."
+          }
+        ],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
+      },
+      {
+        "id": "grading",
+        "t": "Grading standards",
+        "d": "Objective standards so our grading and the buyer's expectations never differ.",
+        "items": [
+          {
+            "k": "Grade A (Like New)",
+            "v": "Very clean body (95–99%), almost no signs of use, all functions 100% normal, battery health at least 85% (or as stated on the product card)."
+          },
+          {
+            "k": "Grade B (Good)",
+            "v": "Light signs of use or fine scratches on the body or bezel, clean screen with no shadow/burn-in, all functions 100% normal, battery health at least 80%."
+          },
+          {
+            "k": "Grade C (Fair / Budget)",
+            "v": "Clearly visible wear (minor scratches or dents on the body), but all core functions 100% normal and the unit passed TechRevive QC."
+          }
+        ],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
+      },
+      {
+        "id": "privacy",
         "t": "Privacy",
-        "d": "Your name and WhatsApp number are used only to process your request and are not shared with third parties."
+        "d": "Your name and WhatsApp number are used only to process your request and are not shared with third parties.",
+        "items": [],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
       }
     ]
   },
@@ -311,7 +440,8 @@
     "back": "Back",
     "home": "Home",
     "viewAll": "View all",
-    "learnMore": "Learn more"
+    "learnMore": "Learn more",
+    "contactUs": "Contact us"
   },
   "availabilityShort": {
     "CHECK": "QC Check",
@@ -321,33 +451,28 @@
   },
   "howPage": {
     "title": "How to Order",
-    "intro": "Shopping at TechRevive is assisted by our team on WhatsApp. There is no cart or upfront payment: you pay only after the unit is confirmed ready.",
+    "intro": "Shopping at TechRevive is assisted by our team on WhatsApp. There is no cart or upfront payment: the order is confirmed on WhatsApp first, then you pay to TechRevive's official account.",
     "steps": [
       {
-        "t": "Pick a product",
+        "t": "Pick a unit",
         "d": "Browse the catalog and use spec, brand and feature filters to match your needs."
       },
       {
-        "t": "Send a request",
-        "d": "Click Order Now, then enter your name, WhatsApp number and area. WhatsApp opens with a prefilled message."
+        "t": "Confirm on WhatsApp",
+        "d": "Click Order Now, then enter your name, WhatsApp number and area. Our team confirms the unit, final price and delivery schedule. Price & stock are locked for 24 hours."
       },
       {
-        "t": "We confirm",
-        "d": "Our team confirms the unit's QC result, the final price and the delivery schedule. The price is locked for 24 hours."
+        "t": "Pay to the official account",
+        "d": "Pay to TechRevive's official account within 24 hours. Bank transfer, virtual account or QRIS."
       },
       {
-        "t": "Pay once the unit is ready",
-        "d": "Bank transfer, virtual account or QRIS. The unit is shipped to us first for inspection."
-      },
-      {
-        "t": "Delivery",
-        "d": "Delivered by our team or by courier within Jabodetabek. You receive an invoice as proof of purchase."
+        "t": "Final check, packing & shipping",
+        "d": "Once payment is confirmed, the unit goes through a final check and safe packing, then ships to your address with an invoice."
       }
     ],
     "stepIcons": [
       "search",
       "message-circle",
-      "clock",
       "wallet",
       "truck"
     ],
@@ -357,15 +482,17 @@
       "Virtual account",
       "QRIS"
     ],
-    "payNote": "Payment details are sent after you accept the quote. We never ask for payment before the unit is confirmed ready.",
+    "payNote": "Payment details are sent once the order is confirmed. Pay only to the official account in TechRevive's name.",
     "deliveryTitle": "Delivery",
     "delivery": [
-      "Hand-delivered by the TechRevive team, or",
-      "Shipped by courier with a tracking number",
-      "Service area: Jabodetabek. Delivery fee is calculated at confirmation."
+      "Delivered by TechRevive's own courier (covered Jabodetabek areas), or",
+      "Shipped by a third-party courier with a tracking number; insurance and wooden packing are mandatory",
+      "Delivery fee is calculated at confirmation."
     ],
     "cta": "Start shopping",
-    "trackCta": "Already ordered? Track your order"
+    "trackCta": "Already ordered? Track your order",
+    "payLink": "View full payment terms →",
+    "deliveryLink": "View full shipping & insurance terms →"
   },
   "faqPage": {
     "title": "FAQ",
@@ -375,66 +502,92 @@
     "items": [
       {
         "q": "Is there a warranty?",
-        "a": "Yes. Every unit has a full 1-month warranty from delivery. If something goes wrong, our team can pick up the unit and deliver it back. After the warranty ends, servicing is still available for a fee, and we tell you the cost before any work starts. You can file a claim directly on the Track Order page with your order code and WhatsApp number."
+        "a": "Yes. Every unit has a full functional warranty for 1 month from delivery (internal functional faults that are not user-caused). It does not apply if the seal is broken, the unit has liquid damage, physical damage from negligence, a jailbreak/root, or was opened by someone else. File claims on the Track Order page.",
+        "href": "/policy#warranty"
       },
       {
         "q": "How do I order?",
-        "a": "Pick a product and click Order Now. Enter your name, WhatsApp number and delivery area. You will be taken to WhatsApp with a prefilled message and our team continues the confirmation."
+        "a": "Pick a product and click Order Now. Enter your name, WhatsApp number and delivery area. You will be taken to WhatsApp with a prefilled message and our team continues the confirmation.",
+        "href": ""
       },
       {
         "q": "What does 'QC Check' mean?",
-        "a": "These units are going through, or about to go through, our quality check before they are ready to ship. 'Available' means the unit has passed QC and is ready. We never write 'Available' until it is certain."
+        "a": "These units have already arrived at TechRevive's center and are being tested (QC and spec verification). 'Available' means the unit has passed QC and is ready to order.",
+        "href": "/policy#status"
+      },
+      {
+        "q": "What do the catalog badges (Available, QC Check, Pre-Order, Sold Out) mean?",
+        "a": "Available: passed QC, ready to order. QC Check: already at our center and being tested. Pre-order: can be ordered early with an estimated wait. Sold out: already sold, but you can ask about a similar unit on WhatsApp.",
+        "href": "/policy#status"
       },
       {
         "q": "How long is the price locked?",
-        "a": "Once we send the final price it is locked for 24 hours. After that the quote expires and the price may change."
+        "a": "The price and stock are locked for 24 hours from the moment the order is confirmed on WhatsApp. Full payment must arrive within that window; after that the quote expires and the price may change.",
+        "href": "/policy#status"
       },
       {
         "q": "Which payment methods do you accept?",
-        "a": "Bank transfer, virtual account and QRIS. Payment is requested only after the unit is confirmed ready and you accept the quote."
+        "a": "Bank transfer, virtual account and QRIS, only to the official account in TechRevive's name. Payment is requested after the order is confirmed on WhatsApp; the unit then goes through a final check and packing.",
+        "href": "/policy#payment"
       },
       {
         "q": "How does delivery work and what does it cost?",
-        "a": "We serve Jabodetabek. Items are hand-delivered by our team or sent by courier as agreed. The fee and estimate are shared at confirmation."
+        "a": "We serve Jabodetabek with our own courier, or third-party couriers with mandatory insurance and wooden packing. Fees and estimates are shared at confirmation.",
+        "href": "/policy#delivery"
       },
       {
         "q": "What do Grade A, B and C mean?",
-        "a": "Grade A: mint. Grade B: normal wear with light scratches. Grade C: visible cosmetic flaws but works normally. Battery health is listed where applicable."
+        "a": "Grade A: mint. Grade B: normal wear with light scratches. Grade C: visible cosmetic flaws but works normally. Battery health is listed where applicable.",
+        "href": "/policy#grading"
       },
       {
         "q": "How can I track my order?",
-        "a": "Open the Track Order page and enter your inquiry code (starting with TR-) and the WhatsApp number you used to order."
+        "a": "Open the Track Order page and enter your inquiry code (starting with TR-) and the WhatsApp number you used to order.",
+        "href": ""
       },
       {
         "q": "How is my data used?",
-        "a": "Your name and WhatsApp number are used only to process your request and are never shared with third parties."
+        "a": "Your name and WhatsApp number are used only to process your request and are never shared with third parties.",
+        "href": "/policy#privacy"
       }
-    ]
+    ],
+    "more": "Read full policy →"
   },
   "contactPage": {
-    "title": "Contact Us",
-    "intro": "The fastest way to reach us is WhatsApp. You talk to our team, not a chatbot.",
-    "waTitle": "WhatsApp",
-    "waDesc": "Ask about units, price, warranty or condition.",
+    "title": "Contact us",
+    "intro": "Send us an email, or chat with us on WhatsApp. You talk to our team, not a chatbot.",
+    "waTitle": "Prefer to chat?",
+    "waDesc": "Ask about units, prices, warranty or condition. We reply within 15 minutes during business hours.",
     "waButton": "Chat on WhatsApp",
     "waText": "Hi TechRevive, I have a question.",
+    "phoneTitle": "Phone",
     "hoursTitle": "Business hours",
     "areaTitle": "Service area",
-    "areaDesc": "Jabodetabek (hand-delivered by our team or by courier).",
+    "areaDesc": "Greater Jakarta (delivered by our team or by courier).",
     "responseTitle": "Response time",
     "responseDesc": "Within 15 minutes during business hours.",
     "socialTitle": "Social media",
     "noSocial": "Coming soon.",
-    "formTitle": "Write a message",
-    "formDesc": "Your message opens in WhatsApp, ready to send.",
-    "name": "Name (optional)",
+    "formTitle": "Send us an email",
+    "formDesc": "Fill in this form and we will reply to your email.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number (optional)",
     "message": "Message",
-    "placeholder": "Example: I need a laptop for university, budget around IDR 6 million.",
-    "send": "Send via WhatsApp",
-    "empty": "Please write your message first.",
-    "hello": "Hi TechRevive, I'm {name}.",
-    "helloAnon": "Hi TechRevive.",
-    "count": "{n}/500"
+    "placeholder": "Example: I need a laptop for college, budget around IDR 6 million.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "count": "{n}/1000",
+    "sentTitle": "Message sent",
+    "sentDesc": "Thank you. We will reply to your email as soon as we can during business hours.",
+    "sendAnother": "Send another message",
+    "errName": "Enter your name (at least 2 letters).",
+    "errEmail": "Enter a valid email address.",
+    "errMessage": "Message must be at least 10 characters.",
+    "errRate": "Too many messages. Try again later, or chat on WhatsApp.",
+    "errUnavailable": "The email form is unavailable right now. Please chat on WhatsApp.",
+    "errGeneric": "Message not sent. Try again, or chat on WhatsApp.",
+    "qcDesc": "QC Center & Operations: Bekasi / Greater Jakarta area"
   },
   "track": {
     "title": "Track Order",
@@ -558,7 +711,9 @@
         "limit": "The claim limit for this order has been reached. Please contact us on WhatsApp.",
         "notStarted": "The warranty has not started yet."
       }
-    }
+    },
+    "policyNote": "Make sure your warranty seal is intact and prepare an unedited unboxing video.",
+    "policyLink": "Read our full Warranty & Return Policy →"
   },
   "aboutPage": {
     "title": "About TechRevive",
@@ -588,26 +743,26 @@
       },
       {
         "t": "Transparent pricing",
-        "d": "Clear prices, and quotes stay locked for their validity period, with no hidden fees."
+        "d": "The catalog price is the unit price. Shipping and insurance (if any), plus any adjustment or negotiated discount, are stated before you pay. The final total is locked for 24 hours and itemized on the invoice, with no hidden fees."
       }
     ],
     "processTitle": "How we work",
     "process": [
       {
-        "t": "Pick a unit",
-        "d": "Browse the catalog with spec filters, then send an inquiry."
+        "t": "Unit arrives & QC",
+        "d": "The unit arrives from the supplier and immediately goes through QC and spec verification by our team (QC Check) before it becomes Available."
       },
       {
-        "t": "We confirm",
-        "d": "Our team replies on WhatsApp, checks the unit and sends a quote."
+        "t": "Order on WhatsApp",
+        "d": "You pick a unit in the catalog and confirm the order on WhatsApp. Price & stock are locked for 24 hours."
       },
       {
-        "t": "Pay and we prepare",
-        "d": "After payment the unit goes through Check QC and is packed."
+        "t": "Pay to the official account",
+        "d": "Payment is made to TechRevive's official account."
       },
       {
-        "t": "Delivered to you",
-        "d": "Delivered by our team or by courier. Follow it on Track Order."
+        "t": "Final check & ship",
+        "d": "Once payment is confirmed, the unit goes through a final check and safe packing before shipping to your address."
       }
     ],
     "ctaTitle": "Ready to upgrade?",
@@ -625,7 +780,8 @@
       "linkedin": "LinkedIn",
       "photoAlt": "Photo of Muhammad Fajri Ramadhan, founder of TechRevive",
       "instagram": "Instagram"
-    }
+    },
+    "location": "QC Center & Operations: Bekasi / Greater Jakarta area"
   },
   "meta": {
     "homeTitle": "TechRevive: Quality Laptops, Smartphones & Gadgets, New to Refurbished",

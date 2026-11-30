@@ -133,9 +133,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .menu-link { display: flex; min-height: 3rem; align-items: center; gap: .75rem; border-radius: .75rem; padding: 0 .75rem; font-weight: 500; transition: background-color .2s ease, color .2s ease; }
 .menu-link:hover { background: var(--color-ink-100); }
 .menu-link .menu-icon { color: var(--muted); }
-.menu-link[data-active="true"] { background: color-mix(in srgb, var(--color-brand-500) 12%, transparent); color: var(--color-brand-600); font-weight: 700; box-shadow: inset 3px 0 0 var(--color-brand-500); }
-.menu-link[data-active="true"] .menu-icon { color: var(--color-brand-500); }
-@media (prefers-color-scheme: dark) { .menu-link:hover { background: var(--color-ink-800); } .menu-link[data-active="true"] { color: var(--color-brand-300); } }
+.menu-link[data-active="true"] { background: var(--color-ink-100); color: var(--fg); font-weight: 700; }
+.menu-link[data-active="true"] .menu-icon { color: var(--fg); }
+@media (prefers-color-scheme: dark) { .menu-link:hover { background: var(--color-ink-800); } .menu-link[data-active="true"] { background: var(--color-ink-800); } }
 @media (prefers-reduced-motion: reduce) { .nav-link, .nav-link::after, .menu-link { transition: none; } }
 .footer-social { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
 .footer-social:hover { transform: translateY(-3px); }
@@ -154,13 +154,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
 }
 @media (prefers-reduced-motion: reduce) { .finder, .finder-step { animation: none; } }
 .dialog::backdrop { background: rgb(8 32 58 / .55); backdrop-filter: blur(2px); animation: fade-in .18s ease-out; }
-.brand-tile { display: flex; height: 5rem; width: 9.5rem; flex-shrink: 0; align-items: center; justify-content: center; transition: transform .2s ease; }
-@media (min-width: 640px) { .brand-tile { height: 6.5rem; width: 13rem; } }
-.brand-tile:hover, .brand-tile:focus-visible { transform: scale(1.06); }
 .brand-tile:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 4px; border-radius: .5rem; }
 .brand-logo { height: 100%; width: 100%; object-fit: contain; filter: grayscale(1); opacity: .65; transition: filter .25s ease, opacity .25s ease; }
-.brand-name { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; color: var(--muted); transition: color .25s ease; text-align: center; line-height: 1.1; }
-@media (min-width: 640px) { .brand-name { font-size: 1.6rem; } }
+.brand-name { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; color: var(--muted); transition: color .25s ease; text-align: center; line-height: 1.1; }
+@media (min-width: 640px) { .brand-name { font-size: 1.2rem; } }
 .brand-tile:hover .brand-logo, .brand-tile:focus-visible .brand-logo { filter: none; opacity: 1; }
 .brand-tile:hover .brand-name, .brand-tile:focus-visible .brand-name { color: var(--fg); }
 @media (prefers-color-scheme: dark) { .brand-logo { filter: grayscale(1) brightness(1.7); } .brand-tile:hover .brand-logo, .brand-tile:focus-visible .brand-logo { filter: none; } }
@@ -207,18 +204,22 @@ img { pointer-events: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Cetak: sembunyikan navigasi/tombol, kertas putih, tanpa bayangan. */
+/* Cetak / PDF. margin halaman 0 membuang header dan footer bawaan browser (URL, tanggal, nomor halaman, karena
+   semuanya digambar di area margin); jarak tepi kertas diberikan oleh padding wadah dokumen (.print-sheet). */
+@page { size: A4; margin: 0; }
 @media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-print { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   main { padding: 0 !important; }
-  .card { background: #fff !important; color: #000 !important; box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
-  .muted { color: #444 !important; }
-  @page { margin: 14mm; }
+  body > :not(main):not(.admin-shell) { display: none !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+  .print-sheet { padding: 14mm; }
 }
+/* Dokumen kertas: selalu terang (putih, tinta biru tua) di layar maupun cetak, apa pun tema perangkat. */
+.paper { --bg: #fff; --fg: #08233c; --card: #fff; --line: #e3e9f0; --muted: #4a6785; background: #fff; color: #08233c; color-scheme: light; }
 .print-only { display: none; }
 @media print { .print-only { display: block; } }
-@media print { body > header, body > footer { display: none !important; } }
 
 @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -240,3 +241,53 @@ html { scroll-padding-top: 5rem; }
   .win-tag { background: rgb(74 222 128 / .18); color: #86efac; }
   .win-tag-top { background: #22c55e; color: #052e16; }
 }
+
+/* Panel pencarian navbar: menempel di atas layar, saran hasil terbuka ke bawah. */
+dialog.nav-search { position: fixed; inset: 0 0 auto 0; margin: 0; width: 100%; max-width: none; border: 0; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0; overflow: visible; box-shadow: 0 18px 40px -20px rgb(8 35 60 / .45); animation: nav-search-in .22s var(--ease-out-expo); }
+dialog.nav-search::backdrop { background: rgb(4 15 28 / .45); }
+@keyframes nav-search-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { dialog.nav-search { animation: none; } }
+
+/* Accordion FAQ: tinggi panel dianimasikan lewat baris grid (0fr -> 1fr), tanpa mengukur tinggi dengan JS. */
+.acc-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s var(--ease-out-expo), opacity .25s ease; }
+.acc-panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.steps-fill { transition: width .45s var(--ease-out-expo); }
+.step-panel { animation: step-in .35s var(--ease-out-expo); }
+@keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.carousel { scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .acc-panel, .steps-fill { transition: none; } .step-panel { animation: none; } .carousel { scroll-behavior: auto; } }
+
+/* Tab teks bergaris bawah: pengganti chip untuk filter/navigasi. Aktif = aria-current atau .tab-on. */
+.tabs { display: flex; gap: 1.25rem; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { display: inline-flex; flex-shrink: 0; align-items: center; gap: .4rem; min-height: 2.75rem; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: .875rem; font-weight: 600; white-space: nowrap; color: var(--muted); transition: color .15s, border-color .15s; }
+.tab:hover { color: var(--fg); }
+.tab[aria-current], .tab-on { border-bottom-color: var(--color-brand-600); color: var(--fg); }
+
+/* Grade A/B/C: tiga warna berbeda tapi tenang (hijau, biru merek, kuning tua). --g dipakai badge, ubin huruf, dan meter. */
+[data-grade="A"] { --g: #059669; }
+[data-grade="B"] { --g: var(--color-brand-600); }
+[data-grade="C"] { --g: #b45309; }
+@media (prefers-color-scheme: dark) { [data-grade="A"] { --g: #34d399; } [data-grade="B"] { --g: var(--color-brand-300); } [data-grade="C"] { --g: #fbbf24; } }
+.grade-badge { display: inline-flex; align-items: center; gap: .35rem; border-radius: .5rem; border: 1px solid color-mix(in srgb, var(--g) 35%, transparent); background: color-mix(in srgb, var(--g) 10%, var(--card)); padding: .15rem .5rem .15rem .15rem; font-size: .72rem; font-weight: 700; color: var(--g); white-space: nowrap; }
+.grade-badge > b { display: grid; place-items: center; height: 1.2rem; width: 1.2rem; border-radius: .35rem; background: var(--g); color: #fff; font-size: .72rem; font-weight: 800; line-height: 1; }
+@media (prefers-color-scheme: dark) { .grade-badge > b { color: var(--color-ink-950); } }
+.grade-tile { display: grid; place-items: center; height: 3rem; width: 3rem; flex-shrink: 0; border-radius: .85rem; background: color-mix(in srgb, var(--g) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g) 35%, transparent); color: var(--g); font-size: 1.35rem; font-weight: 800; }
+
+/* Chip filter aktif di katalog */
+.chip-filter { min-height: 2.25rem; gap: .4rem; background: var(--card); font-size: .8rem; transition: border-color .15s, color .15s; }
+.chip-filter:hover { border-color: var(--color-danger-600); color: var(--color-danger-600); }
+
+/* Cincin denyut penanda ikon bandingkan (mati bila "kurangi gerakan") */
+.ping-ring { position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--color-brand-500); animation: ping-ring 1.8s ease-out infinite; }
+@keyframes ping-ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ping-ring { animation: none; opacity: .5; } }
+
+.btn-brand { background: var(--color-brand-500); color: var(--color-ink-950); }
+.btn-brand:hover { background: var(--color-brand-300); }
+
+/* Marquee merk: ubin kartu bergaris tipis, logo abu-abu yang berwarna saat disentuh */
+.brand-tile { display: flex; height: 4.25rem; width: 9.5rem; flex-shrink: 0; align-items: center; justify-content: center; padding: 0; transition: transform .2s ease; }
+@media (min-width: 640px) { .brand-tile { height: 5.5rem; width: 13rem; } }
+.brand-tile:hover, .brand-tile:focus-visible { transform: scale(1.05); }

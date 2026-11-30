@@ -29,3 +29,14 @@ export const inquirySchema = z.object({
     .optional(),
 });
 
+
+export const contactSchema = z.object({
+  name: z.string().trim().min(2).max(60),
+  email: z.string().trim().toLowerCase().email().max(120),
+  phone: z.string().trim().max(25).optional(),
+  message: z.string().trim().min(10).max(1000),
+  locale: z.enum(["id", "en"]).default("id"),
+  turnstileToken: z.string().max(2048).optional(),
+  /** Honeypot: harus kosong. */
+  website: z.string().max(200).optional(),
+});

@@ -2,6 +2,7 @@ import { idr, requirePermission, fmtDateTime } from "@/lib/admin";
 import { fetchReportOrders } from "@/lib/report-query";
 import { buildReport, defaultRange, parseRange } from "@/lib/reports";
 import { PrintButton } from "./print-button";
+import { ReportSheet } from "./report-sheet";
 
 export const metadata = { title: "Laporan penjualan" };
 
@@ -19,7 +20,8 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const maxDay = Math.max(1, ...(report?.byDay.map((d) => d.revenue) ?? [1]));
 
   return (
-    <div className="space-y-6">
+    <>
+    <div className="space-y-6 print:hidden">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-extrabold tracking-tight">Laporan penjualan</h1>
         {report && <div className="no-print flex gap-2"><a className="btn" href={`/api/admin/reports/csv?from=${from}&to=${to}`}>Unduh CSV</a><PrintButton /></div>}
@@ -78,5 +80,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
         </>
       )}
     </div>
+    {report && <ReportSheet report={report} from={from} to={to} printedAt={fmtDateTime(new Date())} />}
+    </>
   );
 }

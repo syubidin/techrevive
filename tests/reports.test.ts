@@ -43,3 +43,13 @@ test("CSV: kutip dan netralkan injeksi rumus", () => {
   const csv = ordersToCsv([o({ productName: "=cmd" })]);
   assert.ok(csv.startsWith("﻿Kode,") && csv.includes("'=cmd"));
 });
+
+import { compactSeries } from "../src/lib/reports.ts";
+
+test("compactSeries: pendek tidak diubah, panjang digabung tanpa kehilangan omzet", () => {
+  const days = Array.from({ length: 100 }, (_, i) => ({ day: `d${i}`, orders: 1, revenue: 10, profit: 1 }));
+  assert.equal(compactSeries(days.slice(0, 5)).length, 5);
+  const c = compactSeries(days, 31);
+  assert.ok(c.length <= 31);
+  assert.equal(c.reduce((a, x) => a + x.revenue, 0), 1000);
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { NavLink } from "./nav-link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -9,7 +10,7 @@ import { Icon, type IconName } from "./icons";
 export interface MenuLink { href: string; label: string; icon: IconName }
 
 /** Menu hamburger untuk layar kecil: panel geser dengan kunci scroll, tutup via ESC / ketuk latar. */
-export function MobileMenu({ links, waHref, labels }: { links: MenuLink[]; waHref: string; labels: { open: string; close: string; wa: string } }) {
+export function MobileMenu({ links, contactHref, labels }: { links: MenuLink[]; contactHref: string; labels: { open: string; close: string; contact: string } }) {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => { if (open) void enter(panel.current, "top"); }, [open]);
@@ -59,9 +60,9 @@ export function MobileMenu({ links, waHref, labels }: { links: MenuLink[]; waHre
                 </NavLink>
               ))}
             </nav>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-lg mt-3 w-full">
-              <Icon name="message-circle" />{labels.wa}
-            </a>
+            <Link href={contactHref} onClick={() => setOpen(false)} className="btn btn-primary btn-lg mt-3 w-full">
+              <Icon name="mail" />{labels.contact}
+            </Link>
           </div>
         </div>,
         document.body,

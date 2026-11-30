@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import Script from "next/script";
 import { useState, type FormEvent } from "react";
 import { JABODETABEK_CITIES } from "@/lib/shipping";
+import { normalizeIdPhone } from "@/lib/phone";
 import type { Locale } from "@/config/site";
 import type { Messages } from "@/lib/i18n";
 
@@ -18,6 +20,9 @@ export function InquiryForm({ productId, locale, t, turnstileSiteKey }: { produc
     if (state.kind === "loading") return; // cegah klik ganda
     const form = e.currentTarget;
     const fd = new FormData(form);
+    // Cek dulu di sini agar form kosong tidak sampai ke server dan pesannya jelas per kolom.
+    if (String(fd.get("name") ?? "").trim().length < 2) return setState({ kind: "error", message: t.form.errName });
+    if (!normalizeIdPhone(String(fd.get("phone") ?? "").trim())) return setState({ kind: "error", message: t.form.errPhone });
     setState({ kind: "loading" });
 
     const params = new URLSearchParams(window.location.search);
@@ -59,7 +64,7 @@ export function InquiryForm({ productId, locale, t, turnstileSiteKey }: { produc
       <div className="card space-y-3 p-5" role="status">
         <p className="font-semibold">{t.product.success}</p>
         <p className="muted text-sm">Kode / Code: <span className="font-mono font-bold">{state.code}</span></p>
-        <a href={state.waUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">{t.product.openWa}</a>
+        <a href={state.waUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full">{t.product.openWa}</a>
       </div>
     );
   }
@@ -93,9 +98,14 @@ export function InquiryForm({ productId, locale, t, turnstileSiteKey }: { produc
       </div>
       {turnstileSiteKey && <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-appearance="interaction-only" data-size="flexible" />}
       {state.kind === "error" && <p role="alert" className="text-sm font-medium text-[var(--color-danger-600)]">{state.message}</p>}
-      <button type="submit" className="btn btn-primary w-full" disabled={state.kind === "loading"}>
+      <button type="submit" className="btn btn-accent w-full" disabled={state.kind === "loading"}>
         {state.kind === "loading" ? t.cta.sending : t.form.submit}
       </button>
+      <p className="muted text-xs">
+        {t.form.consent.split("{link}")[0]}
+        <Link href={`/${locale}/policy`} className="font-semibold underline underline-offset-4">{t.form.consentLink}</Link>
+        {t.form.consent.split("{link}")[1]}
+      </p>
       <ul className="muted space-y-1 text-xs">
         <li>• {t.trust.sla}</li>
         <li>• {t.trust.priceLock}</li>

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { InquiryStatus } from "@prisma/client";
 import { db } from "@/lib/db";
 import { can, fmtDateTime, idr, requireAdmin } from "@/lib/admin";
 import { expireQuotes } from "@/lib/maintenance";
 import { AdminPageHeader } from "@/components/admin-page-header";
+import { DashboardCharts } from "@/components/dashboard-charts";
 import { Icon, type IconName } from "@/components/icons";
 
 export const metadata = { title: "Dashboard" };
@@ -23,15 +23,15 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   // Cadangan bila jadwal otomatis belum aktif; jalur utama adalah /api/cron/maintenance.
   await expireQuotes(now);
 
-  const OPEN_INQ = { notIn: ["DELIVERED", "CANCELLED", "EXPIRED"] as InquiryStatus[] };
-  const [byStatus, dueFollowUps, recent, orders, daily, staleVerified, stockReview, openClaims, myInquiries, unassigned] = await Promise.all([
+  const since90 = new Date(now.getTime() - 90 * DAY);
+  const [byStatus, dueFollowUps, recent, orders, daily, staleVerified, stockReview, openClaims, soldByCategory] = await Promise.all([
     db.inquiry.groupBy({ by: ["status"], _count: { _all: true } }),
     db.inquiry.findMany({
       where: { followUpAt: { lte: endToday }, status: { notIn: ["DELIVERED", "CANCELLED", "EXPIRED"] } },
-      orderBy: { followUpAt: "asc" }, take: 8,
+      orderBy: { followUpAt: "asc" }, take: 5,
       select: { id: true, code: true, customerName: true, followUpAt: true, productSnapshot: true },
     }),
-    db.inquiry.findMany({ where: { status: "NEW" }, orderBy: { createdAt: "desc" }, take: 6, select: { id: true, code: true, customerName: true, createdAt: true, productSnapshot: true } }),
+    db.inquiry.findMany({ where: { status: "NEW" }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, code: true, customerName: true, createdAt: true, productSnapshot: true } }),
     db.order.aggregate({ where: { paidAt: { gte: startMonth } }, _sum: { itemPrice: true } }),
     // Dihitung di database (bukan memuat semua baris): jumlah inquiry per hari WIB.
     db.$queryRaw<Array<{ d: string; n: bigint }>>`SELECT to_char(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') AS d, count(*) AS n FROM "Inquiry" WHERE "createdAt" >= ${since14} GROUP BY 1`,
@@ -44,8 +44,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         })
       : Promise.resolve([]),
     db.warrantyClaim.count({ where: { status: { in: ["SUBMITTED", "REVIEWING", "APPROVED", "IN_SERVICE", "READY"] } } }),
-    db.inquiry.count({ where: { assigneeId: me.id, status: OPEN_INQ } }),
-    db.inquiry.count({ where: { assigneeId: null, status: OPEN_INQ } }),
+    // Kategori produk yang terjual (sudah dibayar) 90 hari terakhir, dihitung di database.
+    db.$queryRaw<Array<{ nameId: string; nameEn: string; n: bigint }>>`SELECT c."nameId" AS "nameId", c."nameEn" AS "nameEn", count(*) AS n FROM "Order" o JOIN "Inquiry" i ON i.id = o."inquiryId" JOIN "Product" p ON p.id = i."productId" JOIN "Category" c ON c.id = p."categoryId" WHERE o."paidAt" >= ${since90} GROUP BY 1, 2 ORDER BY n DESC LIMIT 6`,
   ]);
 
   const statusCount = Object.fromEntries(byStatus.map((s) => [s.status, s._count._all])) as Record<string, number>;
@@ -61,21 +61,17 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     const b = buckets.find((x) => x.key === r.d);
     if (b) b.n += Number(r.n);
   }
-  const max = Math.max(1, ...buckets.map((b) => b.n));
+  const inquiryLine = buckets.map((b) => ({ label: b.key.slice(8) + "/" + b.key.slice(5, 7), value: b.n }));
+  const categoryPie = soldByCategory.map((c) => ({ label: c.nameId, value: Number(c.n) }));
 
   const n = (...keys: string[]) => keys.reduce((a, k) => a + (statusCount[k] ?? 0), 0);
   const kpis = [
     { label: "Perlu dibalas", value: n("NEW", "CONTACTED", "SUPPLIER_CHECKING"), href: "/admin/inquiries?g=reply", icon: "inbox" as IconName },
-    { label: "Menunggu keputusan customer", value: n("QUOTED"), href: "/admin/inquiries?g=quoted", icon: "receipt" as IconName },
-    { label: "Menunggu pembayaran", value: n("AWAITING_PAYMENT"), href: "/admin/inquiries?g=pay", icon: "wallet" as IconName },
-    { label: "Siap dikirim", value: n("PAID", "PROCURING", "RECEIVED_BY_US"), href: "/admin/inquiries?g=process", icon: "package" as IconName },
-    { label: "Sedang dikirim", value: n("SHIPPED"), href: "/admin/inquiries?g=shipping", icon: "truck" as IconName },
-    { label: "Tugas saya", value: myInquiries, href: "/admin/inquiries?a=mine", icon: "user-check" as IconName },
-    { label: "Belum ditugaskan", value: unassigned, href: "/admin/inquiries?a=none", icon: "user" as IconName },
+    { label: "Dalam proses", value: n("QUOTED", "AWAITING_PAYMENT", "PAID", "PROCURING", "RECEIVED_BY_US", "SHIPPED"), href: "/admin/inquiries?g=process", icon: "package" as IconName },
     { label: "Klaim garansi berjalan", value: openClaims, href: "/admin/claims", icon: "wrench" as IconName },
-    ...(can(me.role, "finance.view")
-      ? [{ label: "Omzet bulan ini", value: idr(revenue), href: "/admin/reports", icon: "chart" as IconName }]
-      : []),
+    can(me.role, "finance.view")
+      ? { label: "Omzet bulan ini", value: idr(revenue), href: "/admin/reports", icon: "chart" as IconName }
+      : { label: "Menunggu pembayaran", value: n("AWAITING_PAYMENT"), href: "/admin/inquiries?g=pay", icon: "wallet" as IconName },
   ];
 
   return (
@@ -98,29 +94,19 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </section>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {kpis.map((k) => (
           <Link key={k.label} href={k.href} className="card hover-lift flex items-start justify-between gap-3 p-5">
             <div className="min-w-0">
-              <p className="muted text-xs font-semibold uppercase tracking-wide">{k.label}</p>
+              <p className="muted text-xs font-semibold sm:text-sm">{k.label}</p>
               <p className="mt-2 truncate text-2xl font-extrabold sm:text-3xl">{k.value}</p>
             </div>
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300"><Icon name={k.icon} size={20} /></span>
+            <span className="icon-tile !h-10 !w-10 !rounded-xl"><Icon name={k.icon} size={20} /></span>
           </Link>
         ))}
       </div>
 
-      <section className="card p-5">
-        <h2 className="font-bold">Inquiry 14 hari terakhir</h2>
-        <div className="mt-4 flex h-32 items-end gap-1.5" role="img" aria-label="Grafik inquiry per hari">
-          {buckets.map((b) => (
-            <div key={b.key} className="group relative flex-1">
-              <div className="rounded-t bg-[var(--color-ink-900)] dark:bg-[var(--color-brand-500)]" style={{ height: `${(b.n / max) * 100}%`, minHeight: b.n ? 4 : 1 }} />
-              <span className="pointer-events-none absolute -top-6 left-1/2 hidden -translate-x-1/2 rounded bg-[var(--color-ink-900)] px-1.5 py-0.5 text-[10px] text-white group-hover:block">{b.key.slice(5)}: {b.n}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <DashboardCharts inquiries={inquiryLine} categories={categoryPie} labels={{ inquiries: "Inquiry 14 hari terakhir", categories: "Kategori terjual (90 hari)", empty: "Belum ada penjualan.", unit: "unit" }} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-5">

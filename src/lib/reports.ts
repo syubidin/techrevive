@@ -80,3 +80,18 @@ export function ordersToCsv(orders: ReportOrder[]): string {
   const rows = orders.map((o) => [o.code, wibDay(o.paidAt), o.productName, o.sku, o.category, o.paymentMethod ?? "", o.itemPrice, o.itemCost, o.paymentFee, orderProfit(o), o.shippingFee + o.insuranceFee, o.total]);
   return "﻿" + [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
+
+/**
+ * Meringkas deret harian menjadi paling banyak `max` batang untuk grafik cetak 1 halaman: hari-hari berurutan digabung
+ * (omzet dijumlah). Label memakai tanggal awal kelompok.
+ */
+export function compactSeries(byDay: Report["byDay"], max = 31): Array<{ label: string; revenue: number }> {
+  if (byDay.length <= max) return byDay.map((d) => ({ label: d.day, revenue: d.revenue }));
+  const size = Math.ceil(byDay.length / max);
+  const out: Array<{ label: string; revenue: number }> = [];
+  for (let i = 0; i < byDay.length; i += size) {
+    const chunk = byDay.slice(i, i + size);
+    out.push({ label: chunk[0].day, revenue: chunk.reduce((a, d) => a + d.revenue, 0) });
+  }
+  return out;
+}

@@ -29,7 +29,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero title={a.title} intro={a.intro} icon="users" />
       <div className="container-x space-y-12 py-8 sm:space-y-16 sm:py-12">
-        <Visual k="about/workshop" alt={a.workshopAlt} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[3/2] w-full rounded-3xl object-cover sm:aspect-[2/1]" />
+        <div>
+          <Visual k="about/workshop" alt={a.workshopAlt} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[3/2] w-full rounded-3xl object-cover sm:aspect-[2/1]" />
+          <p className="muted mt-3 flex items-center gap-2 text-sm font-semibold"><Icon name="map-pin" size={16} />{a.location}</p>
+        </div>
         <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]" aria-labelledby="about-story">
           <div>
             <h2 id="about-story" className="text-2xl font-extrabold tracking-tight">{a.storyTitle}</h2>
@@ -60,7 +63,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div>
             <p className="eyebrow">{a.founder.title}</p>
             <h2 id="about-founder" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{founder.name}</h2>
-            <p className="chip mt-3 bg-[var(--card)]"><Icon name="badge-check" size={14} />{a.founder.role}</p>
+            <p className="muted mt-2 font-semibold">{a.founder.role}</p>
             <div className="mt-4 space-y-3">
               {a.founder.bio.map((p) => <p key={p} className="muted max-w-prose leading-relaxed">{p}</p>)}
             </div>

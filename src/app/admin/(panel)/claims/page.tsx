@@ -33,7 +33,7 @@ export default async function ClaimsPage({ searchParams }: { searchParams: Promi
   ]);
   const countOf = (st: readonly string[]) => counts.filter((c) => st.includes(c.status)).reduce((a, c) => a + c._count._all, 0);
   const qs = (patch: Record<string, string>) => new URLSearchParams({ ...(filter ? { s: filter } : {}), ...(q ? { q } : {}), ...(mine ? { a: "mine" } : {}), ...patch }).toString();
-  const chip = (active: boolean) => `chip shrink-0 !min-h-9 ${active ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`;
+  const tab = (active: boolean) => (active ? "tab tab-on" : "tab");
 
   return (
     <div className="space-y-5">
@@ -48,13 +48,13 @@ export default async function ClaimsPage({ searchParams }: { searchParams: Promi
         <button className="btn btn-primary">Cari</button>
       </form>
 
-      <nav className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 text-sm sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Status klaim">
-        <Link href={`/admin/claims${mine ? "?a=mine" : ""}`} className={chip(!filter)}>Semua</Link>
-        <Link href={`/admin/claims?${qs({ s: "open", page: "1" })}`} className={chip(filter === "open")}>Berjalan<span className="opacity-70">· {countOf(CLAIM_OPEN)}</span></Link>
+      <nav className="tabs" aria-label="Status klaim">
+        <Link href={`/admin/claims${mine ? "?a=mine" : ""}`} className={tab(!filter)}>Semua</Link>
+        <Link href={`/admin/claims?${qs({ s: "open", page: "1" })}`} className={tab(filter === "open")}>Berjalan<span className="muted font-normal">{countOf(CLAIM_OPEN)}</span></Link>
         {CLAIM_STATUSES.map((st) => (
-          <Link key={st} href={`/admin/claims?${qs({ s: st, page: "1" })}`} className={chip(filter === st)}>{CLAIM_LABEL[st]}{countOf([st]) > 0 && <span className="opacity-70">· {countOf([st])}</span>}</Link>
+          <Link key={st} href={`/admin/claims?${qs({ s: st, page: "1" })}`} className={tab(filter === st)}>{CLAIM_LABEL[st]}{countOf([st]) > 0 && <span className="muted font-normal">{countOf([st])}</span>}</Link>
         ))}
-        <Link href={`/admin/claims?${new URLSearchParams({ ...(filter ? { s: filter } : {}), ...(q ? { q } : {}), ...(mine ? {} : { a: "mine" }) }).toString()}`} className={chip(mine)}>Tugas saya</Link>
+        <Link href={`/admin/claims?${new URLSearchParams({ ...(filter ? { s: filter } : {}), ...(q ? { q } : {}), ...(mine ? {} : { a: "mine" }) }).toString()}`} className={tab(mine)}>Tugas saya</Link>
       </nav>
 
       {rows.length === 0 ? (

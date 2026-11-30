@@ -5,7 +5,6 @@ import { db } from "@/lib/db";
 import { formatDate, formatIdr, pick } from "@/lib/i18n";
 import { invoiceLines, invoiceNumber, isInvoiceToken } from "@/lib/invoice";
 import { maskPhone } from "@/lib/phone";
-import { BrandLogo } from "@/components/brand-logo";
 import { PrintButton } from "@/app/admin/(panel)/reports/print-button";
 
 export const dynamic = "force-dynamic";
@@ -39,12 +38,14 @@ export default async function InvoicePage({ params }: { params: Promise<{ locale
   const method = order.paymentMethod ? pick(locale, METHOD[order.paymentMethod].id, METHOD[order.paymentMethod].en) : "-";
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <article className="card space-y-6 p-6 sm:p-8">
+    <div className="print-sheet mx-auto max-w-2xl px-4 py-10 sm:px-6 print:max-w-none print:px-0 print:py-0">
+      <article className="paper card space-y-6 p-6 sm:p-8">
         <header className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <BrandLogo variant="mark" size={44} className="h-11 w-11 object-contain" />
-            <div><p className="text-lg font-extrabold">{site.name}</p><p className="muted text-xs">{L("Bukti pembelian", "Proof of purchase")}</p></div>
+            {/* Logo utama (biru) tetap, tidak mengikuti tema, agar selalu terlihat di layar maupun di PDF */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-blue.png" alt={site.name} height={44} className="h-11 w-auto" draggable={false} />
+            <p className="muted text-xs">{L("Bukti pembelian", "Proof of purchase")}</p>
           </div>
           <div className="text-right">
             <p className="font-mono text-sm font-bold">{invoiceNumber(order.inquiry.code)}</p>

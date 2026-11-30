@@ -14,6 +14,8 @@ export const site = {
   /** Margin minimum (basis poin) sebelum admin diberi peringatan. 500 = 5%. */
   minMarginBps: 500,
   placeholderWhatsApp: "6281200000000",
+  /** Telepon bisnis yang ditampilkan di semua info kontak. `tel` dipakai untuk tautan tel:. */
+  phone: { display: "0823-8632-1877", tel: "+6282386321877" },
   /**
    * Link sosial media di footer dan halaman Kontak. Hapus baris platform yang tidak dipakai,
    * atau kosongkan `url` agar link tidak ditampilkan.

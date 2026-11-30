@@ -1,6 +1,7 @@
 import { site, type Locale } from "@/config/site";
 import type { Messages } from "@/lib/i18n";
-import { waLink } from "@/lib/contact";
+import { phoneHref } from "@/lib/contact";
+import Link from "next/link";
 import { Icon, socialIcon } from "./icons";
 import { FooterLink } from "./footer-link";
 
@@ -50,11 +51,12 @@ export function SiteFooter({ locale, t, brands = [] }: { locale: Locale; t: Mess
         <div className={col}>
           <p className={head}>{t.nav.contact}</p>
           <ul className="muted mt-3 space-y-2.5">
+            <li><a href={phoneHref()} className="flex min-h-8 gap-2 font-semibold text-[var(--fg)] hover:underline"><Icon name="phone" size={16} className="mt-0.5 shrink-0" />{site.phone.display}</a></li>
             <li className="flex gap-2"><Icon name="clock" size={16} className="mt-0.5 shrink-0" />{site.businessHours[locale]}</li>
             <li className="flex gap-2"><Icon name="map-pin" size={16} className="mt-0.5 shrink-0" />{t.trust.area}</li>
             <li className="flex gap-2"><Icon name="shield-check" size={16} className="mt-0.5 shrink-0" />{t.trust.noWarranty}</li>
           </ul>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-accent mt-4"><Icon name="message-circle" size={18} />{t.common.chatWa}</a>
+          <Link href={L("/contact")} className="btn btn-primary mt-4"><Icon name="mail" size={18} />{t.common.contactUs}</Link>
         </div>
       </div>
       <p className="muted border-t border-[var(--line)] py-5 text-center text-xs">&copy; {new Date().getFullYear()} TechRevive. {t.footer.rights}</p>

@@ -41,7 +41,7 @@ export function AdminNav({ items, children }: { items: AdminNavItem[]; children:
           key={n.href}
           href={n.href}
           aria-current={active(n.href) ? "page" : undefined}
-          className={`flex min-h-11 items-center gap-3 rounded-xl px-3 transition ${active(n.href) ? "bg-[var(--color-ink-900)] text-white" : "muted hover:bg-[var(--color-ink-100)] hover:text-[var(--fg)] dark:hover:bg-[var(--color-ink-800)]"}`}
+          className={`flex min-h-11 items-center gap-3 rounded-xl px-3 transition ${active(n.href) ? "bg-[var(--color-ink-100)] font-bold text-[var(--fg)] dark:bg-[var(--color-ink-800)]" : "muted hover:bg-[var(--color-ink-100)] hover:text-[var(--fg)] dark:hover:bg-[var(--color-ink-800)]"}`}
         >
           <Icon name={n.icon} size={18} />{n.label}
         </Link>
@@ -52,7 +52,7 @@ export function AdminNav({ items, children }: { items: AdminNavItem[]; children:
     <div className="flex items-center gap-2.5">
       <BrandLogo variant="mark" size={32} className="h-8 w-8 object-contain" />
       <span className="font-extrabold">TechRevive</span>
-      <span className="chip chip-tone-mute !min-h-0 !px-2 !py-0.5 !text-[10px]">Admin</span>
+      <span className="muted text-sm">Admin</span>
     </div>
   );
 

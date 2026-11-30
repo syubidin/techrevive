@@ -4,3 +4,5 @@ import { site } from "@/config/site";
 export const waNumber = () => process.env.WHATSAPP_NUMBER?.trim() || site.placeholderWhatsApp;
 
 export const waLink = (text?: string) => `https://wa.me/${waNumber()}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+export const phoneHref = () => `tel:${site.phone.tel}`;

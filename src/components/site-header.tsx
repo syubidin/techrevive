@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import type { Locale } from "@/config/site";
 import type { Messages } from "@/lib/i18n";
-import { waLink } from "@/lib/contact";
+import { NavSearch } from "./nav-search";
 import { Icon } from "./icons";
 import { LocaleSwitch, LocaleSwitchStatic } from "./locale-switch";
 import { MobileMenu } from "./mobile-menu";
@@ -34,10 +34,8 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
           </nav>
           <div className="flex items-center gap-2">
             <Suspense fallback={<LocaleSwitchStatic locale={locale} />}><LocaleSwitch locale={locale} /></Suspense>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-sm hidden xl:inline-flex">
-              <Icon name="message-circle" size={16} />{t.common.whatsapp}
-            </a>
-            <MobileMenu links={links} waHref={waLink()} labels={{ open: t.nav.openMenu, close: t.nav.close, wa: t.common.chatWa }} />
+            <NavSearch locale={locale} t={t} />
+            <MobileMenu links={links} contactHref={`/${locale}/contact`} labels={{ open: t.nav.openMenu, close: t.nav.close, contact: t.common.contactUs }} />
           </div>
         </div>
       </header>

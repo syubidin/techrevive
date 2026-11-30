@@ -4,6 +4,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getEnv } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { inquirySchema } from "@/lib/validation";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { maskPhone } from "@/lib/phone";
@@ -24,23 +25,6 @@ function generateCode(now = new Date()): string {
   let suffix = "";
   for (let i = 0; i < 4; i++) suffix += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
   return `TR-${yymmdd}-${suffix}`;
-}
-
-async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
-  const secret = getEnv().TURNSTILE_SECRET_KEY;
-  if (!secret) return process.env.NODE_ENV !== "production"; // dev tanpa kunci: lewati
-  if (!token) return false;
-  try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
-      signal: AbortSignal.timeout(4000),
-    });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
-  } catch {
-    return false; // gagal verifikasi = tolak (fail closed)
-  }
 }
 
 export async function POST(req: NextRequest) {

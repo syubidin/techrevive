@@ -15,8 +15,8 @@ interface Item { slug: string; nameId: string; nameEn: string; brand: string; pr
  * jadi tanpa JavaScript tetap berfungsi sebagai pencarian biasa. Permintaan ditunda 250 ms dan
  * permintaan lama dibatalkan agar tidak membebani server.
  */
-export function SearchBox({ id, locale, t, defaultValue = "", placeholder, label }: {
-  id: string; locale: Locale; t: Messages; defaultValue?: string; placeholder: string; label?: string;
+export function SearchBox({ id, locale, t, defaultValue = "", placeholder, label, autoFocus }: {
+  id: string; locale: Locale; t: Messages; defaultValue?: string; placeholder: string; label?: string; autoFocus?: boolean;
 }) {
   const router = useRouter();
   const listId = useId();
@@ -67,7 +67,7 @@ export function SearchBox({ id, locale, t, defaultValue = "", placeholder, label
       <input
         id={id} name="q" type="search" role="combobox" aria-expanded={show} aria-controls={listId} aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-        className="input !pl-10" placeholder={placeholder} autoComplete="off" maxLength={60}
+        className="input !pl-10" placeholder={placeholder} autoComplete="off" maxLength={60} autoFocus={autoFocus}
         value={value}
         onChange={(e) => { setValue(e.target.value); setOpen(true); setActive(-1); }}
         onFocus={() => setOpen(true)}

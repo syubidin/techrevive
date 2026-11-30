@@ -14,11 +14,8 @@
     "about": "Tentang Kami"
   },
   "hero": {
-    "badge": "Second-hand premium & customizable",
     "title": "Gadget kelas atas, budget pas",
     "subtitle": "Upgrade perangkatmu dengan laptop, smartphone, dan gadget berkualitas, baru hingga refurbished sesuai kebutuhan dan budget. Info produk transparan, pesan praktis via WhatsApp.",
-    "browse": "Lihat Katalog",
-    "how": "Cara Pesan",
     "searchPlaceholder": "Cari laptop, HP, atau merk…",
     "search": "Cari",
     "chips": [
@@ -26,10 +23,7 @@
       "Dibalas maks. 15 menit",
       "Antar Jabodetabek"
     ],
-    "floatA": "Grade A",
-    "floatAd": "Unit mulus, foto asli",
-    "floatB": "Dicek manual",
-    "floatBd": "Lolos QC tim kami"
+    "browse": "Lihat katalog"
   },
   "home": {
     "featured": "Pilihan Terbaru",
@@ -38,34 +32,37 @@
     "why": [
       {
         "t": "Grade jujur",
-        "d": "Setiap unit diberi grade A/B/C dengan foto unit asli dan kesehatan baterai bila ada."
+        "d": "Setiap unit diberi grade A/B/C dengan foto unit asli dan kesehatan baterai bila ada.",
+        "s": "A/B/C, foto unit asli"
       },
       {
         "t": "Lolos QC & bergaransi",
-        "d": "Setiap unit kami periksa sendiri sebelum dijual dan bergaransi penuh 1 bulan. Kondisi dan grade dijelaskan jujur sejak awal."
+        "d": "Setiap unit kami periksa sendiri sebelum dijual dan bergaransi penuh 1 bulan. Kondisi dan grade dijelaskan jujur sejak awal.",
+        "s": "QC + garansi 1 bulan"
       },
       {
         "t": "Dibantu manusia",
-        "d": "Pesan lewat WhatsApp dan dibalas tim kami, bukan chatbot."
+        "d": "Pesan lewat WhatsApp dan dibalas tim kami, bukan chatbot.",
+        "s": "Dibalas tim, bukan bot"
       }
     ],
     "stepsTitle": "Cara pesan",
     "steps": [
       {
-        "t": "Pilih produk",
+        "t": "Pilih unit",
         "d": "Gunakan filter spek, merk, dan fitur sesuai kebutuhan."
       },
       {
-        "t": "Pilih & pesan",
-        "d": "Isi nama dan nomor WhatsApp, pesan produk terisi otomatis."
+        "t": "Konfirmasi di WhatsApp",
+        "d": "Isi nama dan nomor WhatsApp. Harga & stok dikunci 24 jam."
       },
       {
-        "t": "Kami konfirmasi",
-        "d": "Kami konfirmasi hasil QC unit, harga final, dan jadwal kirim."
+        "t": "Bayar ke rekening resmi",
+        "d": "Transfer ke rekening resmi TechRevive dalam 24 jam."
       },
       {
-        "t": "Bayar & terima",
-        "d": "Bayar setelah unit dipastikan siap. Kirim ke area Jabodetabek."
+        "t": "Final check & kirim",
+        "d": "Setelah bayar terkonfirmasi: pengecekan akhir, kemas aman, lalu kirim."
       }
     ],
     "brandsTitle": "Merk yang kami jual",
@@ -95,8 +92,7 @@
     "faqAll": "Lihat semua FAQ",
     "ctaTitle": "Belum menemukan yang dicari?",
     "ctaDesc": "Sebutkan kebutuhan dan anggaran Anda. Tim kami carikan unit yang cocok dan siapkan untuk Anda.",
-    "ctaButton": "Tanya via WhatsApp",
-    "ctaWaText": "Halo TechRevive, saya ingin mencari perangkat dengan kebutuhan: ",
+    "ctaButton": "Hubungi kami",
     "whyIcons": [
       "badge-check",
       "shield-check",
@@ -109,7 +105,6 @@
       "truck"
     ],
     "compare": {
-      "chip": "Fitur unggulan",
       "title": "Bandingkan sebelum memutuskan",
       "sub": "Bingung memilih antara dua atau tiga unit? Taruh berdampingan dan lihat bedanya dalam satu layar.",
       "points": [
@@ -163,12 +158,17 @@
           "best": 0
         }
       ],
-      "note": "Contoh tampilan untuk ilustrasi, bukan unit yang dijual."
-    }
+      "note": "Contoh tampilan untuk ilustrasi, bukan unit yang dijual.",
+      "howTitle": "Tekan ikon ini",
+      "howDesc": "di pojok kanan atas kartu produk untuk menambahkan unit ke perbandingan (maks. 4), lalu buka halaman Bandingkan."
+    },
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "stepNext": "Langkah berikutnya",
+    "stepAgain": "Ulangi dari awal"
   },
   "catalog": {
     "title": "Katalog",
-    "searchPlaceholder": "Cari produk, merk, atau SKU…",
     "results": "{n} produk",
     "empty": "Tidak ada produk yang cocok. Coba kurangi filter.",
     "reset": "Atur ulang",
@@ -196,11 +196,30 @@
     "showResults": "Tampilkan hasil",
     "closeFilters": "Tutup filter",
     "sortLabel": "Urutkan",
-    "searchLabel": "Cari produk",
     "searching": "Hasil untuk",
     "filtersCount": "Filter ({n})",
     "sortRelevance": "Paling cocok",
-    "compareTip": "Tips: tekan ikon bandingkan di kartu produk untuk melihat 2 sampai 4 unit berdampingan."
+    "compareTip": "Tips: tekan ikon bandingkan di kartu produk untuk melihat 2 sampai 4 unit berdampingan.",
+    "legendTitle": "Arti status",
+    "legend": [
+      {
+        "k": "Tersedia",
+        "v": "lolos QC, siap dipesan"
+      },
+      {
+        "k": "Check QC",
+        "v": "sudah di pusat kami, sedang dites"
+      },
+      {
+        "k": "Pre-order",
+        "v": "bisa dipesan lebih awal"
+      },
+      {
+        "k": "Habis",
+        "v": "terjual, tanya unit serupa"
+      }
+    ],
+    "legendMore": "Selengkapnya"
   },
   "product": {
     "specs": "Spesifikasi",
@@ -223,9 +242,11 @@
     "gallery": "Galeri foto",
     "image": "Foto {n}",
     "from": "Harga",
-    "askWa": "Tanya lewat WhatsApp",
+    "askWa": "Tanya produk ini",
     "askWaText": "Halo TechRevive, saya tertarik dengan {name} ({sku}).",
-    "priceNote": "Harga final dikunci 24 jam setelah dikonfirmasi."
+    "priceNote": "Harga final dikunci 24 jam setelah dikonfirmasi.",
+    "askSimilar": "Tanya unit serupa",
+    "askSimilarText": "Halo TechRevive, unit {name} ({sku}) sudah habis. Apakah ada unit serupa?"
   },
   "availability": {
     "CHECK": "Check QC",
@@ -253,7 +274,11 @@
     "area": "Area pengiriman",
     "areaPlaceholder": "Pilih area",
     "note": "Varian / catatan (opsional)",
-    "submit": "Lanjut ke WhatsApp"
+    "submit": "Lanjut ke WhatsApp",
+    "consent": "Dengan melanjutkan ke WhatsApp, Anda menyetujui {link} TechRevive.",
+    "consentLink": "Kebijakan",
+    "errName": "Isi nama lengkap Anda (minimal 2 huruf).",
+    "errPhone": "Isi nomor WhatsApp yang valid. Contoh: 0812-3456-7890."
   },
   "errors": {
     "INVALID_PHONE": "Nomor WhatsApp tidak valid. Contoh: 0812-3456-7890.",
@@ -273,26 +298,130 @@
   },
   "policy": {
     "title": "Kebijakan",
+    "toc": "Isi halaman",
     "sections": [
       {
-        "t": "Garansi & servis",
-        "d": "Seluruh unit mendapat garansi penuh selama 1 bulan sejak barang diterima. Jika ada kendala, hubungi kami lewat WhatsApp: unit dapat dijemput dan diantar kembali oleh tim kami. Setelah masa garansi berakhir, layanan servis tetap berjalan namun berbayar, dan biayanya kami informasikan lebih dulu sebelum pengerjaan. Klaim bisa diajukan langsung di halaman Lacak Pesanan dengan kode pesanan dan nomor WhatsApp Anda."
-      },
-      {
+        "id": "status",
         "t": "Status unit & harga",
-        "d": "Status 'Check QC' berarti unit sedang atau akan menjalani pengecekan kualitas (QC) oleh tim kami sebelum siap dikirim. Status 'Tersedia' berarti unit sudah lolos QC dan siap. Harga final dan jadwal dikonfirmasi lewat WhatsApp, lalu dikunci selama 24 jam. Pembayaran hanya diminta setelah unit dipastikan siap."
+        "d": "Status di katalog menunjukkan posisi unit di alur kami.",
+        "items": [
+          {
+            "k": "QC Check",
+            "v": "Unit sudah tiba dari supplier di pusat kami dan sedang menjalani pemeriksaan kualitas (QC) menyeluruh serta verifikasi spesifikasi sebelum dibuka untuk pembelian."
+          },
+          {
+            "k": "Tersedia",
+            "v": "Unit sudah lolos QC, spesifikasinya terverifikasi, dan siap dipesan serta segera diproses setelah pembayaran dikonfirmasi."
+          },
+          {
+            "k": "Pre-order",
+            "v": "Unit masuk jadwal penyiapan berikutnya dan bisa dipesan lebih awal. Estimasi waktu tunggu kami informasikan saat pemesanan."
+          },
+          {
+            "k": "Habis",
+            "v": "Unit sudah terjual. Anda tetap bisa menghubungi kami lewat WhatsApp untuk menanyakan unit serupa."
+          },
+          {
+            "k": "Kunci harga & stok",
+            "v": "Harga dan ketersediaan unit dikunci selama 24 jam sejak pesanan dikonfirmasi di WhatsApp."
+          }
+        ],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
       },
       {
-        "t": "Pembayaran",
-        "d": "Transfer bank, virtual account, atau QRIS. Detail pembayaran dikirim setelah penawaran disetujui."
+        "id": "payment",
+        "t": "Pemesanan & pembayaran",
+        "d": "Alur transaksi: pesanan diproses lewat WhatsApp resmi TechRevive, lalu pembeli membayar penuh dalam batas 24 jam. Setelah pembayaran terkonfirmasi, unit menjalani pengecekan akhir (final check) dan pengemasan sebelum dikirim. Pembayaran lewat transfer bank, virtual account, atau QRIS.",
+        "items": [],
+        "warnT": "Peringatan keamanan rekening",
+        "warn": "Pembayaran hanya sah jika ditransfer ke rekening resmi atas nama TechRevive yang diinformasikan melalui kontak resmi di website ini. Waspadai penipuan yang mengatasnamakan TechRevive di WhatsApp. Kami tidak bertanggung jawab atas pembayaran ke rekening lain.",
+        "listT": "",
+        "list": []
       },
       {
+        "id": "delivery",
         "t": "Pengiriman",
-        "d": "Unit melewati pengecekan QC kami terlebih dahulu. Setelah itu barang diantar langsung oleh tim kami atau dikirim lewat kurir, sesuai alamat dan kesepakatan saat konfirmasi. Area layanan: Jabodetabek. Estimasi dan ongkos kirim diinformasikan saat konfirmasi."
+        "d": "Pengiriman memakai kurir internal TechRevive untuk area Jabodetabek yang terjangkau, atau jasa ekspedisi pihak ketiga. Ongkos kirim dan estimasi diinformasikan saat konfirmasi.",
+        "items": [],
+        "warnT": "Asuransi & packing kayu (wajib)",
+        "warn": "Pengiriman lewat ekspedisi pihak ketiga wajib memakai asuransi pengiriman dan packing kayu. Kehilangan atau kerusakan akibat kelalaian ekspedisi setelah resi terbit diproses lewat klaim asuransi ekspedisi.",
+        "listT": "",
+        "list": []
       },
       {
+        "id": "warranty",
+        "t": "Garansi & servis",
+        "d": "Garansi fungsi penuh selama 1 bulan sejak unit diterima, mencakup kerusakan fungsi internal non-human error. Tersedia layanan jemput & antar untuk area terjangkau, dan servis berbayar setelah masa garansi berakhir (biaya diinformasikan sebelum pengerjaan). Klaim diajukan di halaman Lacak Pesanan dengan kode pesanan dan nomor WhatsApp Anda.",
+        "items": [],
+        "warnT": "",
+        "warn": "",
+        "listT": "Garansi otomatis hangus jika:",
+        "list": [
+          "Segel garansi TechRevive rusak, sobek, atau hilang.",
+          "Kerusakan akibat cairan (liquid damage), lembap berlebih, atau korosi.",
+          "Kerusakan fisik akibat kelalaian pengguna (jatuh, layar retak, penyok, atau tertekan).",
+          "Modifikasi sistem operasi (jailbreak, root, atau instalasi custom ROM).",
+          "Unit pernah dibongkar atau diperbaiki pihak lain selain teknisi TechRevive."
+        ]
+      },
+      {
+        "id": "returns",
+        "t": "Pengembalian & refund",
+        "d": "Agar mudah diproses, setiap komplain mengikuti aturan berikut.",
+        "items": [
+          {
+            "k": "Video unboxing (wajib)",
+            "v": "Komplain soal kondisi fisik, kelengkapan, atau ketidaksesuaian spesifikasi wajib menyertakan video unboxing tanpa jeda (unedited), dari paket masih tersegel rapat sampai unit dinyalakan dan diperiksa. Komplain tanpa video unboxing tidak dapat diproses."
+          },
+          {
+            "k": "Batas waktu laporan",
+            "v": "Komplain dilaporkan maksimal 1x24 jam setelah status pengiriman menyatakan paket diterima."
+          },
+          {
+            "k": "Penyelesaian",
+            "v": "Jika klaim disetujui, kami memprioritaskan tukar unit dengan spesifikasi dan grade setara (replacement). Refund penuh diberikan jika stok unit pengganti tidak tersedia."
+          }
+        ],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
+      },
+      {
+        "id": "grading",
+        "t": "Standar grade",
+        "d": "Standar objektif agar penilaian kondisi tidak berbeda antara kami dan pembeli.",
+        "items": [
+          {
+            "k": "Grade A (Like New)",
+            "v": "Fisik sangat mulus (95–99%), nyaris tanpa bekas pakai, seluruh fungsi normal 100%, kesehatan baterai minimal 85% (atau sesuai keterangan pada kartu produk)."
+          },
+          {
+            "k": "Grade B (Good)",
+            "v": "Ada bekas pakai ringan atau lecet halus pada bodi atau bezel, layar bersih tanpa shadow/burn-in, seluruh fungsi normal 100%, kesehatan baterai minimal 80%."
+          },
+          {
+            "k": "Grade C (Fair / Budget)",
+            "v": "Bekas pakai terlihat jelas (goresan atau penyok minor pada bodi), namun seluruh fungsi utama normal 100% dan lolos uji QC TechRevive."
+          }
+        ],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
+      },
+      {
+        "id": "privacy",
         "t": "Privasi",
-        "d": "Nama dan nomor WhatsApp hanya dipakai untuk memproses permintaan Anda dan tidak dibagikan ke pihak lain."
+        "d": "Nama dan nomor WhatsApp hanya dipakai untuk memproses permintaan Anda dan tidak dibagikan ke pihak lain.",
+        "items": [],
+        "warnT": "",
+        "warn": "",
+        "listT": "",
+        "list": []
       }
     ]
   },
@@ -311,7 +440,8 @@
     "back": "Kembali",
     "home": "Beranda",
     "viewAll": "Lihat semua",
-    "learnMore": "Selengkapnya"
+    "learnMore": "Selengkapnya",
+    "contactUs": "Hubungi kami"
   },
   "availabilityShort": {
     "CHECK": "Check QC",
@@ -321,33 +451,28 @@
   },
   "howPage": {
     "title": "Cara Pesan",
-    "intro": "Belanja di TechRevive dibantu langsung oleh tim kami lewat WhatsApp. Tidak ada keranjang atau pembayaran di muka: Anda membayar setelah unit dipastikan siap.",
+    "intro": "Belanja di TechRevive dibantu langsung oleh tim kami lewat WhatsApp. Tidak ada keranjang atau pembayaran di muka: pesanan dikonfirmasi dulu di WhatsApp, lalu Anda membayar ke rekening resmi TechRevive.",
     "steps": [
       {
-        "t": "Pilih produk",
+        "t": "Pilih unit",
         "d": "Telusuri katalog dan gunakan filter spesifikasi, merk, dan fitur sesuai kebutuhan."
       },
       {
-        "t": "Kirim permintaan",
-        "d": "Klik Pesan Sekarang, isi nama, nomor WhatsApp, dan area. WhatsApp terbuka dengan pesan yang sudah terisi."
+        "t": "Konfirmasi lewat WhatsApp",
+        "d": "Klik Pesan Sekarang, isi nama, nomor WhatsApp, dan area. Tim kami mengonfirmasi unit, harga final, dan jadwal kirim. Harga & stok dikunci 24 jam."
       },
       {
-        "t": "Konfirmasi dari kami",
-        "d": "Tim kami mengonfirmasi hasil QC unit, harga final, dan jadwal kirim. Harga dikunci 24 jam."
+        "t": "Bayar ke rekening resmi",
+        "d": "Lakukan pembayaran ke rekening resmi TechRevive dalam batas 24 jam. Transfer bank, virtual account, atau QRIS."
       },
       {
-        "t": "Bayar setelah unit siap",
-        "d": "Transfer bank, virtual account, atau QRIS. Barang dikirim ke kami untuk dicek terlebih dahulu."
-      },
-      {
-        "t": "Barang diantar",
-        "d": "Diantar langsung oleh tim kami atau lewat kurir ke area Jabodetabek. Anda mendapat invoice sebagai bukti pembelian."
+        "t": "Final check, kemas & kirim",
+        "d": "Setelah pembayaran terkonfirmasi, unit menjalani pengecekan akhir dan pengemasan aman, lalu dikirim ke alamat Anda beserta invoice."
       }
     ],
     "stepIcons": [
       "search",
       "message-circle",
-      "clock",
       "wallet",
       "truck"
     ],
@@ -357,15 +482,17 @@
       "Virtual account",
       "QRIS"
     ],
-    "payNote": "Detail pembayaran dikirim setelah penawaran Anda setujui. Kami tidak meminta pembayaran sebelum unit dipastikan siap.",
+    "payNote": "Detail pembayaran dikirim setelah pesanan dikonfirmasi. Bayar hanya ke rekening resmi atas nama TechRevive.",
     "deliveryTitle": "Pengiriman",
     "delivery": [
-      "Diantar langsung oleh tim TechRevive, atau",
-      "Dikirim lewat kurir dengan nomor resi",
-      "Area layanan: Jabodetabek. Ongkos kirim dihitung saat konfirmasi."
+      "Diantar kurir internal TechRevive (Jabodetabek yang terjangkau), atau",
+      "Dikirim lewat ekspedisi pihak ketiga dengan nomor resi, wajib asuransi & packing kayu",
+      "Ongkos kirim dihitung saat konfirmasi."
     ],
     "cta": "Mulai belanja",
-    "trackCta": "Sudah memesan? Lacak pesanan Anda"
+    "trackCta": "Sudah memesan? Lacak pesanan Anda",
+    "payLink": "Lihat ketentuan pembayaran lengkap →",
+    "deliveryLink": "Lihat ketentuan pengiriman & asuransi lengkap →"
   },
   "faqPage": {
     "title": "Pertanyaan Umum",
@@ -375,49 +502,65 @@
     "items": [
       {
         "q": "Apakah barang bergaransi?",
-        "a": "Ya. Semua unit bergaransi penuh selama 1 bulan sejak diterima. Jika ada kendala, unit dapat dijemput dan diantar kembali oleh tim kami. Setelah garansi berakhir, servis tetap tersedia namun berbayar, dan biayanya kami informasikan dulu sebelum pengerjaan. Klaim bisa diajukan langsung di halaman Lacak Pesanan dengan kode pesanan dan nomor WhatsApp Anda."
+        "a": "Ya. Semua unit bergaransi fungsi penuh 1 bulan sejak diterima (kerusakan fungsi internal non-human error). Garansi tidak berlaku jika segel rusak, terkena cairan, rusak fisik karena kelalaian, di-jailbreak/root, atau pernah dibongkar pihak lain. Klaim diajukan di halaman Lacak Pesanan.",
+        "href": "/policy#warranty"
       },
       {
         "q": "Bagaimana cara memesan?",
-        "a": "Pilih produk lalu klik Pesan Sekarang. Isi nama, nomor WhatsApp, dan area pengiriman. Anda akan diarahkan ke WhatsApp dengan pesan yang sudah terisi, lalu tim kami melanjutkan konfirmasi."
+        "a": "Pilih produk lalu klik Pesan Sekarang. Isi nama, nomor WhatsApp, dan area pengiriman. Anda akan diarahkan ke WhatsApp dengan pesan yang sudah terisi, lalu tim kami melanjutkan konfirmasi.",
+        "href": ""
       },
       {
         "q": "Apa arti status 'Check QC'?",
-        "a": "Unit dengan status ini sedang atau akan menjalani pengecekan kualitas (QC) oleh tim kami sebelum siap dikirim. Status 'Tersedia' berarti unit sudah lolos QC dan siap. Kami tidak menulis 'Tersedia' sebelum benar-benar pasti."
+        "a": "Unit dengan status ini sudah tiba di pusat TechRevive dan sedang dites (QC dan verifikasi spesifikasi). 'Tersedia' berarti sudah lolos QC dan siap dipesan.",
+        "href": "/policy#status"
+      },
+      {
+        "q": "Apa arti label di katalog (Tersedia, Check QC, Pre-order, Habis)?",
+        "a": "Tersedia: lolos QC, siap dipesan. Check QC: unit sudah di pusat kami dan sedang dites. Pre-order: bisa dipesan lebih awal dengan estimasi tunggu. Habis: sudah terjual, tapi Anda bisa menanyakan unit serupa via WhatsApp.",
+        "href": "/policy#status"
       },
       {
         "q": "Berapa lama harga dikunci?",
-        "a": "Setelah kami mengirim harga final, harga dikunci selama 24 jam. Lewat dari itu penawaran kedaluwarsa dan harga bisa berubah."
+        "a": "Harga dan stok unit dikunci 24 jam sejak pesanan dikonfirmasi di WhatsApp. Pembayaran penuh perlu masuk dalam batas itu; lewat dari itu penawaran kedaluwarsa dan harga bisa berubah.",
+        "href": "/policy#status"
       },
       {
         "q": "Apa saja metode pembayarannya?",
-        "a": "Transfer bank, virtual account, dan QRIS. Pembayaran baru diminta setelah unit dipastikan siap dan Anda menyetujui penawaran."
+        "a": "Transfer bank, virtual account, dan QRIS, hanya ke rekening resmi atas nama TechRevive. Pembayaran diminta setelah pesanan dikonfirmasi di WhatsApp; setelah itu unit menjalani final check dan pengemasan.",
+        "href": "/policy#payment"
       },
       {
         "q": "Bagaimana pengiriman dan ongkosnya?",
-        "a": "Kami melayani Jabodetabek. Barang diantar langsung oleh tim kami atau dikirim lewat kurir, sesuai kesepakatan. Ongkos kirim dan estimasi diinformasikan saat konfirmasi."
+        "a": "Kami melayani Jabodetabek lewat kurir internal, atau ekspedisi pihak ketiga dengan wajib asuransi dan packing kayu. Ongkos kirim dan estimasi diinformasikan saat konfirmasi.",
+        "href": "/policy#delivery"
       },
       {
         "q": "Apa arti Grade A, B, dan C?",
-        "a": "Grade A: mulus. Grade B: bekas pakai wajar dengan goresan halus. Grade C: ada cacat fisik yang terlihat namun fungsi normal. Kesehatan baterai dicantumkan bila ada."
+        "a": "Grade A: mulus. Grade B: bekas pakai wajar dengan goresan halus. Grade C: ada cacat fisik yang terlihat namun fungsi normal. Kesehatan baterai dicantumkan bila ada.",
+        "href": "/policy#grading"
       },
       {
         "q": "Bagaimana cara melacak pesanan saya?",
-        "a": "Buka halaman Lacak Pesanan, lalu masukkan kode inquiry (diawali TR-) dan nomor WhatsApp yang Anda pakai saat memesan."
+        "a": "Buka halaman Lacak Pesanan, lalu masukkan kode inquiry (diawali TR-) dan nomor WhatsApp yang Anda pakai saat memesan.",
+        "href": ""
       },
       {
         "q": "Bagaimana data saya digunakan?",
-        "a": "Nama dan nomor WhatsApp hanya dipakai untuk memproses permintaan Anda dan tidak dibagikan ke pihak lain."
+        "a": "Nama dan nomor WhatsApp hanya dipakai untuk memproses permintaan Anda dan tidak dibagikan ke pihak lain.",
+        "href": "/policy#privacy"
       }
-    ]
+    ],
+    "more": "Baca kebijakan lengkap →"
   },
   "contactPage": {
     "title": "Hubungi Kami",
-    "intro": "Cara tercepat menghubungi kami adalah lewat WhatsApp. Kami membalas langsung, bukan chatbot.",
-    "waTitle": "WhatsApp",
-    "waDesc": "Tanya unit, harga, garansi, atau kondisi barang.",
+    "intro": "Kirim pesan lewat email, atau chat langsung lewat WhatsApp. Kami membalas sendiri, bukan chatbot.",
+    "waTitle": "Lebih suka chat?",
+    "waDesc": "Tanya unit, harga, garansi, atau kondisi barang. Dibalas maksimal 15 menit di jam kerja.",
     "waButton": "Chat via WhatsApp",
     "waText": "Halo TechRevive, saya ingin bertanya.",
+    "phoneTitle": "Telepon",
     "hoursTitle": "Jam layanan",
     "areaTitle": "Area layanan",
     "areaDesc": "Jabodetabek (diantar tim kami atau lewat kurir).",
@@ -425,16 +568,26 @@
     "responseDesc": "Maksimal 15 menit di jam kerja.",
     "socialTitle": "Sosial media",
     "noSocial": "Segera hadir.",
-    "formTitle": "Tulis pesan",
-    "formDesc": "Pesan Anda akan terbuka di WhatsApp dan tinggal dikirim.",
-    "name": "Nama (opsional)",
+    "formTitle": "Kirim pesan lewat email",
+    "formDesc": "Isi formulir ini dan kami balas ke email Anda.",
+    "name": "Nama",
+    "email": "Email",
+    "phone": "Nomor telepon (opsional)",
     "message": "Pesan",
     "placeholder": "Contoh: Saya cari laptop untuk kuliah, budget sekitar 6 juta.",
-    "send": "Kirim lewat WhatsApp",
-    "empty": "Tulis pesan Anda dulu.",
-    "hello": "Halo TechRevive, saya {name}.",
-    "helloAnon": "Halo TechRevive.",
-    "count": "{n}/500"
+    "send": "Kirim pesan",
+    "sending": "Mengirim…",
+    "count": "{n}/1000",
+    "sentTitle": "Pesan terkirim",
+    "sentDesc": "Terima kasih. Kami membalas ke email Anda secepatnya di jam kerja.",
+    "sendAnother": "Kirim pesan lain",
+    "errName": "Isi nama Anda (minimal 2 huruf).",
+    "errEmail": "Isi alamat email yang valid.",
+    "errMessage": "Pesan minimal 10 karakter.",
+    "errRate": "Terlalu banyak pesan. Coba lagi nanti, atau chat lewat WhatsApp.",
+    "errUnavailable": "Form email sedang tidak tersedia. Silakan chat lewat WhatsApp.",
+    "errGeneric": "Pesan belum terkirim. Coba lagi, atau chat lewat WhatsApp.",
+    "qcDesc": "QC Center & Operasional: Bekasi / area Jabodetabek"
   },
   "track": {
     "title": "Lacak Pesanan",
@@ -558,7 +711,9 @@
         "limit": "Batas jumlah klaim untuk pesanan ini sudah tercapai. Hubungi kami lewat WhatsApp.",
         "notStarted": "Garansi belum berlaku."
       }
-    }
+    },
+    "policyNote": "Pastikan segel garansi masih utuh dan siapkan video unboxing tanpa edit.",
+    "policyLink": "Baca Kebijakan Garansi & Pengembalian lengkap →"
   },
   "aboutPage": {
     "title": "Tentang TechRevive",
@@ -588,26 +743,26 @@
       },
       {
         "t": "Harga transparan",
-        "d": "Harga jelas dan penawaran dikunci selama masa berlaku, tanpa biaya tersembunyi."
+        "d": "Harga di katalog adalah harga unit. Ongkos kirim dan asuransi (bila ada) serta penyesuaian atau hasil nego kami sampaikan sebelum Anda membayar. Total akhir dikunci 24 jam dan dirinci di invoice, tanpa biaya tersembunyi."
       }
     ],
     "processTitle": "Cara kami bekerja",
     "process": [
       {
-        "t": "Pilih unit",
-        "d": "Jelajahi katalog dengan filter spesifikasi, lalu kirim inquiry."
+        "t": "Unit tiba & QC",
+        "d": "Unit tiba dari supplier dan langsung menjalani QC serta verifikasi spesifikasi oleh tim kami (QC Check) sebelum berstatus Tersedia."
       },
       {
-        "t": "Kami konfirmasi",
-        "d": "Tim membalas lewat WhatsApp, mengecek unit, dan mengirim penawaran."
+        "t": "Pesan lewat WhatsApp",
+        "d": "Anda memilih unit di katalog dan mengonfirmasi pesanan lewat WhatsApp. Harga & stok dikunci 24 jam."
       },
       {
-        "t": "Bayar dan kami siapkan",
-        "d": "Setelah pembayaran, unit melewati Check QC dan dikemas."
+        "t": "Bayar ke rekening resmi",
+        "d": "Pembayaran dilakukan ke rekening resmi TechRevive."
       },
       {
-        "t": "Diantar ke Anda",
-        "d": "Diantar tim kami atau lewat kurir. Pantau lewat Lacak Pesanan."
+        "t": "Final check & kirim",
+        "d": "Setelah pembayaran terkonfirmasi, unit menjalani pengecekan akhir dan pengemasan aman sebelum dikirim ke alamat Anda."
       }
     ],
     "ctaTitle": "Siap upgrade perangkatmu?",
@@ -625,7 +780,8 @@
       "linkedin": "LinkedIn",
       "photoAlt": "Foto Muhammad Fajri Ramadhan, pendiri TechRevive",
       "instagram": "Instagram"
-    }
+    },
+    "location": "QC Center & Operasional: Bekasi / area Jabodetabek"
   },
   "meta": {
     "homeTitle": "TechRevive: Laptop, Smartphone & Gadget Berkualitas, Baru hingga Refurbished",

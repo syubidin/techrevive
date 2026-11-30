@@ -13,6 +13,7 @@ import { ProductCard } from "@/components/product-card";
 import { Gallery } from "@/components/gallery";
 import { Icon, categoryIcon } from "@/components/icons";
 import { waLink } from "@/lib/contact";
+import { GradeBadge } from "@/components/grade-badge";
 import { JsonLd } from "@/components/json-ld";
 import { abs, breadcrumbLd, pageMetadata, siteUrl } from "@/lib/seo";
 
@@ -150,7 +151,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <section className="mt-8">
               <h2 className="text-xl font-bold">{t.product.features}</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {p.features.map((f) => <li key={f} className="chip"><Icon name="check" size={14} />{f.replace(/-/g, " ")}</li>)}
+                {p.features.map((f) => <li key={f} className="chip capitalize"><Icon name="check" size={14} />{f.replace(/-/g, " ")}</li>)}
               </ul>
             </section>
           )}
@@ -171,7 +172,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           <div>
             <p className="muted text-xs font-semibold uppercase tracking-wide">{p.brand.name}</p>
             <h1 className="mt-2 text-balance text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{name}</h1>
-            <div className="mt-3"><AvailabilityBadge product={p} t={t} locale={locale} /></div>
+            <div className="mt-3 flex flex-wrap items-center gap-2"><AvailabilityBadge product={p} t={t} locale={locale} />{p.grade && <GradeBadge grade={p.grade} t={t} />}</div>
             <p className="mt-4 text-3xl font-extrabold sm:text-4xl">{formatIdr(p.sellPrice)}</p>
             <p className="muted mt-1 text-sm">{t.product.priceNote}</p>
           </div>
@@ -187,15 +188,18 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
           <div id="order" className="scroll-mt-24">
             {status === "SOLD_OUT" ? (
-              <p className="card p-5 text-sm font-medium">{t.errors.PRODUCT_UNAVAILABLE}</p>
+              <div className="card space-y-3 p-5">
+                <p className="text-sm font-medium">{t.errors.PRODUCT_UNAVAILABLE}</p>
+                <a href={waLink(t.product.askSimilarText.replace("{name}", name).replace("{sku}", p.sku))} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full"><Icon name="message-circle" size={18} />{t.product.askSimilar}</a>
+              </div>
             ) : (
               <InquiryForm productId={p.id} locale={locale} t={t} turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined} />
             )}
           </div>
 
-          <a href={waLink(t.product.askWaText.replace("{name}", name).replace("{sku}", p.sku))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">
+          {status !== "SOLD_OUT" && <a href={waLink(t.product.askWaText.replace("{name}", name).replace("{sku}", p.sku))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">
             <Icon name="message-circle" size={18} />{t.product.askWa}
-          </a>
+          </a>}
           <CompareToggle slug={p.slug} t={t} variant="full" />
         </aside>
       </div>

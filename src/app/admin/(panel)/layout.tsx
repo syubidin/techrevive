@@ -24,7 +24,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const me = await requireAdmin();
   const items: AdminNavItem[] = NAV.filter((n) => !n.permission || can(me.role, n.permission)).map(({ href, label, icon }) => ({ href, label, icon }));
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[15rem_1fr]">
+    <div className="admin-shell min-h-screen lg:grid lg:grid-cols-[15rem_1fr] print:block">
       <AdminNav items={items}>
         <p className="text-sm font-semibold">{me.name}</p>
         <p className="muted text-xs">{ROLE_LABEL[me.role]}</p>
@@ -33,7 +33,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <form action={logoutEverywhere} data-confirm="Semua perangkat yang sedang login dengan akun ini akan dikeluarkan, termasuk perangkat ini."><button className="btn btn-ghost btn-sm muted w-full justify-start" title="Putus login di semua perangkat"><Icon name="lock" size={16} />Keluar semua perangkat</button></form>
         </div>
       </AdminNav>
-      <main className="min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
+      <main className="min-w-0 p-4 sm:p-6 lg:p-8 print:p-0">{children}</main>
       <ConfirmProvider />
       <SessionGuard />
     </div>

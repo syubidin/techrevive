@@ -5,6 +5,7 @@ import { formatIdr, pick, type Messages } from "@/lib/i18n";
 import type { PublicProduct } from "@/lib/products";
 import { AvailabilityBadge } from "./availability-badge";
 import { CompareToggle } from "./compare-toggle";
+import { GradeBadge } from "./grade-badge";
 import { Icon, categoryIcon } from "./icons";
 
 /** Kartu produk ringkas: 2 kolom di ponsel, jadi teks & badge dibuat kecil dan label ketersediaan dipendekkan. */
@@ -21,13 +22,13 @@ export function ProductCard({ product: p, locale, t, priority }: { product: Publ
         ) : (
           <div className="bg-grid muted absolute inset-0 grid place-items-center" aria-hidden><Icon name={categoryIcon(p.category?.slug ?? "")} size={40} /></div>
         )}
-        <span className="chip absolute left-2 top-2 bg-[var(--card)] !text-[11px] sm:left-3 sm:top-3">{t.condition[p.condition]}{p.grade ? ` \u00b7 ${p.grade}` : ""}</span>
+        {p.grade && <GradeBadge grade={p.grade} t={t} className="absolute bottom-2 left-2 shadow-sm sm:bottom-3 sm:left-3" />}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:gap-2 sm:p-4">
-        <p className="muted truncate text-xs font-semibold uppercase tracking-wide">{p.brand.name}</p>
+        <p className="muted truncate text-xs font-semibold uppercase tracking-wide">{p.brand.name} · {t.condition[p.condition]}</p>
         <h3 className="line-clamp-2 text-sm font-semibold leading-snug sm:text-base">{name}</h3>
         <div className="mt-auto flex flex-col gap-1.5 pt-2 sm:flex-row sm:items-end sm:justify-between">
-          <p className="min-w-0 break-words text-base font-extrabold sm:text-lg">{formatIdr(p.sellPrice)}</p>
+          <p className="whitespace-nowrap text-base font-extrabold sm:text-lg">{formatIdr(p.sellPrice)}</p>
           <AvailabilityBadge product={p} t={t} locale={locale} />
         </div>
       </div>

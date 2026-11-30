@@ -11,7 +11,7 @@ import { archiveProduct, deleteProductPermanently, restoreProduct } from "./acti
 
 export const metadata = { title: "Produk" };
 const PAGE = 30;
-const STATUS: Record<string, [string, string]> = { PUBLISHED: ["Terbit", "chip-tone-ok"], DRAFT: ["Draft", "chip-tone-mute"] };
+const STATUS: Record<string, [string, string]> = { PUBLISHED: ["Terbit", "text-[var(--color-success-600)]"], DRAFT: ["Draft", "muted"] };
 const AVAIL: Record<string, string> = { CHECK: "Cek stok", VERIFIED: "Tersedia", PREORDER: "Pre-order", SOLD_OUT: "Habis" };
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string; view?: string; error?: string }> }) {
@@ -53,16 +53,13 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <ul className="card divide-y divide-[var(--line)] overflow-hidden">
           {rows.map((p) => {
             const pr = computeProfit(p.sellPrice, p.costPrice);
-            const [stLabel, stTone] = STATUS[p.status] ?? [p.status, "chip-tone-mute"];
+            const [stLabel, stTone] = STATUS[p.status] ?? [p.status, "muted"];
             return (
               <li key={p.id} className="grid gap-x-4 gap-y-3 p-4 md:grid-cols-[minmax(0,1fr)_11rem_auto] md:items-center">
                 <div className="min-w-0">
                   <Link href={`/admin/products/${p.id}`} className="block truncate font-semibold hover:underline">{p.nameId}</Link>
                   <p className="muted truncate text-xs">{p.sku} · {p.brand.name}</p>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className={`chip ${stTone}`}>{stLabel}</span>
-                    <span className="chip">{AVAIL[p.availability] ?? p.availability}</span>
-                  </div>
+                  <p className="mt-1.5 text-xs font-semibold"><span className={stTone}>{stLabel}</span><span className="muted font-normal"> · {AVAIL[p.availability] ?? p.availability}</span></p>
                 </div>
                 <div className="text-sm md:text-right">
                   <p className="font-bold">{idr(p.sellPrice)}</p>

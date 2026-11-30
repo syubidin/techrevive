@@ -46,22 +46,22 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Pr
         <button className="btn btn-primary">Cari</button>
       </form>
 
-      <nav className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 text-sm sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Kelompok status">
-        <Link href={`/admin/inquiries${q ? `?q=${encodeURIComponent(q)}` : ""}`} className={`chip shrink-0 !min-h-9 ${!group ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>Semua</Link>
+      <nav className="tabs" aria-label="Kelompok status">
+        <Link href={`/admin/inquiries${q ? `?q=${encodeURIComponent(q)}` : ""}`} className={!group ? "tab tab-on" : "tab"}>Semua</Link>
         {STATUS_GROUPS.map((g) => {
           const n = countOf(g.statuses);
           return (
-            <Link key={g.key} href={`/admin/inquiries?${qs({ g: g.key, page: "1" })}`} className={`chip shrink-0 !min-h-9 ${group?.key === g.key ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>
-              {g.label}{n > 0 && <span className="opacity-70">· {n}</span>}
+            <Link key={g.key} href={`/admin/inquiries?${qs({ g: g.key, page: "1" })}`} className={group?.key === g.key ? "tab tab-on" : "tab"}>
+              {g.label}{n > 0 && <span className="muted font-normal">{n}</span>}
             </Link>
           );
         })}
       </nav>
 
-      <nav className="flex flex-wrap gap-2 text-sm" aria-label="Penanggung jawab">
+      <nav className="tabs" aria-label="Penanggung jawab">
         {([[null, "Semua petugas"], ["mine", "Tugas saya"], ["none", "Belum ditugaskan"]] as const).map(([key, label]) => {
           const params = new URLSearchParams({ ...(group ? { g: group.key } : {}), ...(q ? { q } : {}), ...(key ? { a: key } : {}) }).toString();
-          return <Link key={label} href={`/admin/inquiries${params ? `?${params}` : ""}`} aria-current={assign === key ? "true" : undefined} className={`chip !min-h-9 ${assign === key ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>{label}</Link>;
+          return <Link key={label} href={`/admin/inquiries${params ? `?${params}` : ""}`} aria-current={assign === key ? "page" : undefined} className="tab">{label}</Link>;
         })}
       </nav>
 

@@ -39,14 +39,16 @@ export default async function HowPage({ params }: { params: Promise<{ locale: st
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <section className="card p-5">
             <h2 className="flex items-center gap-2 font-bold"><Icon name="wallet" size={18} />{h.payTitle}</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">{h.pay.map((p) => <li key={p} className="chip">{p}</li>)}</ul>
+            <p className="mt-3 font-semibold">{h.pay.join(" · ")}</p>
             <p className="muted mt-3 text-sm">{h.payNote}</p>
+            <Link href={L("/policy#payment")} className="mt-3 inline-block text-sm font-semibold text-[var(--color-brand-600)] underline-offset-4 hover:underline dark:text-[var(--color-brand-300)]">{h.payLink}</Link>
           </section>
           <section className="card p-5">
             <h2 className="flex items-center gap-2 font-bold"><Icon name="truck" size={18} />{h.deliveryTitle}</h2>
             <ul className="muted mt-3 space-y-2 text-sm">
               {h.delivery.map((d) => <li key={d} className="flex gap-2"><Icon name="check" size={16} className="mt-0.5 shrink-0" />{d}</li>)}
             </ul>
+            <Link href={L("/policy#delivery")} className="mt-3 inline-block text-sm font-semibold text-[var(--color-brand-600)] underline-offset-4 hover:underline dark:text-[var(--color-brand-300)]">{h.deliveryLink}</Link>
           </section>
           <section className="card flex gap-3 p-5">
             <Icon name="shield-check" className="mt-0.5 shrink-0 text-green-600" />

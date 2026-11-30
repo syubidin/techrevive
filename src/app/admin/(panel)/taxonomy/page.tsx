@@ -48,8 +48,8 @@ export default async function Taxonomy({ searchParams }: { searchParams: Promise
     <div className="space-y-5">
       <AdminPageHeader title="Kategori, merk & spek" icon="layers" />
       <AdminAlert message={sp.error} />
-      <nav className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 text-sm sm:mx-0 sm:px-0" aria-label="Bagian">
-        {TABS.map((t) => <Link key={t.key} href={`/admin/taxonomy?tab=${t.key}`} className={`chip shrink-0 !min-h-9 ${tab === t.key ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>{t.label}</Link>)}
+      <nav className="tabs" aria-label="Bagian">
+        {TABS.map((t) => <Link key={t.key} href={`/admin/taxonomy?tab=${t.key}`} className={tab === t.key ? "tab tab-on" : "tab"}>{t.label}</Link>)}
       </nav>
       {edit && !manage && <p className="muted text-xs">Anda dapat menambah dan mengubah. Menghapus hanya bisa dilakukan Admin/Developer.</p>}
 
@@ -78,8 +78,8 @@ export default async function Taxonomy({ searchParams }: { searchParams: Promise
       {tab === "spek" && (
         <>
           <p className="muted text-sm">Spek menjadi filter di katalog (mis. RAM, prosesor). Pilih kategori untuk melihat dan menambahnya.</p>
-          <nav className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 text-sm sm:mx-0 sm:px-0" aria-label="Kategori">
-            {categories.map((c) => <Link key={c.id} href={`/admin/taxonomy?tab=spek&cat=${c.id}`} className={`chip shrink-0 !min-h-9 ${cat?.id === c.id ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>{c.nameId}</Link>)}
+          <nav className="tabs" aria-label="Kategori">
+            {categories.map((c) => <Link key={c.id} href={`/admin/taxonomy?tab=spek&cat=${c.id}`} className={cat?.id === c.id ? "tab tab-on" : "tab"}>{c.nameId}</Link>)}
           </nav>
           {cat ? (
             <>

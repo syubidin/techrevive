@@ -16,6 +16,10 @@ const schema = z
     TELEGRAM_BOT_TOKEN: z.string().optional(),
     TELEGRAM_CHAT_ID: z.string().optional(),
     NOTIFY_WEBHOOK_URL: z.string().url().optional(),
+    // Email form Kontak lewat Resend (kosong = form email nonaktif, pengunjung diarahkan ke WhatsApp)
+    RESEND_API_KEY: z.string().optional(),
+    CONTACT_EMAIL_TO: z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : typeof v === "string" ? v.trim() : v), z.string().email().optional()),
+    CONTACT_EMAIL_FROM: z.string().optional(),
     // Rahasia untuk /api/cron/maintenance (wajib di production bila memakai cron)
     CRON_SECRET: z.string().min(24).optional(),
   })

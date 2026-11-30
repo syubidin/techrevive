@@ -33,7 +33,7 @@ export function ImportForm() {
           <p className="border-b border-[var(--line)] p-4 font-semibold text-[var(--color-danger-600)]">Tidak ada produk yang disimpan. Perbaiki {state.errors.length} kesalahan berikut lalu unggah ulang.</p>
           <ul className="max-h-80 divide-y divide-[var(--line)] overflow-auto text-sm">
             {state.errors.map((e, i) => (
-              <li key={i} className="flex gap-3 px-4 py-2.5"><span className="chip shrink-0">Baris {e.row}</span><span>{e.message}</span></li>
+              <li key={i} className="flex gap-3 px-4 py-2.5"><span className="shrink-0 font-semibold">Baris {e.row}</span><span>{e.message}</span></li>
             ))}
           </ul>
         </div>

@@ -10,7 +10,7 @@ import { trackStep, TRACK_STEP_COUNT, type TrackStatus } from "@/lib/track";
 import { ClaimPanel } from "./claim-panel";
 import { Icon } from "./icons";
 
-export function TrackForm({ locale, t, waHref }: { locale: Locale; t: Messages; waHref: string }) {
+export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messages; contactHref: string }) {
   const [state, action, pending] = useActionState<TrackState, FormData>(trackAction, null);
   const [refreshing, startRefresh] = useTransition();
   const tr = t.track;
@@ -156,7 +156,7 @@ export function TrackForm({ locale, t, waHref }: { locale: Locale; t: Messages; 
 
             <div className="flex flex-wrap gap-2">
               {d.invoiceToken && <Link href={`/${locale}/invoice/${d.invoiceToken}`} className="btn btn-ghost"><Icon name="receipt" size={18} />{tr.invoice}</Link>}
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-accent"><Icon name="message-circle" size={18} />{tr.helpWa}</a>
+              <Link href={contactHref} className="btn btn-primary"><Icon name="mail" size={18} />{tr.helpWa}</Link>
             </div>
           </div>
         ) : (

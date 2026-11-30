@@ -10,7 +10,6 @@ import { deleteAdmin } from "./actions";
 
 export const metadata = { title: "Admin & peran" };
 
-const ROLE_TONE = { DEVELOPER: "chip-tone-info", OWNER: "chip-tone-ok", STAFF: "" } as const;
 
 export default async function UsersPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const me = await requirePermission("user.manage");
@@ -31,10 +30,10 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           <tbody className="divide-y divide-[var(--line)]">
             {users.map((u) => (
               <tr key={u.id}>
-                <td className="p-3 font-semibold">{u.name}{u.id === me.id && <span className="chip chip-tone-info ml-2 !py-0">Anda</span>}</td>
+                <td className="p-3 font-semibold">{u.name}{u.id === me.id && <span className="muted ml-2 text-xs font-normal">(Anda)</span>}</td>
                 <td className="muted p-3">{u.email}</td>
-                <td className="p-3"><span className={`chip ${ROLE_TONE[u.role]}`}>{ROLE_LABEL[u.role]}</span></td>
-                <td className="p-3"><span className={`chip ${u.isActive ? "chip-tone-ok" : "chip-tone-mute"}`}>{u.isActive ? "Aktif" : "Nonaktif"}</span></td>
+                <td className="p-3">{ROLE_LABEL[u.role]}</td>
+                <td className="p-3"><span className={u.isActive ? "font-semibold text-[var(--color-success-600)]" : "muted"}>{u.isActive ? "Aktif" : "Nonaktif"}</span></td>
                 <td className="muted whitespace-nowrap p-3 text-xs">{u.lastLoginAt ? fmtDateTime(u.lastLoginAt) : "Belum pernah"}</td>
                 <td className="p-3">
                   <div className="flex justify-end gap-2">

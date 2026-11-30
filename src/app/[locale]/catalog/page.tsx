@@ -12,7 +12,6 @@ import { CatalogFilters, type SpecFilter } from "@/components/catalog-filters";
 import { ProductCard } from "@/components/product-card";
 import { FilterSheet } from "@/components/filter-sheet";
 import { Icon } from "@/components/icons";
-import { SearchBox } from "@/components/search-box";
 import { NeedsFinder } from "@/components/needs-finder";
 import { buildFilterChips } from "@/lib/filter-chips";
 import { pageMetadata } from "@/lib/seo";
@@ -134,13 +133,15 @@ export default async function CatalogPage({ params, searchParams }: { params: Pr
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.catalog.title}</h1>
           <p className="muted mt-1 text-sm">{t.catalog.results.replace("{n}", String(total))}</p>
+          <details className="group mt-2 text-sm">
+            <summary className="muted flex min-h-9 cursor-pointer list-none items-center gap-1.5 font-semibold"><Icon name="info" size={16} />{t.catalog.legendTitle}<Icon name="chevron-down" size={14} className="transition-transform group-open:rotate-180" /></summary>
+            <dl className="mt-1 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+              {t.catalog.legend.map((l) => <div key={l.k} className="flex gap-2"><dt className="font-semibold">{l.k}:</dt><dd className="muted">{l.v}</dd></div>)}
+            </dl>
+            <Link href={`/${locale}/policy#status`} className="mt-1 inline-block font-semibold underline underline-offset-4">{t.catalog.legendMore} →</Link>
+          </details>
           <div className="mt-3"><NeedsFinder locale={locale} t={t} categories={categories} auto variant="primary" /></div>
         </div>
-        <form method="get" className="flex w-full min-w-0 gap-2 sm:w-auto" role="search">
-          {[...sp.entries()].filter(([k]) => k !== "q" && k !== "page").map(([k, v], i) => <input key={`${k}${i}`} type="hidden" name={k} value={v} />)}
-          <div className="min-w-0 flex-1 sm:w-80 sm:flex-none"><SearchBox id="catalog-q" locale={locale} t={t} defaultValue={sp.get("q") ?? ""} placeholder={t.catalog.searchPlaceholder} label={t.catalog.searchLabel} /></div>
-          <button className="btn btn-primary" type="submit">{t.hero.search}</button>
-        </form>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-8">
@@ -152,23 +153,23 @@ export default async function CatalogPage({ params, searchParams }: { params: Pr
 
         <section className="min-w-0">
           {chips.length > 0 && (
-            <div className="mb-4 flex flex-wrap items-center gap-2" aria-label={t.catalog.activeFilters}>
+            <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label={t.catalog.activeFilters}>
               {chips.map((c) => (
-                <Link key={c.id} href={chipHref(c.rest)} className="chip bg-[var(--card)] !min-h-9 gap-1.5 pr-2 hover:border-[var(--color-ink-500)]" aria-label={`${t.catalog.clearAll}: ${chipLabel(c.kind, c.value)}`}>
+                <Link key={c.id} href={chipHref(c.rest)} className="chip chip-filter" aria-label={`${t.catalog.clearAll}: ${chipLabel(c.kind, c.value)}`}>
                   {chipLabel(c.kind, c.value)}<Icon name="x" size={14} />
                 </Link>
               ))}
-              <Link href={`/${locale}/catalog`} className="px-2 text-sm font-semibold underline underline-offset-4">{t.catalog.clearAll}</Link>
+              <Link href={`/${locale}/catalog`} className="muted inline-flex min-h-9 items-center underline underline-offset-4">{t.catalog.clearAll}</Link>
             </div>
           )}
 
           {products.length > 0 && <p className="muted mb-3 flex items-start gap-2 text-xs sm:text-sm"><Icon name="compare" size={16} className="mt-0.5 shrink-0" />{t.catalog.compareTip}</p>}
 
-          <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm" aria-label={t.catalog.sortLabel}>
+          <nav className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-[var(--line)] text-sm" aria-label={t.catalog.sortLabel}>
             <span className="muted flex shrink-0 items-center gap-1"><Icon name="sort" size={16} />{t.catalog.sort}:</span>
             {sortOptions.map(([value, label]) => (
               <Link key={value} href={link({ sort: value, page: "1" })} aria-current={sortNow === value ? "true" : undefined}
-                className={`chip shrink-0 !min-h-9 ${sortNow === value ? "!bg-[var(--color-ink-900)] !text-white" : "bg-[var(--card)]"}`}>{label}</Link>
+                className={`-mb-px inline-flex min-h-11 shrink-0 items-center border-b-2 font-semibold ${sortNow === value ? "border-[var(--color-brand-600)] text-[var(--fg)]" : "muted border-transparent hover:text-[var(--fg)]"}`}>{label}</Link>
             ))}
           </nav>
 
