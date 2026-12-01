@@ -47,7 +47,9 @@ export async function assignAction(_prev: AssignState, formData: FormData): Prom
   if (dec.noop) return { ok: true };
 
   // Pembaruan bersyarat: penanggung jawab dan status harus MASIH seperti yang dibaca (anti tabrakan, anti perubahan setelah selesai).
-  const changed = await db.$transaction(async (tx) => {
+  let changed: boolean;
+  try {
+    changed = await db.$transaction(async (tx) => {
     const r = entity === "inquiry"
       ? await tx.inquiry.updateMany({
           where: { id, assigneeId: row.assigneeId, status: { notIn: [...INQUIRY_CLOSED] as InquiryStatus[] } },
@@ -62,7 +64,13 @@ export async function assignAction(_prev: AssignState, formData: FormData): Prom
     if (entity === "inquiry") await tx.inquiryEvent.create({ data: { inquiryId: id, ...ev } });
     else await tx.claimEvent.create({ data: { claimId: id, ...ev } });
     return true;
-  });
+    });
+  } catch (e) {
+    // Kegagalan database tidak boleh menjatuhkan halaman: catat alasannya di log server dan beri pesan yang jelas.
+    const message = e instanceof Error ? e.message : "unknown";
+    console.error(JSON.stringify({ evt: "assign.error", entity, mode, message: message.slice(0, 500) }));
+    return { error: "Penugasan gagal disimpan. Muat ulang halaman lalu coba lagi." + (process.env.NODE_ENV === "development" ? ` [${message.slice(0, 200)}]` : "") };
+  }
   if (!changed) return { error: "Data baru saja berubah. Muat ulang halaman lalu coba lagi." };
 
   await audit(me.id, `${entity}.assign`, entity === "inquiry" ? "Inquiry" : "WarrantyClaim", id, { from: row.assigneeId, to: dec.assigneeId });
