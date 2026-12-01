@@ -1,61 +1,139 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { enter } from "@/lib/anim";
-import { confirmReceivedAction, trackAction, type TrackState } from "@/app/[locale]/track/actions";
+import { confirmReceivedAction, trackAction, type TrackData } from "@/app/[locale]/track/actions";
 import type { Locale } from "@/config/site";
 import { formatDate, formatIdr, type Messages } from "@/lib/i18n";
-import { trackStep, TRACK_STEP_COUNT, type TrackStatus } from "@/lib/track";
+import { trackStep, type TrackStatus } from "@/lib/track";
 import { ClaimPanel } from "./claim-panel";
+import { CopyButton } from "./copy-button";
 import { Icon } from "./icons";
+import { OrderStepper } from "./order-stepper";
+import { ReviewPanel } from "./review-panel";
 
-export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messages; contactHref: string }) {
-  const [state, action, pending] = useActionState<TrackState, FormData>(trackAction, null);
-  const [refreshing, startRefresh] = useTransition();
+type Creds = { code: string; phone: string };
+type LookupError = "notFound" | "rateLimited" | "generic";
+const KEY = "tr-creds"; // sessionStorage: hanya di tab ini, hilang saat tab ditutup
+const STALE_MS = 60_000;
+const isFinal = (s: TrackStatus) => s === "DELIVERED" || s === "CANCELLED" || s === "EXPIRED";
+
+export function TrackForm({ locale, t, contactHref, initialCode = "" }: { locale: Locale; t: Messages; contactHref: string; initialCode?: string }) {
   const tr = t.track;
-  const d = state?.ok ? state.data : null;
+  const [d, setD] = useState<TrackData | null>(null);
+  const [error, setError] = useState<LookupError | null>(null);
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<number | null>(null);
+  const [pending, startLookup] = useTransition();
   const result = useRef<HTMLDivElement>(null);
-  const creds = useRef({ code: "", phone: "" });
+  const creds = useRef<Creds>({ code: "", phone: "" });
   const [confirming, startConfirm] = useTransition();
-  const [confirmError, setConfirmError] = useState<"notFound" | "rateLimited" | "generic" | null>(null);
+  const [confirmError, setConfirmError] = useState<LookupError | null>(null);
   const [thanks, setThanks] = useState(false);
-  useEffect(() => { if (d) void enter(result.current, "bottom"); }, [d]);
-  const done = d?.status === "DELIVERED" || thanks;
-  const step = d ? (done ? 5 : trackStep(d.status)) : -1;
-  const info = d ? tr.status[d.status as TrackStatus] : null;
+  const [origin, setOrigin] = useState("");
+
+  /** Cari/ perbarui. `silent` = pembaruan latar belakang: data lama tetap tampil bila gagal. */
+  const lookup = (c: Creds, silent = false) => {
+    const fd = new FormData();
+    fd.set("code", c.code); fd.set("phone", c.phone);
+    startLookup(async () => {
+      const r = await trackAction(null, fd);
+      if (r?.ok) {
+        creds.current = c; setD(r.data); setError(null); setRefreshFailed(false); setUpdatedAt(Date.now());
+        try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch { /* mode privat: tetap jalan tanpa penyimpanan */ }
+      } else if (silent) {
+        setRefreshFailed(true);
+      } else {
+        setError(r && !r.ok ? r.error : "generic"); setD(null);
+        try { sessionStorage.removeItem(KEY); } catch { /* abaikan */ }
+      }
+    });
+  };
+  const refresh = () => { if (creds.current.code) lookup(creds.current, true); };
+
+  // Pulihkan pencarian terakhir di tab ini (kecuali tautan membawa kode lain), jadi kembali ke halaman tidak perlu isi ulang.
+  useEffect(() => {
+    setOrigin(window.location.origin);
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Creds | null;
+      if (saved?.code && saved.phone && (!initialCode || saved.code === initialCode.toUpperCase())) { creds.current = saved; lookup(saved, false); }
+    } catch { /* abaikan */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { if (d) void enter(result.current, "bottom"); }, [d === null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Saat tab kembali terlihat dan data sudah > 1 menit, perbarui diam-diam (tidak ada polling terus-menerus; batas percobaan tetap aman).
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState === "visible" && d && !isFinal(d.status) && updatedAt && Date.now() - updatedAt > STALE_MS) refresh();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  });
+
+  const status: TrackStatus | null = d ? (thanks ? "DELIVERED" : d.status) : null;
+  const done = status === "DELIVERED";
+  const cancelled = !!status && trackStep(status) < 0;
+  const info = status ? tr.status[status] : null;
+  const code = creds.current.code;
+  const link = origin ? `${origin}/${locale}/track?code=${encodeURIComponent(code)}` : "";
+  const clock = updatedAt ? new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", { timeStyle: "short", timeZone: "Asia/Jakarta" }).format(updatedAt) : "";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
-      <form
-        action={(fd) => {
-          creds.current = { code: String(fd.get("code") ?? ""), phone: String(fd.get("phone") ?? "") };
-          setThanks(false); setConfirmError(null);
-          return action(fd);
-        }}
-        className="card space-y-4 p-5 lg:sticky lg:top-24 lg:self-start"
-      >
-        <div>
-          <label htmlFor="code" className="label">{tr.code}</label>
-          <input id="code" name="code" className="input uppercase" placeholder={tr.codeHint} required maxLength={20} autoComplete="off" />
+      {d ? (
+        <div className="card space-y-4 p-5 lg:sticky lg:top-24 lg:self-start">
+          <div>
+            <p className="muted text-xs font-semibold uppercase tracking-wide">{tr.codeLabel}</p>
+            <p className="mt-1 break-all font-mono text-lg font-bold">{code}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <CopyButton text={code} label={tr.copyCode} copiedLabel={tr.copied} />
+            <CopyButton text={link} label={tr.copyLink} copiedLabel={tr.copied} />
+          </div>
+          <button type="button" onClick={refresh} disabled={pending} className="btn btn-primary w-full">
+            <Icon name="refresh" size={18} className={pending ? "animate-spin" : ""} />{pending ? tr.refreshing : tr.refresh}
+          </button>
+          {updatedAt && <p className="muted text-center text-xs" aria-live="polite">{tr.updatedAt.replace("{time}", clock)}</p>}
+          {refreshFailed && <p role="alert" className="text-xs text-red-700 dark:text-red-300">{tr.refreshFailed}</p>}
+          <button type="button" className="btn btn-ghost btn-sm w-full" onClick={() => { setD(null); setThanks(false); setError(null); creds.current = { code: "", phone: "" }; try { sessionStorage.removeItem(KEY); } catch { /* abaikan */ } }}>
+            {tr.newSearch}
+          </button>
         </div>
-        <div>
-          <label htmlFor="phone" className="label">{tr.phone}</label>
-          <input id="phone" name="phone" type="tel" inputMode="tel" className="input" placeholder="08xxxxxxxxxx" required maxLength={20} autoComplete="tel" />
-        </div>
-        <button type="submit" disabled={pending} className="btn btn-primary w-full">
-          <Icon name={pending ? "refresh" : "search"} size={18} className={pending ? "animate-spin" : ""} />
-          {pending ? tr.checking : tr.submit}
-        </button>
-        {state && !state.ok && (
-          <p role="alert" className="flex gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
-            <Icon name="alert" size={18} className="mt-0.5 shrink-0" />{tr[state.error]}
-          </p>
-        )}
-      </form>
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            setThanks(false); setConfirmError(null);
+            lookup({ code: String(fd.get("code") ?? ""), phone: String(fd.get("phone") ?? "") });
+          }}
+          className="card space-y-4 p-5 lg:sticky lg:top-24 lg:self-start"
+        >
+          <div>
+            <label htmlFor="code" className="label">{tr.code}</label>
+            <input id="code" name="code" defaultValue={initialCode} className="input uppercase" placeholder={tr.codeHint} required maxLength={20} autoComplete="off" />
+          </div>
+          <div>
+            <label htmlFor="phone" className="label">{tr.phone}</label>
+            <input id="phone" name="phone" type="tel" inputMode="tel" className="input" placeholder="08xxxxxxxxxx" required maxLength={20} autoComplete="tel" autoFocus={!!initialCode} />
+            {initialCode && <p className="muted mt-1 text-xs">{tr.prefillHint}</p>}
+          </div>
+          <button type="submit" disabled={pending} className="btn btn-primary w-full">
+            <Icon name={pending ? "refresh" : "search"} size={18} className={pending ? "animate-spin" : ""} />
+            {pending ? tr.checking : tr.submit}
+          </button>
+          {error && (
+            <p role="alert" className="flex gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
+              <Icon name="alert" size={18} className="mt-0.5 shrink-0" />{tr[error]}
+            </p>
+          )}
+        </form>
+      )}
 
       <div aria-live="polite">
-        {d && info ? (
+        {d && info && status ? (
           <div ref={result} className="card space-y-6 p-5 sm:p-6">
             <div>
               <p className="muted text-xs font-semibold uppercase tracking-wide">{tr.product}</p>
@@ -63,21 +141,10 @@ export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messa
               <p className="muted mt-1 text-sm">{tr.created}: {formatDate(d.createdAt, locale)}</p>
             </div>
 
-            {step >= 0 ? (
-              <ol className="grid grid-cols-6 gap-1" aria-label="Progress">
-                {tr.steps.slice(0, TRACK_STEP_COUNT).map((label, i) => (
-                  <li key={label} className="flex flex-col items-center gap-1.5 text-center" aria-current={i === step ? "step" : undefined}>
-                    <span className={`grid h-8 w-8 place-items-center rounded-full border text-xs font-bold ${i < step || (done && i === step) ? "border-green-600 bg-green-600 text-white" : i === step ? "border-[var(--color-ink-900)] bg-[var(--color-ink-900)] text-white" : "border-[var(--line)] muted"}`}>
-                      {i < step || (done && i === step) ? <Icon name="check" size={14} /> : i + 1}
-                    </span>
-                    <span className={`text-[11px] leading-tight sm:text-xs ${i === step ? "font-bold" : "muted"}`}>{label}</span>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
+            <OrderStepper status={status} labels={tr.steps} ariaLabel="Progress" />
 
-            <div className={`flex gap-3 rounded-xl border p-4 ${step < 0 ? "border-red-500/40 bg-red-500/10" : "border-[var(--line)] bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]"}`}>
-              <Icon name={step < 0 ? "alert" : done ? "circle-check" : "info"} className={`mt-0.5 shrink-0 ${done ? "text-green-600" : ""}`} />
+            <div className={`flex gap-3 rounded-xl border p-4 ${cancelled ? "border-red-500/40 bg-red-500/10" : "border-[var(--line)] bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]"}`}>
+              <Icon name={cancelled ? "alert" : done ? "circle-check" : "info"} className={`mt-0.5 shrink-0 ${done ? "text-green-600" : ""}`} />
               <div><p className="font-bold">{done ? tr.status.DELIVERED.t : info.t}</p><p className="muted mt-1 text-sm">{done ? tr.status.DELIVERED.d : info.d}</p></div>
             </div>
 
@@ -88,7 +155,7 @@ export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messa
               </div>
             )}
 
-            {d.status === "SHIPPED" && !thanks && (
+            {status === "SHIPPED" && (
               <div className="space-y-2">
                 <button
                   type="button"
@@ -99,7 +166,7 @@ export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messa
                     fd.set("code", creds.current.code); fd.set("phone", creds.current.phone);
                     startConfirm(async () => {
                       const r = await confirmReceivedAction(fd);
-                      if (r?.ok) { setThanks(true); setConfirmError(null); } else setConfirmError(r && !r.ok ? r.error : "generic");
+                      if (r?.ok) { setThanks(true); setConfirmError(null); lookup(creds.current, true); } else setConfirmError(r && !r.ok ? r.error : "generic");
                     });
                   }}
                 >
@@ -111,11 +178,11 @@ export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messa
               </div>
             )}
 
-            {d.history.length > 1 && !thanks && (
+            {d.history.length > 1 && (
               <ol className="space-y-2 border-l-2 border-[var(--line)] pl-4 text-sm" aria-label={tr.timeline}>
                 {[...d.history].reverse().map((h, i) => (
                   <li key={`${h.status}-${h.at}`} className="relative">
-                    <span className={`absolute -left-[1.4rem] top-1.5 h-2.5 w-2.5 rounded-full ${i === 0 ? "bg-[var(--color-ink-900)]" : "bg-[var(--color-ink-300)]"}`} aria-hidden />
+                    <span className={`absolute -left-[1.7rem] top-0.5 grid h-4 w-4 place-items-center rounded-full bg-green-600 text-white ${i === 0 ? "ring-4 ring-green-600/20" : ""}`} aria-hidden><Icon name="check" size={10} strokeWidth={3} /></span>
                     <p className={i === 0 ? "font-bold" : ""}>{tr.status[h.status].t}</p>
                     <p className="muted text-xs">{new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" }).format(new Date(h.at))}</p>
                   </li>
@@ -142,17 +209,10 @@ export function TrackForm({ locale, t, contactHref }: { locale: Locale; t: Messa
               )}
             </dl>
 
-            {d.warranty && (
-              <ClaimPanel
-                locale={locale} t={t} warranty={d.warranty} creds={creds.current}
-                onChanged={() => {
-                  const fd = new FormData();
-                  fd.set("code", creds.current.code); fd.set("phone", creds.current.phone);
-                  startRefresh(() => action(fd));
-                }}
-              />
-            )}
-            {refreshing && <span className="sr-only" role="status">{tr.checking}</span>}
+            {d.status === "DELIVERED" && <ReviewPanel t={t} review={d.review} creds={creds.current} onChanged={refresh} />}
+
+            {d.warranty && <ClaimPanel locale={locale} t={t} warranty={d.warranty} creds={creds.current} onChanged={refresh} />}
+            {pending && <span className="sr-only" role="status">{tr.checking}</span>}
 
             <div className="flex flex-wrap gap-2">
               {d.invoiceToken && <Link href={`/${locale}/invoice/${d.invoiceToken}`} className="btn btn-ghost"><Icon name="receipt" size={18} />{tr.invoice}</Link>}

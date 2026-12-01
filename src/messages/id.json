@@ -246,7 +246,16 @@
     "askWaText": "Halo TechRevive, saya tertarik dengan {name} ({sku}).",
     "priceNote": "Harga final dikunci 24 jam setelah dikonfirmasi.",
     "askSimilar": "Tanya unit serupa",
-    "askSimilarText": "Halo TechRevive, unit {name} ({sku}) sudah habis. Apakah ada unit serupa?"
+    "askSimilarText": "Halo TechRevive, unit {name} ({sku}) sudah habis. Apakah ada unit serupa?",
+    "reviewsTitle": "Ulasan pembeli",
+    "reviewsCount": "{n} ulasan",
+    "verifiedBuyer": "Pembeli terverifikasi",
+    "reviewsMore": "Tampilkan ulasan lainnya",
+    "copyCode": "Salin kode",
+    "copyLink": "Salin tautan pelacakan",
+    "copied": "Tersalin",
+    "trackNow": "Lacak pesanan",
+    "successHint": "Simpan kode ini. Anda bisa melacak pesanan kapan saja di halaman Lacak Pesanan dengan kode dan nomor WhatsApp Anda."
   },
   "availability": {
     "CHECK": "Check QC",
@@ -713,7 +722,44 @@
       }
     },
     "policyNote": "Pastikan segel garansi masih utuh dan siapkan video unboxing tanpa edit.",
-    "policyLink": "Baca Kebijakan Garansi & Pengembalian lengkap →"
+    "policyLink": "Baca Kebijakan Garansi & Pengembalian lengkap →",
+    "refresh": "Perbarui status",
+    "refreshing": "Memperbarui…",
+    "updatedAt": "Diperbarui {time}",
+    "refreshFailed": "Gagal memperbarui. Data di bawah mungkin belum yang terbaru.",
+    "copyCode": "Salin kode",
+    "copyLink": "Salin tautan",
+    "copied": "Tersalin",
+    "saveHint": "Simpan kode ini untuk melacak pesanan. Nomor WhatsApp tetap diminta demi keamanan.",
+    "codeLabel": "Kode pesanan",
+    "newSearch": "Cek pesanan lain",
+    "prefillHint": "Kode terisi dari tautan. Masukkan nomor WhatsApp Anda.",
+    "review": {
+      "title": "Bagikan pengalaman Anda",
+      "intro": "Ulasan Anda membantu pembeli lain. Akan tampil di halaman produk setelah kami periksa.",
+      "rating": "Penilaian",
+      "ratingOf": "{n} dari 5 bintang",
+      "body": "Ulasan Anda",
+      "bodyHint": "Ceritakan kondisi barang, kecepatan layanan, dan kesan Anda.",
+      "counter": "{n}/{max}",
+      "submit": "Kirim ulasan",
+      "sending": "Mengirim…",
+      "pendingT": "Ulasan Anda sedang diperiksa",
+      "pendingD": "Terima kasih. Ulasan akan tampil di halaman produk setelah disetujui tim kami.",
+      "approvedT": "Ulasan Anda sudah tayang",
+      "approvedD": "Terima kasih sudah berbagi pengalaman.",
+      "rejectedT": "Ulasan belum dapat ditayangkan",
+      "rejectedD": "Ulasan tidak sesuai pedoman kami.",
+      "reason": "Alasan",
+      "errors": {
+        "invalidRating": "Pilih jumlah bintang dulu.",
+        "invalidBody": "Ulasan minimal 10 dan maksimal 800 karakter.",
+        "duplicate": "Pesanan ini sudah memiliki ulasan.",
+        "notFound": "Data tidak ditemukan. Periksa kembali kode dan nomor WhatsApp Anda.",
+        "rateLimited": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
+        "generic": "Terjadi kendala. Coba lagi beberapa saat."
+      }
+    }
   },
   "aboutPage": {
     "title": "Tentang TechRevive",

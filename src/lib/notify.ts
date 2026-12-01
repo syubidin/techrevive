@@ -15,6 +15,9 @@ export const msgFollowUps = (items: Array<{ code: string; customerName: string }
 export const msgNewClaim = (c: { code: string; inquiryCode: string; customerName: string }, baseUrl: string, id: string) =>
   `[KLAIM] Klaim garansi baru ${c.code}\n${c.customerName} · pesanan ${c.inquiryCode}\n${baseUrl}/admin/claims/${id}`;
 
+export const msgNewReview = (r: { rating: number; customerName: string }, baseUrl: string) =>
+  `[ULASAN] Ulasan baru ${"★".repeat(r.rating)} dari ${r.customerName}, menunggu persetujuan\n${baseUrl}/admin/reviews`;
+
 export const msgExpired = (n: number) => `[KEDALUWARSA] ${n} penawaran kedaluwarsa otomatis.`;
 
 /** Kirim ke semua kanal yang dikonfigurasi. Tidak pernah melempar; mengembalikan true bila ada kanal yang berhasil. */

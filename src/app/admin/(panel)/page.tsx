@@ -64,6 +64,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const inquiryLine = buckets.map((b) => ({ label: b.key.slice(8) + "/" + b.key.slice(5, 7), value: b.n }));
   const categoryPie = soldByCategory.map((c) => ({ label: c.nameId, value: Number(c.n) }));
 
+  const pendingReviews = can(me.role, "review.moderate") ? await db.review.count({ where: { status: "PENDING" } }) : 0;
   const n = (...keys: string[]) => keys.reduce((a, k) => a + (statusCount[k] ?? 0), 0);
   const kpis = [
     { label: "Perlu dibalas", value: n("NEW", "CONTACTED", "SUPPLIER_CHECKING"), href: "/admin/inquiries?g=reply", icon: "inbox" as IconName },
@@ -77,6 +78,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   return (
     <div className="space-y-8">
       <AdminPageHeader title="Dashboard" icon="dashboard" />
+      {pendingReviews > 0 && (
+        <Link href="/admin/reviews?s=PENDING" className="card flex items-center gap-3 p-4 text-sm transition hover:bg-[var(--color-ink-100)] dark:hover:bg-[var(--color-ink-800)]">
+          <Icon name="star" size={18} className="shrink-0 text-amber-500" /><span><b>{pendingReviews}</b> ulasan menunggu persetujuan</span><Icon name="chevron-right" size={16} className="muted ml-auto" />
+        </Link>
+      )}
       {denied && <p className="card flex gap-2 p-4 text-sm text-[var(--color-danger-600)]"><Icon name="lock" size={18} className="shrink-0" />Anda tidak punya akses ke halaman tersebut.</p>}
       {staleVerified > 0 && <p className="card flex gap-2 p-4 text-sm"><Icon name="alert" size={18} className="mt-0.5 shrink-0 text-amber-600" /><span>{staleVerified} produk berstatus “Tersedia” sudah lebih dari 48 jam dan otomatis tampil sebagai “Check QC”. Pastikan unit masih siap, lalu konfirmasi ulang.</span></p>}
 

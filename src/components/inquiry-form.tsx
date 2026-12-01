@@ -7,6 +7,7 @@ import { JABODETABEK_CITIES } from "@/lib/shipping";
 import { normalizeIdPhone } from "@/lib/phone";
 import type { Locale } from "@/config/site";
 import type { Messages } from "@/lib/i18n";
+import { CopyButton } from "./copy-button";
 
 type State = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string } | { kind: "done"; waUrl: string; code: string };
 
@@ -61,10 +62,19 @@ export function InquiryForm({ productId, locale, t, turnstileSiteKey }: { produc
 
   if (state.kind === "done") {
     return (
-      <div className="card space-y-3 p-5" role="status">
+      <div className="card space-y-4 p-5" role="status">
         <p className="font-semibold">{t.product.success}</p>
-        <p className="muted text-sm">Kode / Code: <span className="font-mono font-bold">{state.code}</span></p>
+        <div className="rounded-xl border border-[var(--line)] p-3">
+          <p className="muted text-xs font-semibold uppercase tracking-wide">{t.track.codeLabel}</p>
+          <p className="mt-1 break-all font-mono text-lg font-bold">{state.code}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <CopyButton text={state.code} label={t.product.copyCode} copiedLabel={t.product.copied} />
+            <CopyButton text={`${window.location.origin}/${locale}/track?code=${encodeURIComponent(state.code)}`} label={t.product.copyLink} copiedLabel={t.product.copied} />
+          </div>
+        </div>
+        <p className="muted text-xs">{t.product.successHint}</p>
         <a href={state.waUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full">{t.product.openWa}</a>
+        <Link href={`/${locale}/track?code=${encodeURIComponent(state.code)}`} className="btn btn-ghost w-full">{t.product.trackNow}</Link>
       </div>
     );
   }

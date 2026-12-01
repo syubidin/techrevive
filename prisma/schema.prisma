@@ -201,6 +201,7 @@ model Product {
 
   images        ProductImage[]
   inquiries     Inquiry[]
+  reviews       Review[]
 
   @@index([status, deletedAt, categoryId, brandId])
   @@index([sellPrice])
@@ -256,6 +257,7 @@ model Inquiry {
 
   events          InquiryEvent[]
   order           Order?
+  review          Review?
 
   @@index([assigneeId, status])
   @@index([phone, productId, createdAt])
@@ -381,4 +383,33 @@ model RateBucket {
   resetAt DateTime
 
   @@index([resetAt])
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// Ulasan pembeli. Satu per pesanan (inquiryId unik), baru tampil publik setelah disetujui admin.
+model Review {
+  id             String       @id @default(cuid())
+  productId      String
+  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  inquiryId      String       @unique
+  inquiry        Inquiry      @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  customerName   String       // nama asli; yang tampil publik disamarkan (lihat lib/review.ts)
+  rating         Int          // 1..5
+  body           String       // maks 800 karakter
+  status         ReviewStatus @default(PENDING)
+  rejectReason   String?
+  editedByAdmin  Boolean      @default(false)
+  moderatedById  String?
+  moderatedAt    DateTime?
+  ipHash         String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([productId, status, createdAt])
+  @@index([status, createdAt])
 }

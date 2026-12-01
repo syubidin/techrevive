@@ -33,3 +33,16 @@ export function normalizeCode(raw: string): string | null {
   const c = raw.trim().toUpperCase().replace(/\s+/g, "");
   return /^TR-\d{6}-[A-Z0-9]{4}$/.test(c) ? c : null;
 }
+
+export type StepState = "done" | "current" | "todo";
+
+/**
+ * Status tiap tahap untuk checklist: tahap yang sudah lewat = "done", tahap yang sedang ditunggu = "current".
+ * "Masuk" selalu selesai begitu pesanan ada; DELIVERED mencentang semua. Batal/kedaluwarsa: kosong.
+ */
+export function stepStates(status: TrackStatus): StepState[] {
+  const s = trackStep(status);
+  if (s < 0) return [];
+  const doneCount = status === "DELIVERED" ? TRACK_STEP_COUNT : Math.max(s, 1);
+  return Array.from({ length: TRACK_STEP_COUNT }, (_, i) => (i < doneCount ? "done" : i === doneCount ? "current" : "todo"));
+}

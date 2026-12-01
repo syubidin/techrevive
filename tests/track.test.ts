@@ -26,3 +26,14 @@ test("kode dinormalkan dan divalidasi", () => {
   assert.equal(normalizeCode("'; DROP TABLE"), null);
   assert.equal(normalizeCode(""), null);
 });
+
+import { stepStates } from "../src/lib/track.ts";
+
+test("checklist: tahap yang sudah lewat tercentang, tahap berikutnya aktif", () => {
+  assert.deepEqual(stepStates("NEW"), ["done", "current", "todo", "todo", "todo", "todo"]);
+  assert.deepEqual(stepStates("QUOTED"), ["done", "current", "todo", "todo", "todo", "todo"]);
+  assert.deepEqual(stepStates("AWAITING_PAYMENT"), ["done", "done", "current", "todo", "todo", "todo"]);
+  assert.deepEqual(stepStates("SHIPPED"), ["done", "done", "done", "done", "current", "todo"]);
+  assert.deepEqual(stepStates("DELIVERED"), Array(6).fill("done"));
+  assert.deepEqual(stepStates("CANCELLED"), []);
+});

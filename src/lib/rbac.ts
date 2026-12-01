@@ -43,6 +43,8 @@ export const PERMISSIONS = {
   "inquiry.assignOthers": MANAGEMENT,
   /** Memproses klaim garansi dan service. */
   "claim.manage": ALL,
+  /** Menyetujui, menolak, mengubah, dan menghapus ulasan pembeli (tampil publik di halaman produk). */
+  "review.moderate": MANAGEMENT,
   "report.view": MANAGEMENT,
   // Katalog dan pengaturan
   "product.manage": MANAGEMENT,

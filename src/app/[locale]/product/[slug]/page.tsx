@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/config/site";
 import { db } from "@/lib/db";
-import { formatIdr, getMessages, pick } from "@/lib/i18n";
+import { formatDate, formatIdr, getMessages, pick } from "@/lib/i18n";
 import { effectiveAvailability, publicProductSelect } from "@/lib/products";
 import { AvailabilityBadge } from "@/components/availability-badge";
 import { CompareToggle } from "@/components/compare-toggle";
@@ -13,6 +13,8 @@ import { ProductCard } from "@/components/product-card";
 import { Gallery } from "@/components/gallery";
 import { Icon, categoryIcon } from "@/components/icons";
 import { waLink } from "@/lib/contact";
+import { Stars } from "@/components/review-panel";
+import { maskName, summarize } from "@/lib/review";
 import { GradeBadge } from "@/components/grade-badge";
 import { JsonLd } from "@/components/json-ld";
 import { abs, breadcrumbLd, pageMetadata, siteUrl } from "@/lib/seo";
@@ -66,6 +68,13 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
     .findMany({ where: { status: "PUBLISHED", deletedAt: null, categoryId: p.categoryId, id: { not: p.id } }, select: publicProductSelect, take: 4, orderBy: { createdAt: "desc" } })
     .catch(() => []);
 
+  // Hanya ulasan yang disetujui; nama disamarkan di server sehingga nama lengkap tidak pernah dikirim ke browser.
+  const [reviewRows, ratingGroups] = await Promise.all([
+    db.review.findMany({ where: { productId: p.id, status: "APPROVED" }, orderBy: { createdAt: "desc" }, take: 20, select: { id: true, rating: true, body: true, customerName: true, createdAt: true } }).catch(() => []),
+    db.review.groupBy({ by: ["rating"], where: { productId: p.id, status: "APPROVED" }, _count: { _all: true } }).catch(() => []),
+  ]);
+  const rating = summarize(Object.fromEntries(ratingGroups.map((g) => [g.rating, g._count._all])));
+
   // JSON-LD: availability sengaja tidak dinyatakan InStock kecuali sudah terverifikasi.
   const url = abs(`/${locale}/product/${p.slug}`);
   const catLabel = pick(locale, p.category.nameId, p.category.nameEn);
@@ -87,6 +96,12 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       ...(p.batteryHealth != null ? [{ "@type": "PropertyValue", name: "Battery health", value: p.batteryHealth, unitText: "%" }] : []),
       ...attrs.map(([k, v]) => ({ "@type": "PropertyValue", name: k, value: String(v) })),
     ],
+    ...(rating.count > 0 && rating.avg != null
+      ? {
+          aggregateRating: { "@type": "AggregateRating", ratingValue: rating.avg, reviewCount: rating.count, bestRating: 5, worstRating: 1 },
+          review: reviewRows.slice(0, 5).map((r) => ({ "@type": "Review", reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 }, author: { "@type": "Person", name: maskName(r.customerName) }, datePublished: r.createdAt.toISOString().slice(0, 10), reviewBody: r.body })),
+        }
+      : {}),
     warranty: { "@type": "WarrantyPromise", durationOfWarranty: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" }, warrantyScope: "https://schema.org/FullWarranty" },
     offers: {
       "@type": "Offer",
@@ -114,6 +129,13 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
     ...(p.batteryHealth != null ? [{ icon: "battery" as const, label: t.product.battery, value: `${p.batteryHealth}%` }] : []),
     { icon: "tag", label: t.product.sku, value: p.sku },
   ];
+
+  const reviewItem = (r: (typeof reviewRows)[number]) => (
+    <li key={r.id} className="card space-y-2 p-4">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><Stars rating={r.rating} /><span className="text-sm font-semibold">{maskName(r.customerName)}</span><span className="chip chip-tone-ok"><Icon name="badge-check" size={12} />{t.product.verifiedBuyer}</span><span className="muted ml-auto text-xs">{formatDate(r.createdAt.toISOString(), locale)}</span></div>
+      <p className="whitespace-pre-line text-sm leading-relaxed">{r.body}</p>
+    </li>
+  );
 
   return (
     <div className="container-x py-6 pb-28 sm:py-10 lg:pb-10">
@@ -153,6 +175,22 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               <ul className="mt-3 flex flex-wrap gap-2">
                 {p.features.map((f) => <li key={f} className="chip capitalize"><Icon name="check" size={14} />{f.replace(/-/g, " ")}</li>)}
               </ul>
+            </section>
+          )}
+
+          {rating.count > 0 && rating.avg != null && (
+            <section className="mt-8" aria-labelledby="reviews-h">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h2 id="reviews-h" className="text-xl font-bold">{t.product.reviewsTitle}</h2>
+                <span className="flex items-center gap-2 text-sm"><Stars rating={Math.round(rating.avg)} /><b>{rating.avg.toFixed(1)}</b><span className="muted">· {t.product.reviewsCount.replace("{n}", String(rating.count))}</span></span>
+              </div>
+              <ul className="mt-4 space-y-3">{reviewRows.slice(0, 3).map(reviewItem)}</ul>
+              {reviewRows.length > 3 && (
+                <details className="mt-3 group">
+                  <summary className="btn btn-ghost btn-sm cursor-pointer list-none group-open:hidden">{t.product.reviewsMore}</summary>
+                  <ul className="space-y-3">{reviewRows.slice(3).map(reviewItem)}</ul>
+                </details>
+              )}
             </section>
           )}
 

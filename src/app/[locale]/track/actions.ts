@@ -11,7 +11,8 @@ import { rateLimit } from "@/lib/rate-limit";
 import { ALL_TRACK_STATUSES, normalizeCode, type TrackStatus } from "@/lib/track";
 import { claimBlocker, claimCode, cleanIssue, warrantyOf, type ClaimBlock } from "@/lib/warranty";
 import { CLAIM_OPEN, type ClaimStatus } from "@/lib/claim-flow";
-import { msgNewClaim, notify } from "@/lib/notify";
+import { msgNewClaim, msgNewReview, notify } from "@/lib/notify";
+import { cleanRating, cleanReviewBody, type ReviewStatusKey } from "@/lib/review";
 import { getEnv } from "@/lib/env";
 
 export interface TrackData {
@@ -32,6 +33,8 @@ export interface TrackData {
     blocker: ClaimBlock | null;
     claims: Array<{ code: string; status: ClaimStatus; issue: string; resolution: string | null; createdAt: string; cancellable: boolean }>;
   } | null;
+  /** Ulasan pembeli untuk pesanan ini; null bila belum menulis. */
+  review: { status: ReviewStatusKey; rating: number; body: string; rejectReason: string | null } | null;
 }
 export type TrackState = { ok: true; data: TrackData } | { ok: false; error: "notFound" | "rateLimited" | "generic" } | null;
 
@@ -53,6 +56,7 @@ export async function trackAction(_prev: TrackState, formData: FormData): Promis
       where: { code },
       select: {
         phone: true, status: true, createdAt: true, quotedPrice: true, quoteExpiresAt: true, productSnapshot: true,
+        review: { select: { status: true, rating: true, body: true, rejectReason: true } },
         events: { where: { type: "status_changed" }, orderBy: { createdAt: "asc" }, take: 30, select: { createdAt: true, data: true } },
         order: {
           select: {
@@ -92,6 +96,7 @@ export async function trackAction(_prev: TrackState, formData: FormData): Promis
       data: {
         history,
         warranty,
+        review: inq.review,
         status: inq.status,
         productName: snap.name ?? "-",
         createdAt: inq.createdAt.toISOString(),
@@ -236,6 +241,43 @@ export async function cancelClaimAction(formData: FormData): Promise<ClaimAction
     return { ok: true };
   } catch (e) {
     console.error(JSON.stringify({ evt: "track.claim.cancel.error", message: e instanceof Error ? e.message : "unknown" }));
+    return { ok: false, error: "generic" };
+  }
+}
+
+export type ReviewActionState = { ok: true } | { ok: false; error: "notFound" | "rateLimited" | "generic" | "invalidRating" | "invalidBody" | "duplicate" } | null;
+
+/**
+ * Pembeli menulis ulasan setelah barang diterima (status Selesai). Satu ulasan per pesanan; masuk sebagai "Menunggu"
+ * dan baru tampil publik setelah disetujui admin. Verifikasi kode + nomor WhatsApp sama seperti Lacak Pesanan.
+ */
+export async function submitReviewAction(formData: FormData): Promise<ReviewActionState> {
+  try {
+    const ip = await clientIpHash();
+    const rl = await rateLimit(`review:${ip}`, 5, 600, { durable: true });
+    if (!rl.allowed) return { ok: false, error: "rateLimited" };
+    const rating = cleanRating(formData.get("rating"));
+    if (!rating) return { ok: false, error: "invalidRating" };
+    const body = cleanReviewBody(String(formData.get("body") ?? ""));
+    if (!body) return { ok: false, error: "invalidBody" };
+    const buyer = await verifyBuyer(formData);
+    if (!buyer) return { ok: false, error: "notFound" };
+    const inq = await db.inquiry.findUnique({ where: { id: buyer.inq.id }, select: { productId: true } });
+    if (!inq) return { ok: false, error: "notFound" };
+    let review;
+    try {
+      review = await db.review.create({ data: { productId: inq.productId, inquiryId: buyer.inq.id, customerName: buyer.inq.customerName, rating, body, ipHash: ip } });
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") return { ok: false, error: "duplicate" }; // inquiryId unik
+      throw e;
+    }
+    await audit(null, "review.submit", "Review", review.id, { rating, via: "customer" });
+    revalidatePath("/admin/reviews");
+    revalidatePath("/admin");
+    after(() => notify(msgNewReview({ rating, customerName: buyer.inq.customerName }, getEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, ""))));
+    return { ok: true };
+  } catch (e) {
+    console.error(JSON.stringify({ evt: "track.review.error", message: e instanceof Error ? e.message : "unknown" }));
     return { ok: false, error: "generic" };
   }
 }

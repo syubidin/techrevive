@@ -246,7 +246,16 @@
     "askWaText": "Hi TechRevive, I'm interested in {name} ({sku}).",
     "priceNote": "Final price is locked for 24 hours after confirmation.",
     "askSimilar": "Ask similar unit",
-    "askSimilarText": "Hi TechRevive, {name} ({sku}) is sold out. Do you have a similar unit?"
+    "askSimilarText": "Hi TechRevive, {name} ({sku}) is sold out. Do you have a similar unit?",
+    "reviewsTitle": "Buyer reviews",
+    "reviewsCount": "{n} reviews",
+    "verifiedBuyer": "Verified buyer",
+    "reviewsMore": "Show more reviews",
+    "copyCode": "Copy code",
+    "copyLink": "Copy tracking link",
+    "copied": "Copied",
+    "trackNow": "Track order",
+    "successHint": "Keep this code. You can track your order any time on the Track Order page with your code and WhatsApp number."
   },
   "availability": {
     "CHECK": "QC Check",
@@ -713,7 +722,44 @@
       }
     },
     "policyNote": "Make sure your warranty seal is intact and prepare an unedited unboxing video.",
-    "policyLink": "Read our full Warranty & Return Policy →"
+    "policyLink": "Read our full Warranty & Return Policy →",
+    "refresh": "Refresh status",
+    "refreshing": "Refreshing…",
+    "updatedAt": "Updated {time}",
+    "refreshFailed": "Could not refresh. The data below may be out of date.",
+    "copyCode": "Copy code",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "saveHint": "Keep this code to track your order. We still ask for your WhatsApp number for security.",
+    "codeLabel": "Order code",
+    "newSearch": "Check another order",
+    "prefillHint": "Code filled from the link. Enter your WhatsApp number.",
+    "review": {
+      "title": "Share your experience",
+      "intro": "Your review helps other buyers. It appears on the product page once we have checked it.",
+      "rating": "Rating",
+      "ratingOf": "{n} out of 5 stars",
+      "body": "Your review",
+      "bodyHint": "Tell us about the condition, our service speed, and your impression.",
+      "counter": "{n}/{max}",
+      "submit": "Submit review",
+      "sending": "Sending…",
+      "pendingT": "Your review is being checked",
+      "pendingD": "Thank you. It will appear on the product page once our team approves it.",
+      "approvedT": "Your review is live",
+      "approvedD": "Thank you for sharing your experience.",
+      "rejectedT": "Your review could not be published",
+      "rejectedD": "The review did not meet our guidelines.",
+      "reason": "Reason",
+      "errors": {
+        "invalidRating": "Please choose a star rating first.",
+        "invalidBody": "Review must be 10 to 800 characters.",
+        "duplicate": "This order already has a review.",
+        "notFound": "No data found. Check your code and WhatsApp number.",
+        "rateLimited": "Too many attempts. Please try again in a few minutes.",
+        "generic": "Something went wrong. Please try again shortly."
+      }
+    }
   },
   "aboutPage": {
     "title": "About TechRevive",
