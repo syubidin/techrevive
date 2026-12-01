@@ -12,9 +12,10 @@ export interface AssignState { ok?: boolean; error?: string }
 const entitySchema = z.enum(["inquiry", "claim"]);
 const assignSchema = z.object({
   entity: entitySchema,
-  id: z.string().cuid(),
+  // Cukup string non-kosong: keberadaan datanya diperiksa lewat query di bawah (id seed/demo belum tentu berformat cuid).
+  id: z.string().min(1).max(64),
   mode: z.enum(["take", "release", "assign"]),
-  targetId: z.string().cuid().optional().or(z.literal("").transform(() => undefined)),
+  targetId: z.string().max(64).optional().transform((v) => v || undefined),
 });
 
 const paths = (entity: "inquiry" | "claim", id: string) =>
@@ -28,7 +29,7 @@ const paths = (entity: "inquiry" | "claim", id: string) =>
 export async function assignAction(_prev: AssignState, formData: FormData): Promise<AssignState> {
   const me = await requirePermission("inquiry.assign");
   const p = assignSchema.safeParse(Object.fromEntries(formData));
-  if (!p.success) return { error: "Data tidak valid." };
+  if (!p.success) return { error: "Permintaan tidak lengkap. Muat ulang halaman lalu coba lagi." };
   const { entity, id, mode, targetId } = p.data;
   const canManageOthers = can(me.role, "inquiry.assignOthers");
 
@@ -43,7 +44,11 @@ export async function assignAction(_prev: AssignState, formData: FormData): Prom
     if (!target) return { error: ASSIGN_ERROR.target };
   }
   const dec = decideAssignment({ mode, meId: me.id, canManageOthers, currentAssigneeId: row.assigneeId, targetId, closed });
-  if (!dec.ok) return { error: ASSIGN_ERROR[dec.error] };
+  if (!dec.ok) {
+    // Tampilan bisa usang (mis. orang lain baru mengambil): segarkan agar tombol yang tampil sesuai kondisi terbaru.
+    for (const path of paths(entity, id)) revalidatePath(path);
+    return { error: ASSIGN_ERROR[dec.error] };
+  }
   if (dec.noop) return { ok: true };
 
   // Pembaruan bersyarat: penanggung jawab dan status harus MASIH seperti yang dibaca (anti tabrakan, anti perubahan setelah selesai).
@@ -71,14 +76,17 @@ export async function assignAction(_prev: AssignState, formData: FormData): Prom
     console.error(JSON.stringify({ evt: "assign.error", entity, mode, message: message.slice(0, 500) }));
     return { error: "Penugasan gagal disimpan. Muat ulang halaman lalu coba lagi." + (process.env.NODE_ENV === "development" ? ` [${message.slice(0, 200)}]` : "") };
   }
-  if (!changed) return { error: "Data baru saja berubah. Muat ulang halaman lalu coba lagi." };
+  if (!changed) {
+    for (const path of paths(entity, id)) revalidatePath(path);
+    return { error: "Data baru saja berubah (mungkin diambil petugas lain). Tampilan sudah disegarkan, silakan cek lagi." };
+  }
 
   await audit(me.id, `${entity}.assign`, entity === "inquiry" ? "Inquiry" : "WarrantyClaim", id, { from: row.assigneeId, to: dec.assigneeId });
   for (const path of paths(entity, id)) revalidatePath(path);
   return { ok: true };
 }
 
-const noteSchema = z.object({ entity: entitySchema, id: z.string().cuid(), text: z.string() });
+const noteSchema = z.object({ entity: entitySchema, id: z.string().min(1).max(64), text: z.string() });
 
 /** Menambah catatan tim (riwayat, tidak menimpa catatan sebelumnya). Terlihat hanya oleh admin. */
 export async function addNoteAction(_prev: AssignState, formData: FormData): Promise<AssignState> {

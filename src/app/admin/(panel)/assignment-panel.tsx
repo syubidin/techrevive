@@ -8,9 +8,11 @@ import { addNoteAction, assignAction, type AssignState } from "./assign-actions"
 type Entity = "inquiry" | "claim";
 
 /**
- * Penanggung jawab. Tombol yang tampil ditentukan `ui` (lib/assignment.ts, dihitung di server):
- * Ambil (belum ditugaskan), Lepas (hanya milik sendiri), Tugaskan/Alihkan (Owner/Developer).
- * Petugas yang melihat tugas orang lain, atau tugas yang sudah selesai, hanya melihat informasinya.
+ * Penanggung jawab, alurnya satu langkah:
+ * - belum ada yang menangani: satu tombol besar "Ambil tugas ini" (Owner/Developer juga bisa menugaskan ke orang lain lewat lipatan)
+ * - ditangani Anda: tombol "Lepas tugas"
+ * - ditangani orang lain / sudah selesai: hanya informasi (Owner/Developer bisa mengalihkan)
+ * Tombol yang tampil ditentukan `ui` (lib/assignment.ts, dihitung di server); server tetap memeriksa ulang semuanya.
  */
 export function AssigneePanel({ entity, id, assignee, meId, ui, closed, users }: {
   entity: Entity; id: string; assignee: { id: string; name: string } | null; meId: string;
@@ -18,40 +20,61 @@ export function AssigneePanel({ entity, id, assignee, meId, ui, closed, users }:
 }) {
   const [state, action, pending] = useActionState<AssignState, FormData>(assignAction, {});
   const options = (users ?? []).filter((u) => u.id !== assignee?.id);
-  const hidden = (<><input type="hidden" name="entity" value={entity} /><input type="hidden" name="id" value={id} /></>);
+  const mine = assignee?.id === meId;
+  const field = (mode: "take" | "release" | "assign") => (
+    <><input type="hidden" name="entity" value={entity} /><input type="hidden" name="id" value={id} /><input type="hidden" name="mode" value={mode} /></>
+  );
+  const canAssignOthers = ui.canAssign && options.length > 0;
   return (
-    <section className="card space-y-3 p-5 text-sm" aria-labelledby={`assignee-${entity}`}>
+    <section className="card space-y-4 p-5 text-sm" aria-labelledby={`assignee-${entity}`}>
       <h2 id={`assignee-${entity}`} className="font-bold">Penanggung jawab</h2>
-      <p className="flex items-center gap-2">
-        <Icon name={assignee ? "user-check" : "user"} size={18} className="muted shrink-0" />
-        {assignee
-          ? <span className="min-w-0 break-words font-semibold">{assignee.name}{assignee.id === meId && <span className="muted font-normal"> (Anda)</span>}</span>
-          : <span className="muted">{UNASSIGNED_LABEL}</span>}
-      </p>
-      {closed && <p className="muted flex gap-2 text-xs"><Icon name="info" size={14} className="mt-0.5 shrink-0" />Sudah selesai, penugasan tidak bisa diubah lagi.</p>}
 
-      {(ui.canTake || ui.canRelease) && (
-        <form action={action} className="flex flex-wrap gap-2">
-          {hidden}
-          {ui.canTake && <button name="mode" value="take" disabled={pending} className="btn btn-primary btn-sm"><Icon name="user-check" size={16} />Ambil tugas ini</button>}
-          {ui.canRelease && <button name="mode" value="release" disabled={pending} className="btn btn-ghost btn-sm"><Icon name="user-minus" size={16} />Lepas tugas</button>}
+      <div className="flex items-center gap-3">
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${assignee ? "bg-[var(--color-ink-100)] dark:bg-[var(--color-ink-800)]" : "border border-dashed border-[var(--line)]"}`}>
+          <Icon name={assignee ? "user-check" : "user"} size={18} className="muted" />
+        </span>
+        <div className="min-w-0">
+          {assignee
+            ? <><p className="break-words font-semibold">{assignee.name}{mine && <span className="muted font-normal"> (Anda)</span>}</p><p className="muted text-xs">{closed ? "Sudah selesai" : "Sedang menangani"}</p></>
+            : <><p className="font-semibold">{UNASSIGNED_LABEL}</p><p className="muted text-xs">{closed ? "Sudah selesai" : "Belum ada yang menangani"}</p></>}
+        </div>
+      </div>
+
+      {ui.canTake && (
+        <form action={action}>
+          {field("take")}
+          <button type="submit" disabled={pending} className="btn btn-primary w-full">
+            <Icon name={pending ? "refresh" : "user-check"} size={18} className={pending ? "animate-spin" : ""} />{pending ? "Memproses…" : "Ambil tugas ini"}
+          </button>
+        </form>
+      )}
+      {ui.canRelease && (
+        <form action={action}>
+          {field("release")}
+          <button type="submit" disabled={pending} className="btn btn-ghost btn-sm w-full"><Icon name="user-minus" size={16} />Lepas tugas</button>
         </form>
       )}
 
-      {ui.canAssign && options.length > 0 && (
-        <form action={action} className="space-y-2 border-t border-[var(--line)] pt-3">
-          {hidden}<input type="hidden" name="mode" value="assign" />
-          <label htmlFor={`assign-${entity}`} className="label">{assignee ? "Alihkan ke" : "Tugaskan ke"}</label>
-          <div className="flex gap-2">
+      {canAssignOthers && (
+        <details className="group border-t border-[var(--line)] pt-3">
+          <summary className="muted flex min-h-9 cursor-pointer list-none items-center justify-between font-semibold">
+            {assignee ? "Alihkan ke petugas lain" : "Tugaskan ke petugas lain"}
+            <Icon name="chevron-down" size={16} className="transition-transform group-open:rotate-180" />
+          </summary>
+          <form action={action} className="mt-2 flex gap-2">
+            {field("assign")}
+            <label htmlFor={`assign-${entity}`} className="sr-only">Pilih petugas</label>
             <select id={`assign-${entity}`} name="targetId" className="input min-w-0 flex-1" defaultValue="" required>
               <option value="" disabled>Pilih petugas</option>
               {options.map((u) => <option key={u.id} value={u.id}>{u.name}{u.id === meId ? " (Anda)" : ""}</option>)}
             </select>
-            <button disabled={pending} className="btn btn-ghost btn-sm shrink-0">Simpan</button>
-          </div>
-        </form>
+            <button type="submit" disabled={pending} className="btn btn-ghost btn-sm shrink-0">Simpan</button>
+          </form>
+        </details>
       )}
-      {state.error && <p role="alert" className="text-xs text-red-700 dark:text-red-300">{state.error}</p>}
+
+      {closed && <p className="muted flex gap-2 text-xs"><Icon name="info" size={14} className="mt-0.5 shrink-0" />Penugasan dikunci karena sudah selesai.</p>}
+      {state.error && <p role="alert" className="rounded-lg bg-red-50 p-2.5 text-xs text-red-800 dark:bg-red-950/40 dark:text-red-200">{state.error}</p>}
     </section>
   );
 }
