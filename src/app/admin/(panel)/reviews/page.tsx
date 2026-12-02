@@ -65,8 +65,8 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                 {r.editedByAdmin && <span className="chip chip-tone-mute">Diedit admin</span>}
                 <span className="muted ml-auto text-xs">{fmtDateTime(r.createdAt)}</span>
               </div>
-              <p className="whitespace-pre-line text-sm">{r.body}</p>
-              <p className="muted text-xs">
+              <p className="whitespace-pre-line break-words text-sm">{r.body}</p>
+              <p className="muted break-words text-xs">
                 {r.customerName} · {r.product.nameId} · <Link href={`/admin/inquiries/${r.inquiry.id}`} className="font-mono underline-offset-2 hover:underline">{r.inquiry.code}</Link>
                 {r.status === "REJECTED" && r.rejectReason ? ` · Alasan: ${r.rejectReason}` : ""}
               </p>

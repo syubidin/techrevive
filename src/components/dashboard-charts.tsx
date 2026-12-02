@@ -30,6 +30,7 @@ export function DashboardCharts({ inquiries, categories, months, selected, label
       line?.destroy();
       pie?.destroy();
       const dark = mq.matches;
+      const cardBg = getComputedStyle(document.documentElement).getPropertyValue("--card").trim() || (dark ? "#08233c" : "#ffffff");
       const text = dark ? "#a9b8c9" : "#4a6785";
       const grid = dark ? "rgba(169,184,201,.14)" : "rgba(8,35,60,.08)";
       Chart.defaults.font.family = "inherit";
@@ -41,14 +42,14 @@ export function DashboardCharts({ inquiries, categories, months, selected, label
         options: {
           responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
           plugins: { legend: { display: false } },
-          scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: false } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grid }, border: { display: false } } },
+          scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grid }, border: { display: false } } },
         },
       });
 
       if (pieEl.current && hasPie) {
         pie = new Chart(pieEl.current, {
           type: "pie",
-          data: { labels: categories.map((c) => c.label), datasets: [{ data: categories.map((c) => c.value), backgroundColor: categories.map((_, i) => PALETTE[i % PALETTE.length]), borderColor: dark ? "#08233c" : "#ffffff", borderWidth: 2, hoverOffset: 10 }] },
+          data: { labels: categories.map((c) => c.label), datasets: [{ data: categories.map((c) => c.value), backgroundColor: categories.map((_, i) => PALETTE[i % PALETTE.length]), borderColor: cardBg, borderWidth: 2, hoverOffset: 10 }] },
           options: {
             responsive: true, maintainAspectRatio: false,
             plugins: { legend: { position: "bottom", labels: { boxWidth: 10, boxHeight: 10, padding: 12, usePointStyle: true, generateLabels: (chart) => chart.data.labels!.map((l, i) => ({ text: `${l} (${categories[i]?.value ?? 0})`, fillStyle: PALETTE[i % PALETTE.length], strokeStyle: PALETTE[i % PALETTE.length], pointStyle: "circle", hidden: !chart.getDataVisibility(i), index: i })) }, onClick: (_e, item, legend) => { legend.chart.toggleDataVisibility(item.index!); legend.chart.update(); } },
@@ -64,13 +65,13 @@ export function DashboardCharts({ inquiries, categories, months, selected, label
   }, [inquiries, categories, labels, hasPie]);
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-      <section className="card p-5">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <section className="card min-w-0 p-4 sm:p-5">
         <h2 className="font-bold">{labels.inquiries}</h2>
-        <div className="mt-4 h-56 sm:h-64"><canvas ref={lineEl} role="img" aria-label={labels.inquiries} /></div>
+        <div className="relative mt-4 h-56 w-full min-w-0 sm:h-64"><canvas ref={lineEl} role="img" aria-label={labels.inquiries} /></div>
         <table className="sr-only"><caption>{labels.inquiries}</caption><tbody>{inquiries.map((d) => <tr key={d.label}><th scope="row">{d.label}</th><td>{d.value}</td></tr>)}</tbody></table>
       </section>
-      <section className="card p-5">
+      <section className="card min-w-0 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-bold">{labels.categories}</h2>
           <select
@@ -83,9 +84,9 @@ export function DashboardCharts({ inquiries, categories, months, selected, label
         </div>
         {hasPie && <p className="muted mt-1 text-xs">Total {total} {labels.unit} terjual</p>}
         {hasPie ? (
-          <div className="mt-4 h-56 sm:h-64"><canvas ref={pieEl} role="img" aria-label={labels.categories} /></div>
+          <div className="relative mt-4 h-72 w-full min-w-0"><canvas ref={pieEl} role="img" aria-label={labels.categories} /></div>
         ) : (
-          <p className="muted mt-4 grid h-56 place-items-center text-center text-sm sm:h-64">{labels.empty}</p>
+          <p className="muted mt-4 grid h-56 place-items-center text-center text-sm">{labels.empty}</p>
         )}
         {hasPie && <table className="sr-only"><caption>{labels.categories}</caption><tbody>{categories.map((c) => <tr key={c.label}><th scope="row">{c.label}</th><td>{c.value}</td></tr>)}</tbody></table>}
       </section>

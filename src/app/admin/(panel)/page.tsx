@@ -72,7 +72,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 space-y-6 sm:space-y-8">
       <AdminPageHeader title="Dashboard" icon="dashboard" />
       {pendingReviews > 0 && (
         <Link href="/admin/reviews?s=PENDING" className="card flex items-center gap-3 p-4 text-sm transition hover:bg-[var(--color-ink-100)] dark:hover:bg-[var(--color-ink-800)]">
@@ -83,12 +83,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {staleVerified > 0 && <p className="card flex gap-2 p-4 text-sm"><Icon name="alert" size={18} className="mt-0.5 shrink-0 text-amber-600" /><span>{staleVerified} produk berstatus “Tersedia” sudah lebih dari 48 jam dan otomatis tampil sebagai “Check QC”. Pastikan unit masih siap, lalu konfirmasi ulang.</span></p>}
 
       {stockReview.length > 0 && (
-        <section className="card border-[var(--color-brand-500)] p-5">
+        <section className="card min-w-0 border-[var(--color-brand-500)] p-4 sm:p-5">
           <h2 className="font-bold">Perlu tinjau stok ({stockReview.length})</h2>
           <p className="muted text-xs">Barang sudah terjual tetapi jumlah unit tidak tercatat. Tentukan Habis atau masih ada.</p>
           <ul className="mt-3 divide-y divide-[var(--line)] text-sm">
             {stockReview.map((o) => (
-              <li key={o.inquiryId} className="py-3">
+              <li key={o.inquiryId} className="break-words py-3">
                 <Link href={`/admin/inquiries/${o.inquiryId}`} className="font-semibold underline-offset-4 hover:underline">{o.inquiry.code}</Link> · {(o.inquiry.productSnapshot as { name?: string }).name}
               </li>
             ))}
@@ -98,37 +98,37 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {kpis.map((k) => (
-          <Link key={k.label} href={k.href} className="card hover-lift flex items-start justify-between gap-3 p-5">
+          <Link key={k.label} href={k.href} className="card hover-lift flex min-w-0 items-start justify-between gap-3 p-4 sm:p-5">
             <div className="min-w-0">
               <p className="muted text-xs font-semibold sm:text-sm">{k.label}</p>
-              <p className="mt-2 truncate text-2xl font-extrabold sm:text-3xl">{k.value}</p>
+              <p className="mt-2 break-words text-xl font-extrabold leading-tight sm:text-2xl lg:text-3xl">{k.value}</p>
             </div>
-            <span className="icon-tile !h-10 !w-10 !rounded-xl"><Icon name={k.icon} size={20} /></span>
+            <span className="icon-tile !h-9 !w-9 shrink-0 !rounded-xl sm:!h-10 sm:!w-10"><Icon name={k.icon} size={20} /></span>
           </Link>
         ))}
       </div>
 
       <DashboardCharts inquiries={inquiryLine} categories={categoryPie} months={months.map((k) => ({ key: k, label: monthLabel(k, true) })).reverse()} selected={selected} labels={{ inquiries: "Inquiry per bulan (12 bulan terakhir)", categories: `Kategori terjual, ${monthLabel(selected, true)}`, empty: "Belum ada penjualan di bulan ini.", unit: "unit" }} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="card p-5">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
+        <section className="card min-w-0 p-4 sm:p-5">
           <h2 className="font-bold">Follow-up hari ini / terlewat</h2>
           <ul className="mt-3 divide-y divide-[var(--line)] text-sm">
             {dueFollowUps.length === 0 && <li className="muted py-3">Tidak ada.</li>}
             {dueFollowUps.map((i) => (
-              <li key={i.id} className="py-3">
+              <li key={i.id} className="break-words py-3">
                 <Link href={`/admin/inquiries/${i.id}`} className="font-semibold underline-offset-4 hover:underline">{i.code}</Link> · {i.customerName}
                 <p className="muted text-xs">{(i.productSnapshot as { name?: string }).name} · {i.followUpAt ? fmtDateTime(i.followUpAt) : ""}</p>
               </li>
             ))}
           </ul>
         </section>
-        <section className="card p-5">
+        <section className="card min-w-0 p-4 sm:p-5">
           <h2 className="font-bold">Inquiry baru</h2>
           <ul className="mt-3 divide-y divide-[var(--line)] text-sm">
             {recent.length === 0 && <li className="muted py-3">Belum ada.</li>}
             {recent.map((i) => (
-              <li key={i.id} className="py-3">
+              <li key={i.id} className="break-words py-3">
                 <Link href={`/admin/inquiries/${i.id}`} className="font-semibold underline-offset-4 hover:underline">{i.code}</Link> · {i.customerName}
                 <p className="muted text-xs">{(i.productSnapshot as { name?: string }).name} · {fmtDateTime(i.createdAt)}</p>
               </li>
