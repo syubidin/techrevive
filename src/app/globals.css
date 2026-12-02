@@ -58,6 +58,8 @@
 
 html { scroll-behavior: smooth; }
 html { overflow-x: clip; }
+/* Admin: tanpa efek pantul/overscroll di tepi halaman (di desktop yang menggulir adalah area konten, bukan dokumen). */
+html:has(.admin-shell) { overscroll-behavior-y: none; }
 body { overflow-x: clip; background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /*
@@ -212,6 +214,7 @@ img { pointer-events: auto; }
   .no-print { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   main { padding: 0 !important; }
+  .admin-shell, .admin-shell main { display: block !important; height: auto !important; overflow: visible !important; }
   body > :not(main):not(.admin-shell) { display: none !important; }
   .card { box-shadow: none !important; break-inside: avoid; }
   .print-sheet { padding: 14mm; }

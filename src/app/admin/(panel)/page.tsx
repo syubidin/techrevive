@@ -5,25 +5,29 @@ import { expireQuotes } from "@/lib/maintenance";
 import { AdminPageHeader } from "@/components/admin-page-header";
 import { DashboardCharts } from "@/components/dashboard-charts";
 import { Icon, type IconName } from "@/components/icons";
+import { lastMonths, monthLabel, monthRange } from "@/lib/months";
 
 export const metadata = { title: "Dashboard" };
 
 const DAY = 24 * 3600 * 1000;
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string; m?: string }> }) {
   const me = await requireAdmin();
-  const { denied } = await searchParams;
+  const { denied, m } = await searchParams;
   const now = new Date();
+  // Laporan bulanan: 12 bulan terakhir untuk grafik inquiry; kategori terjual untuk bulan yang dipilih (default bulan ini).
+  const months = lastMonths(12, now);
+  const selected = m && months.includes(m) ? m : months[months.length - 1];
+  const sel = monthRange(selected)!;
+  const firstMonth = monthRange(months[0])!.start;
   // Awal bulan menurut WIB (UTC+7), bukan UTC.
   const wib = new Date(now.getTime() + 7 * 3600 * 1000);
   const startMonth = new Date(Date.UTC(wib.getUTCFullYear(), wib.getUTCMonth(), 1) - 7 * 3600 * 1000);
-  const since14 = new Date(now.getTime() - 14 * DAY);
   const endToday = new Date(now.getTime() + DAY);
 
   // Cadangan bila jadwal otomatis belum aktif; jalur utama adalah /api/cron/maintenance.
   await expireQuotes(now);
 
-  const since90 = new Date(now.getTime() - 90 * DAY);
   const [byStatus, dueFollowUps, recent, orders, daily, staleVerified, stockReview, openClaims, soldByCategory] = await Promise.all([
     db.inquiry.groupBy({ by: ["status"], _count: { _all: true } }),
     db.inquiry.findMany({
@@ -33,8 +37,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     }),
     db.inquiry.findMany({ where: { status: "NEW" }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, code: true, customerName: true, createdAt: true, productSnapshot: true } }),
     db.order.aggregate({ where: { paidAt: { gte: startMonth } }, _sum: { itemPrice: true } }),
-    // Dihitung di database (bukan memuat semua baris): jumlah inquiry per hari WIB.
-    db.$queryRaw<Array<{ d: string; n: bigint }>>`SELECT to_char(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') AS d, count(*) AS n FROM "Inquiry" WHERE "createdAt" >= ${since14} GROUP BY 1`,
+    // Dihitung di database (bukan memuat semua baris): jumlah inquiry per bulan WIB.
+    db.$queryRaw<Array<{ d: string; n: bigint }>>`SELECT to_char(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM') AS d, count(*) AS n FROM "Inquiry" WHERE "createdAt" >= ${firstMonth} GROUP BY 1`,
     db.product.count({ where: { status: "PUBLISHED", deletedAt: null, availability: "VERIFIED", verifiedAt: { lt: new Date(now.getTime() - 48 * 3600 * 1000) } } }),
     can(me.role, "stock.review")
       ? db.order.findMany({
@@ -44,24 +48,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         })
       : Promise.resolve([]),
     db.warrantyClaim.count({ where: { status: { in: ["SUBMITTED", "REVIEWING", "APPROVED", "IN_SERVICE", "READY"] } } }),
-    // Kategori produk yang terjual (sudah dibayar) 90 hari terakhir, dihitung di database.
-    db.$queryRaw<Array<{ nameId: string; nameEn: string; n: bigint }>>`SELECT c."nameId" AS "nameId", c."nameEn" AS "nameEn", count(*) AS n FROM "Order" o JOIN "Inquiry" i ON i.id = o."inquiryId" JOIN "Product" p ON p.id = i."productId" JOIN "Category" c ON c.id = p."categoryId" WHERE o."paidAt" >= ${since90} GROUP BY 1, 2 ORDER BY n DESC LIMIT 6`,
+    // Kategori produk yang terjual (sudah dibayar, bukan batal) pada bulan terpilih, dihitung di database.
+    db.$queryRaw<Array<{ nameId: string; nameEn: string; n: bigint }>>`SELECT c."nameId" AS "nameId", c."nameEn" AS "nameEn", count(*) AS n FROM "Order" o JOIN "Inquiry" i ON i.id = o."inquiryId" JOIN "Product" p ON p.id = i."productId" JOIN "Category" c ON c.id = p."categoryId" WHERE o."paidAt" >= ${sel.start} AND o."paidAt" < ${sel.end} AND i.status <> 'CANCELLED' GROUP BY 1, 2 ORDER BY n DESC`,
   ]);
 
   const statusCount = Object.fromEntries(byStatus.map((s) => [s.status, s._count._all])) as Record<string, number>;
 
   const revenue = orders._sum.itemPrice ?? 0;
 
-  // 14 hari terakhir, bucket per hari WIB
-  const buckets = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date(now.getTime() - (13 - i) * DAY);
-    return { key: d.toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" }), n: 0 };
-  });
-  for (const r of daily) {
-    const b = buckets.find((x) => x.key === r.d);
-    if (b) b.n += Number(r.n);
-  }
-  const inquiryLine = buckets.map((b) => ({ label: b.key.slice(8) + "/" + b.key.slice(5, 7), value: b.n }));
+  const perMonth = new Map(daily.map((r) => [r.d, Number(r.n)]));
+  const inquiryLine = months.map((k) => ({ label: monthLabel(k), value: perMonth.get(k) ?? 0 }));
   const categoryPie = soldByCategory.map((c) => ({ label: c.nameId, value: Number(c.n) }));
 
   const pendingReviews = can(me.role, "review.moderate") ? await db.review.count({ where: { status: "PENDING" } }) : 0;
@@ -112,7 +108,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         ))}
       </div>
 
-      <DashboardCharts inquiries={inquiryLine} categories={categoryPie} labels={{ inquiries: "Inquiry 14 hari terakhir", categories: "Kategori terjual (90 hari)", empty: "Belum ada penjualan.", unit: "unit" }} />
+      <DashboardCharts inquiries={inquiryLine} categories={categoryPie} months={months.map((k) => ({ key: k, label: monthLabel(k, true) })).reverse()} selected={selected} labels={{ inquiries: "Inquiry per bulan (12 bulan terakhir)", categories: `Kategori terjual, ${monthLabel(selected, true)}`, empty: "Belum ada penjualan di bulan ini.", unit: "unit" }} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-5">

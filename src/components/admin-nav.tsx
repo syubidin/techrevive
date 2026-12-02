@@ -60,7 +60,7 @@ export function AdminNav({ items, children }: { items: AdminNavItem[]; children:
   return (
     <>
       {/* Desktop */}
-      <aside className="no-print hidden border-r border-[var(--line)] bg-[var(--card)] p-4 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+      <aside className="no-print hidden border-r border-[var(--line)] bg-[var(--card)] p-4 lg:flex lg:h-dvh lg:min-h-0 lg:flex-col">
         {brand}
         <div className="scrollbar-none mt-6 flex-1 overflow-y-auto">{list}</div>
         <div className="mt-4 border-t border-[var(--line)] pt-4">{children}</div>

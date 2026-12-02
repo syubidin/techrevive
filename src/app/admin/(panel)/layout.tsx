@@ -34,7 +34,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const badges: Record<string, number> = { "/admin/inquiries": newInq, "/admin/claims": openClaims, "/admin/reviews": pendingReviews };
   const items: AdminNavItem[] = NAV.filter((n) => !n.permission || can(me.role, n.permission)).map(({ href, label, icon }) => ({ href, label, icon, badge: badges[href] }));
   return (
-    <div className="admin-shell min-h-screen lg:grid lg:grid-cols-[15rem_1fr] print:block">
+    <div className="admin-shell min-h-screen lg:grid lg:h-dvh lg:grid-cols-[15rem_1fr] lg:overflow-hidden print:block print:h-auto print:overflow-visible">
       <AdminNav items={items}>
         <p className="text-sm font-semibold">{me.name}</p>
         <p className="muted text-xs">{ROLE_LABEL[me.role]}</p>
@@ -43,7 +43,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <form action={logoutEverywhere} data-confirm="Semua perangkat yang sedang login dengan akun ini akan dikeluarkan, termasuk perangkat ini."><button className="btn btn-ghost btn-sm muted w-full justify-start" title="Putus login di semua perangkat"><Icon name="lock" size={16} />Keluar semua perangkat</button></form>
         </div>
       </AdminNav>
-      <main className="min-w-0 p-4 sm:p-6 lg:p-8 print:p-0">{children}</main>
+      <main className="min-w-0 p-4 sm:p-6 lg:h-dvh lg:overflow-y-auto lg:overscroll-contain lg:p-8 print:h-auto print:overflow-visible print:p-0">{children}</main>
       <ConfirmProvider />
       <SessionGuard />
     </div>

@@ -36,11 +36,12 @@ export function SessionGuard() {
     const onVisible = () => { if (document.visibilityState === "visible") void tick(); };
 
     const events = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
-    events.forEach((e) => window.addEventListener(e, mark, { passive: true }));
+    // capture: scroll tidak menggelembung, dan di desktop yang menggulir adalah area konten admin.
+    events.forEach((e) => window.addEventListener(e, mark, { passive: true, capture: true }));
     document.addEventListener("visibilitychange", onVisible);
     const timer = window.setInterval(() => void tick(), 30_000);
     return () => {
-      events.forEach((e) => window.removeEventListener(e, mark));
+      events.forEach((e) => window.removeEventListener(e, mark, { capture: true }));
       document.removeEventListener("visibilitychange", onVisible);
       window.clearInterval(timer);
     };
