@@ -97,7 +97,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div data-intro className="relative mx-auto w-full max-w-[10.5rem] sm:max-w-sm">
             {/* Globe 3D (inset-0 lalu diskalakan dari tengah) dan logo mengisi kotak persegi yang SAMA, jadi pusatnya pasti satu titik. */}
-            <div data-float className="relative aspect-square">
+            <div className="relative aspect-square">
               <div className="pointer-events-none absolute inset-0 hidden origin-center scale-[1.3] opacity-60 lg:block" aria-hidden><HeroSceneLoader /></div>
               <BrandLogo variant="full" size={420} alt="TechRevive" priority className="relative block h-full w-full object-contain" />
             </div>

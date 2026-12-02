@@ -55,6 +55,6 @@ File diperiksa di server (magic bytes JPG/PNG/WebP, maks. 5 MB) dan diberi nama 
 
 - Pakai URL Neon **pooled** (host `-pooler`) untuk `DATABASE_URL` dan URL langsung hanya untuk `DIRECT_URL` (migrasi). Tambahkan `&connection_limit=5` di `DATABASE_URL` agar tidak menghabiskan koneksi.
 - Gambar sudah dioptimasi di Cloudinary; `next/image` hanya menyimpan cache 1 hari. Jangan menambah gambar lokal besar di `public/`.
-- three.js, GSAP, anime.js, dan chart.js dimuat malas. Globe 3D tidak dimuat di ponsel, perangkat lemah, mode hemat data, atau saat "kurangi gerakan".
+- three.js, GSAP, anime.js, dan chart.js dimuat malas. Globe 3D tidak dimuat di ponsel, mode hemat data, atau saat "kurangi gerakan".
 - Halaman publik memakai ISR (`revalidate = 60`) sehingga hampir semua kunjungan dilayani dari cache, bukan dari database.
 - Setelah deploy: cek memori build (`next build` butuh sekitar 1 GB), modul native `@node-rs/argon2` dan engine Prisma.
