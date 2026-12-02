@@ -3,6 +3,8 @@ import { ConfirmProvider } from "@/components/confirm-provider";
 import { SessionGuard } from "@/components/session-guard";
 import { Icon } from "@/components/icons";
 import { requireAdmin, can } from "@/lib/admin";
+import { db } from "@/lib/db";
+import { CLAIM_OPEN } from "@/lib/claim-flow";
 import { ROLE_LABEL, type Permission } from "@/lib/rbac";
 import { logout, logoutEverywhere } from "../login/actions";
 
@@ -23,7 +25,14 @@ const NAV: Array<AdminNavItem & { permission?: Permission }> = [
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const me = await requireAdmin();
-  const items: AdminNavItem[] = NAV.filter((n) => !n.permission || can(me.role, n.permission)).map(({ href, label, icon }) => ({ href, label, icon }));
+  // Penanda angka di menu: pekerjaan yang menunggu tindakan (hitungan ringan, memakai indeks status).
+  const [newInq, openClaims, pendingReviews] = await Promise.all([
+    db.inquiry.count({ where: { status: "NEW" } }).catch(() => 0),
+    can(me.role, "claim.manage") ? db.warrantyClaim.count({ where: { status: { in: [...CLAIM_OPEN] } } }).catch(() => 0) : 0,
+    can(me.role, "review.moderate") ? db.review.count({ where: { status: "PENDING" } }).catch(() => 0) : 0,
+  ]);
+  const badges: Record<string, number> = { "/admin/inquiries": newInq, "/admin/claims": openClaims, "/admin/reviews": pendingReviews };
+  const items: AdminNavItem[] = NAV.filter((n) => !n.permission || can(me.role, n.permission)).map(({ href, label, icon }) => ({ href, label, icon, badge: badges[href] }));
   return (
     <div className="admin-shell min-h-screen lg:grid lg:grid-cols-[15rem_1fr] print:block">
       <AdminNav items={items}>

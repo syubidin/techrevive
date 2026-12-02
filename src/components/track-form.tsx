@@ -124,6 +124,7 @@ export function TrackForm({ locale, t, contactHref, initialCode = "" }: { locale
             <Icon name={pending ? "refresh" : "search"} size={18} className={pending ? "animate-spin" : ""} />
             {pending ? tr.checking : tr.submit}
           </button>
+          <p className="muted text-xs">{tr.forgotCode} <Link href={contactHref} className="font-semibold underline underline-offset-2">{tr.forgotLink}</Link></p>
           {error && (
             <p role="alert" className="flex gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
               <Icon name="alert" size={18} className="mt-0.5 shrink-0" />{tr[error]}

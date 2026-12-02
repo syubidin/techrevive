@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { abs, breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/config/site";
@@ -20,13 +21,23 @@ export default async function HowPage({ params }: { params: Promise<{ locale: st
   const t = getMessages(locale);
   const h = t.howPage;
   const L = (p: string) => `/${locale}${p}`;
+  const howTo = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: h.title,
+    description: h.intro,
+    inLanguage: locale,
+    step: h.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.t, text: s.d, url: abs(`/${locale}/how-it-works#step-${i + 1}`) })),
+  };
+  const crumbs = breadcrumbLd([{ name: t.common.home, path: `/${locale}` }, { name: h.title, path: `/${locale}/how-it-works` }]);
   return (
     <>
+      <JsonLd data={[howTo, crumbs]} />
       <PageHero title={h.title} intro={h.intro} icon="info" />
       <div className="container-x grid gap-8 py-8 sm:py-10 lg:grid-cols-[1.4fr_1fr]">
         <ol className="space-y-4">
           {h.steps.map((s, i) => (
-            <li key={s.t} className="card flex gap-4 p-5">
+            <li key={s.t} id={`step-${i + 1}`} className="card flex scroll-mt-24 gap-4 p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[var(--color-ink-900)] text-white"><Icon name={h.stepIcons[i] as IconName} /></span>
               <div>
                 <p className="muted text-xs font-bold uppercase tracking-wide">{i + 1}</p>

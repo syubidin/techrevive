@@ -32,6 +32,7 @@ export async function GET() {
     "- Payment methods: bank transfer, virtual account and QRIS, requested only after the unit is confirmed ready and the quote is accepted.",
     "- Availability labels: \"Check QC\" means the unit is in or about to enter quality check; \"Available\" means it has passed QC and is ready to ship; \"Pre-order\" and \"Sold out\" are self-explanatory.",
     "- Grades: A = mint, B = normal wear with light scratches, C = visible cosmetic flaws but works normally.",
+    "- Reviews: only verified buyers (with a delivered order) can leave a star rating and review from the Track Order page. Reviews are published after moderation and appear on the product page.",
     "- Prices are in Indonesian rupiah (IDR). Product pages show price, condition, grade, battery health (when applicable) and specifications.",
     "",
     "## Main pages",

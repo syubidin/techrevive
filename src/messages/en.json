@@ -759,7 +759,9 @@
         "rateLimited": "Too many attempts. Please try again in a few minutes.",
         "generic": "Something went wrong. Please try again shortly."
       }
-    }
+    },
+    "forgotCode": "Forgot your code? It is in the WhatsApp message we sent you.",
+    "forgotLink": "Contact us"
   },
   "aboutPage": {
     "title": "About TechRevive",

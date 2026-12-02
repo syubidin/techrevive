@@ -21,6 +21,7 @@ import { AssigneePanel, NoteThread } from "../../assignment-panel";
 import { assignUi, isInquiryClosed } from "@/lib/assignment";
 import { toWibInput } from "@/lib/follow-up";
 import { OrderForm } from "./forms";
+import { CopyButton } from "@/components/copy-button";
 
 export const metadata = { title: "Detail inquiry" };
 
@@ -93,7 +94,7 @@ export default async function InquiryDetail({ params, searchParams }: { params: 
     product: snap.name ?? "produk",
     price: (o?.total ?? inquiry.quotedPrice) ? idr((o?.total ?? inquiry.quotedPrice)!) : null,
     validUntil: inquiry.quoteExpiresAt ? `${fmtDateTime(inquiry.quoteExpiresAt)} WIB` : null,
-    trackUrl: `${site_}/${lang}/track`,
+    trackUrl: `${site_}/${lang}/track?code=${encodeURIComponent(inquiry.code)}`,
     courier: o?.courier ?? null,
     trackingNumber: o?.trackingNumber ?? null,
     deliveredBy: o?.deliveredBy ?? null,
@@ -114,6 +115,10 @@ export default async function InquiryDetail({ params, searchParams }: { params: 
           <StatusBadge status={inquiry.status} />
         </div>
         <p className="muted mt-1 text-sm">{snap.name} · {inquiry.customerName}</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <CopyButton text={inquiry.code} label="Salin kode" copiedLabel="Tersalin" />
+          <CopyButton text={`${site_}/${lang}/track?code=${encodeURIComponent(inquiry.code)}`} label="Salin tautan lacak" copiedLabel="Tersalin" />
+        </div>
       </div>
 
       <div className="card p-4 sm:p-5"><OrderStepper status={inquiry.status as TrackStatus} /></div>

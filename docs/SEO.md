@@ -4,7 +4,7 @@
 
 - Judul dan deskripsi unik per halaman (ID dan EN), canonical, hreflang (`id`, `en`, `x-default`), Open Graph, Twitter Card. Semuanya lewat `pageMetadata()` di `src/lib/seo.ts`.
 - Halaman kategori (`/catalog?category=slug`) diindeks. Kombinasi filter, pencarian, urutan, dan halaman ke-2 dst. diberi `noindex, follow` supaya tidak ada ribuan URL kembar.
-- Data terstruktur: Organization, WebSite (kotak pencarian), BreadcrumbList, Product (harga, kondisi, garansi 1 bulan, ketersediaan jujur, grade, spesifikasi), FAQPage.
+- Data terstruktur: Organization, WebSite (kotak pencarian), BreadcrumbList, Product (harga, kondisi, garansi 1 bulan, ketersediaan jujur, grade, spesifikasi), FAQPage, HowTo (Cara Pesan), ItemList (katalog), serta AggregateRating dan Review di halaman produk (hanya bila sudah ada ulasan yang disetujui).
 - `sitemap.xml` dengan alternatif bahasa, tanggal ubah produk, dan halaman kategori. `robots.txt` menutup admin, API, lacak pesanan, dan invoice.
 - `/llms.txt`: ringkasan fakta situs untuk mesin AI (GEO), berisi garansi, grade, alur pesan, area antar, metode bayar, kategori, dan merk. Dibuat otomatis dari data.
 - `manifest.webmanifest` dan gambar share default `public/brand/og-default.png` (1200x630).

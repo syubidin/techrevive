@@ -14,7 +14,8 @@ import { FilterSheet } from "@/components/filter-sheet";
 import { Icon } from "@/components/icons";
 import { NeedsFinder } from "@/components/needs-finder";
 import { buildFilterChips } from "@/lib/filter-chips";
-import { pageMetadata } from "@/lib/seo";
+import { abs, breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 
 export const dynamic = "force-dynamic"; // bergantung pada query string
 
@@ -163,6 +164,14 @@ export default async function CatalogPage({ params, searchParams }: { params: Pr
             </div>
           )}
 
+          {products.length > 0 && (
+            <JsonLd
+              data={[
+                { "@context": "https://schema.org", "@type": "ItemList", itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/${locale}/product/${p.slug}`), name: pick(locale, p.nameId, p.nameEn) })) },
+                breadcrumbLd([{ name: t.common.home, path: `/${locale}` }, { name: t.product.breadcrumbCatalog, path: `/${locale}/catalog` }]),
+              ]}
+            />
+          )}
           {products.length > 0 && <p className="muted mb-3 flex items-start gap-2 text-xs sm:text-sm"><Icon name="compare" size={16} className="mt-0.5 shrink-0" />{t.catalog.compareTip}</p>}
 
           <nav className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-[var(--line)] text-sm" aria-label={t.catalog.sortLabel}>

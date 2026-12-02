@@ -7,7 +7,7 @@ import { enter } from "@/lib/anim";
 import { BrandLogo } from "./brand-logo";
 import { Icon, type IconName } from "./icons";
 
-export interface AdminNavItem { href: string; label: string; icon: IconName }
+export interface AdminNavItem { href: string; label: string; icon: IconName; /** Jumlah yang menunggu tindakan; 0/kosong = tidak ditampilkan. */ badge?: number }
 
 /**
  * Kerangka navigasi admin. Desktop: sidebar tetap. Ponsel: bilah atas + laci geser.
@@ -44,6 +44,7 @@ export function AdminNav({ items, children }: { items: AdminNavItem[]; children:
           className={`flex min-h-11 items-center gap-3 rounded-xl px-3 transition ${active(n.href) ? "bg-[var(--color-ink-100)] font-bold text-[var(--fg)] dark:bg-[var(--color-ink-800)]" : "muted hover:bg-[var(--color-ink-100)] hover:text-[var(--fg)] dark:hover:bg-[var(--color-ink-800)]"}`}
         >
           <Icon name={n.icon} size={18} />{n.label}
+          {!!n.badge && <span className="ml-auto grid min-w-5 place-items-center rounded-full bg-[var(--color-brand-600)] px-1.5 text-[11px] font-bold leading-5 text-white" aria-label={`${n.badge} menunggu`}>{n.badge > 99 ? "99+" : n.badge}</span>}
         </Link>
       ))}
     </nav>

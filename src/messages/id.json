@@ -759,7 +759,9 @@
         "rateLimited": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
         "generic": "Terjadi kendala. Coba lagi beberapa saat."
       }
-    }
+    },
+    "forgotCode": "Lupa kode? Kode ada di pesan WhatsApp dari kami.",
+    "forgotLink": "Hubungi kami"
   },
   "aboutPage": {
     "title": "Tentang TechRevive",
