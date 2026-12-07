@@ -51,7 +51,7 @@ and the data model.
 
 ## Live demo
 
-> Add your deployed URL here, for example `https://techrevive.vercel.app`.
+> **[TechRevive Store](https://techrevive-demo.vercel.app)**
 
 <!--
 ## Screenshots
@@ -294,6 +294,6 @@ Contact the author for reuse. (Replace with MIT or another license if you prefer
 
 <div align="center">
 
-Built by **[Your Name](https://github.com/<your-username>)** &nbsp;|&nbsp; Jakarta, Indonesia
+Built by **[Syuby](https://github.com/syubidin)** &nbsp;|&nbsp; Jakarta, Indonesia
 
 </div>
