@@ -188,7 +188,7 @@ techrevive/
 project works well).
 
 ```bash
-git clone https://github.com/<your-username>/techrevive.git
+git clone https://github.com/syubidin/techrevive.git
 cd techrevive
 npm install
 ```
