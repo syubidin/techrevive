@@ -20,9 +20,8 @@ reseller of refurbished laptops, phones and gadgets in Jabodetabek.
 ![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma_6-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
 ![Postgres](https://img.shields.io/badge/Neon_Postgres-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-![Tests](https://img.shields.io/badge/tests-142_passing-2ea44f?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-171_passing-2ea44f?style=flat-square)
 ![i18n](https://img.shields.io/badge/i18n-ID_%7C_EN-07273E?style=flat-square)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Runtime deps](https://img.shields.io/badge/no_spreadsheet_lib-zero_dep_xlsx-8A99A8?style=flat-square)
@@ -81,14 +80,14 @@ Put images in docs/screenshots/ and uncomment.
 | **Catalog** | Spec-aware filters, URL-synced state, one-click reset, two-column grid on mobile. |
 | **Brand marquee** | Logo-only, grayscale by default, full color on hover, click to filter by brand. |
 | **WhatsApp inquiry** | Pre-filled message per product, no checkout friction, no payment gateway. |
-| **Order tracking** | Public token-based page with a stepper (reply, order, pay, ship, deliver, done). |
+| **Order tracking** | Public page (code + WhatsApp number) with a checklist stepper that ticks completed stages, one-tap "refresh status" that remembers the lookup in the tab, copy buttons for the code and a prefilled tracking link, and the code is prefilled from `?code=`. |
+| **Buyer reviews** | After delivery the buyer rates (1 to 5 stars) and reviews from the tracking page. Approved reviews show on the product page with a masked name and `aggregateRating` structured data. |
 | **Product comparison** | Compare up to 4 units side by side, "only differences" mode, shareable link, spotlighted on the home page. |
 | **Help me decide** | Four-question needs finder on the catalog that turns answers into filters; first-visit prompt, reopen anytime. |
 | **Customer confirmation** | "Received" button on the tracking page, thank-you message, stepper checks off. |
 | **Invoice** | Shareable invoice page per order, no login required. |
 | **Warranty claims** | Customers file a claim on the tracking page (code + WhatsApp number), see warranty days left and follow the status. |
 | **Smart search** | Typo-tolerant search (pg_trgm) with live suggestions and relevance ranking. |
-| **Compare products** | Side-by-side table for up to 4 units, differences highlighted, shareable link. |
 | **Trust pages** | FAQ, How it works, Policy and Contact, all in both languages. |
 | **Adaptive branding** | Logo and tab icon switch between navy-on-white and white-on-navy with the OS theme. |
 
@@ -102,6 +101,8 @@ Put images in docs/screenshots/ and uncomment.
 | **Inquiries** | Status pipeline with SLA alerts, mark delivered or done on behalf of the customer. |
 | **Taxonomy** | Brands (with logo upload), categories and spec definitions. |
 | **Shipping** | Jabodetabek delivery fee table. |
+| **Dashboard** | KPIs, a monthly inquiry line chart (12 months) and a per-month "categories sold" pie chart with a month picker; sidebar badges for new inquiries, open claims and pending reviews. |
+| **Reviews** | Moderation queue: approve, reject with a reason, edit stars and text, or delete (`review.moderate`). |
 | **Reports** | Sales and inquiry summaries. |
 | **Users and roles** | RBAC with Admin/Developer, Owner and Staff. |
 | **Warranty claims** | Claim queue with status flow, customer-visible resolution note and team notes. |
@@ -126,8 +127,10 @@ getting the details right.
 **Performance**
 - Public pages are ISR-cached with `unstable_cache`, and a single
   `revalidateStorefront()` helper invalidates exactly the right paths after any admin change.
-- Heavy motion (three.js hero globe, GSAP, anime.js) is gated: desktop only, idle-time, and
-  disabled under `prefers-reduced-motion`.
+- Heavy motion (three.js hero globe, GSAP, anime.js) and Chart.js are lazy-loaded: the globe is
+  desktop only, starts at idle time, pauses off-screen, and is disabled under
+  `prefers-reduced-motion` and data-saver.
+- Dashboard numbers are aggregated in SQL (per-month `GROUP BY` in WIB), never by loading rows.
 - Images are served through Cloudinary transformations, sized per use.
 
 **Data integrity**
@@ -141,7 +144,7 @@ getting the details right.
   the PNG/WebP alpha channel instead of trusting the file extension.
 
 **Developer experience**
-- TypeScript strict mode, Prisma 6, and 142 tests run on Node's built-in test runner with
+- TypeScript strict mode, Prisma 6, and 171 tests run on Node's built-in test runner with
   no extra framework (`node --test`).
 - Cron endpoints for SLA alerts, expiry and image sweeps, documented in `docs/CRON.md`.
 
@@ -158,22 +161,23 @@ getting the details right.
 | Motion | GSAP, anime.js v4, three.js |
 | Validation | zod |
 | Bot protection | Cloudflare Turnstile |
-| Hosting | Vercel |
+| Hosting | Vercel (demo); Hostinger planned for production, Docker/VPS also supported |
 
 ## Project structure
 
 ```
 techrevive/
-  docs/                  CRON, FLOW, HOSTING, PLAN
+  docs/                  architecture, assets, cron, flow, hosting, plan, roadmap, security audit, SEO
+  deploy/                optional Docker Compose + Caddy for a VPS
   prisma/                schema, seeds, role tool
   public/brand/          logo and icon assets
   src/
     app/
       [locale]/          storefront: catalog, product, track, invoice, faq, policy...
-      admin/(panel)/     products, inquiries, taxonomy, shipping, reports, users, audit
+      admin/(panel)/     dashboard, products, inquiries, claims, reviews, taxonomy, shipping, reports, users, audit
       api/               upload, template download, cron
     components/          shared UI (confirm dialog, data table, brand marquee...)
-    lib/                 pricing, import, xlsx-lite, cloudinary, auth, cache, maintenance
+    lib/                 pure, tested logic: pricing, import, xlsx-lite, track, review, months, auth, rbac...
     messages/            id.json, en.json
   tests/                 node:test suites
 ```
@@ -199,7 +203,8 @@ DIRECT_URL="postgresql://.../db?sslmode=require"               # direct, for mig
 # Core
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 SESSION_SECRET="<long random string>"
-WHATSAPP_NUMBER="62812xxxxxxx"
+WHATSAPP_NUMBER="62812xxxxxxx"   # business number only here, in env (format 628xxxxxxxxxx)
+IP_HASH_SECRET="<long random string>"
 CRON_SECRET="<long random string>"
 
 # First admin (used by db:seed)
@@ -211,6 +216,11 @@ CLOUDINARY_CLOUD_NAME=""
 CLOUDINARY_API_KEY=""
 CLOUDINARY_API_SECRET=""
 CLOUDINARY_FOLDER="techrevive"
+
+# Contact form email (optional): Resend
+RESEND_API_KEY=""
+CONTACT_EMAIL_TO=""
+CONTACT_EMAIL_FROM=""
 
 # Bot protection (optional in dev)
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=""
@@ -241,15 +251,18 @@ the back-office.
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | Next.js lint |
-| `npm test` | Run all 142 tests |
+| `npm test` | Run all 171 tests |
 | `npm run db:migrate` / `db:deploy` | Create / apply migrations |
 | `npm run db:seed` / `db:seed:demo` | Seed base / demo data |
 | `npm run db:set-role` | Change a user's role from the CLI |
 
 ## Deployment
 
-Deploys to Vercel with Neon and Cloudinary. Step-by-step instructions, including
-environment variables and scheduled maintenance, are in [`docs/HOSTING.md`](docs/HOSTING.md)
+The demo runs on Vercel with Neon and Cloudinary. Production is planned for Hostinger with a
+fresh Neon database (see the status note at the top of [`docs/HOSTING.md`](docs/HOSTING.md)).
+After pulling a version that changes `prisma/schema.prisma` (for example the `Review` model),
+run `npx prisma generate` and apply the schema (`prisma db push` or `npm run db:migrate`).
+Step-by-step instructions, including environment variables and scheduled maintenance, are in [`docs/HOSTING.md`](docs/HOSTING.md)
 and [`docs/CRON.md`](docs/CRON.md).
 
 ## Documentation
@@ -270,6 +283,7 @@ and [`docs/CRON.md`](docs/CRON.md).
 - [ ] Stock reservation while an inquiry is open
 - [ ] Customer accounts and order history
 - [ ] Webhook notifications for order status changes
+- [ ] Move production hosting to Hostinger (own domain, separate admin subdomain)
 
 ## License
 

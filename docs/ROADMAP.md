@@ -5,6 +5,7 @@
 | Fitur | Status | Catatan penyimpangan dari rancangan |
 |---|---|---|
 | 1. Klaim garansi dan service | Selesai | Kode `CL-YYMMDD-XXXX`, 8 status (SUBMITTED, REVIEWING, APPROVED, IN_SERVICE, READY, RESOLVED, REJECTED, CANCELLED). Tanpa unggah foto publik (menghindari penyalahgunaan unggahan anonim); biaya service dibahas lewat WhatsApp. Garansi 30 hari dihitung dari `deliveredAt`. |
+| 3. Ulasan terverifikasi | Selesai | `Review` (satu per pesanan, `inquiryId` unik), status PENDING/APPROVED/REJECTED. Pembeli menulis dari halaman Lacak setelah DELIVERED; admin di `/admin/reviews` menyetujui, menolak (dengan alasan), mengedit, atau menghapus (izin `review.moderate`). Rata-rata dihitung langsung dengan `groupBy` (bukan cache), `aggregateRating` dipasang bila ada minimal 1 ulasan disetujui, nama disamarkan di server. |
 | 6. Penugasan dan catatan internal | Selesai | Catatan tim memakai `InquiryEvent` bertipe `note` (riwayat, tidak menimpa), bukan tabel baru. Izin `inquiry.assign` (ambil yang belum ditugaskan, lepas milik sendiri, catatan) dan `inquiry.assignOthers` (Owner/Developer menugaskan atau mengalihkan ke petugas lain). Penugasan terkunci setelah inquiry/klaim selesai. Follow-up dipisah ke kartu sendiri. Tidak ada notifikasi Telegram untuk penugasan. |
 | 9. Pencarian pintar | Selesai | `pg_trgm` + endpoint `/api/search/suggest` + urutan relevansi. Jika ekstensi belum aktif, otomatis memakai ILIKE. |
 | 10. Perbandingan produk | Sebagian | Perbandingan selesai (maks 4 produk, URL bisa dibagikan, noindex). Favorit belum dibuat. |
@@ -138,7 +139,7 @@ Sepenuhnya di sisi klien (localStorage dengan try/catch), tanpa tabel baru. Band
 | A | 1. Klaim garansi dan service | Menegakkan janji brand terkuat, memakai data order yang sudah ada |
 | A | 6. Penugasan dan catatan internal | Murah, langsung berguna saat tim bertambah |
 | B | 2. Notifikasi WhatsApp otomatis | Menghemat waktu admin, butuh akun penyedia |
-| B | 3. Ulasan terverifikasi | Membangun kepercayaan dan memperkuat SEO |
+| B | 3. Ulasan terverifikasi (selesai) | Membangun kepercayaan dan memperkuat SEO |
 | B | 4. Daftar tunggu stok | Menangkap permintaan yang selama ini hilang |
 | C | 8. Analitik sumber pelanggan | Berguna setelah ada lalu lintas |
 | C | 9. Pencarian pintar | Terasa setelah katalog besar |

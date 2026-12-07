@@ -1,5 +1,7 @@
 # Rencana hosting, domain, dan biaya TechRevive
 
+> **Status saat ini:** demo berjalan di Vercel Hobby (tidak boleh untuk penggunaan komersial). Rencana produksi: Hostinger paket Unlimited, `techrevive.id`, `admin.techrevive.id` (satu aplikasi, routing berdasarkan host), database Neon baru yang bersih, Resend di subdomain `send.techrevive.id`, dan mailbox Hostinger atau Zoho. Pembelian dan migrasi ditunda; Vercel dimatikan hanya setelah host baru terbukti. Bagian di bawah adalah panduan VPS/Docker yang lebih lama dan tetap valid sebagai alternatif.
+
 Angka di bawah adalah **perkiraan**; harga berubah, jadi cek halaman resmi penyedia saat membeli.
 
 ## Pilihan yang saya rekomendasikan (hemat + aman + bisa tumbuh)

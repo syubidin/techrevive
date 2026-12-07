@@ -93,11 +93,6 @@
     "ctaTitle": "Can't find what you need?",
     "ctaDesc": "Tell us your needs and budget. Our team will find a matching unit and prepare it for you.",
     "ctaButton": "Contact us",
-    "whyIcons": [
-      "badge-check",
-      "shield-check",
-      "message-circle"
-    ],
     "stepIcons": [
       "search",
       "message-circle",
@@ -193,11 +188,8 @@
     "next": "Next",
     "activeFilters": "Active filters",
     "clearAll": "Clear all",
-    "showResults": "Show results",
     "closeFilters": "Close filters",
     "sortLabel": "Sort by",
-    "searching": "Results for",
-    "filtersCount": "Filters ({n})",
     "sortRelevance": "Best match",
     "compareTip": "Tip: tap the compare icon on a product card to see 2 to 4 units side by side.",
     "legendTitle": "What the status means",
@@ -235,8 +227,6 @@
     "no": "No",
     "breadcrumbCatalog": "Catalog",
     "orderNow": "Order now",
-    "factsTitle": "Unit summary",
-    "gradeGuide": "What do grades mean?",
     "noWarrantyTitle": "Full 1-month warranty",
     "trustTitle": "Shop with confidence",
     "gallery": "Photo gallery",
@@ -273,9 +263,7 @@
     "C": "Grade C — visible cosmetic wear"
   },
   "cta": {
-    "checkAndOrder": "Order Now",
-    "sending": "Preparing WhatsApp…",
-    "copyMessage": "Copy message"
+    "sending": "Preparing WhatsApp…"
   },
   "form": {
     "name": "Name",
@@ -445,11 +433,9 @@
   },
   "common": {
     "whatsapp": "WhatsApp",
-    "chatWa": "Chat on WhatsApp",
     "back": "Back",
     "home": "Home",
     "viewAll": "View all",
-    "learnMore": "Learn more",
     "contactUs": "Contact us"
   },
   "availabilityShort": {
@@ -570,13 +556,8 @@
     "waButton": "Chat on WhatsApp",
     "waText": "Hi TechRevive, I have a question.",
     "phoneTitle": "Phone",
-    "hoursTitle": "Business hours",
-    "areaTitle": "Service area",
     "areaDesc": "Greater Jakarta (delivered by our team or by courier).",
-    "responseTitle": "Response time",
-    "responseDesc": "Within 15 minutes during business hours.",
     "socialTitle": "Social media",
-    "noSocial": "Coming soon.",
     "formTitle": "Send us an email",
     "formDesc": "Fill in this form and we will reply to your email.",
     "name": "Name",
@@ -730,7 +711,6 @@
     "copyCode": "Copy code",
     "copyLink": "Copy link",
     "copied": "Copied",
-    "saveHint": "Keep this code to track your order. We still ask for your WhatsApp number for security.",
     "codeLabel": "Order code",
     "newSearch": "Check another order",
     "prefillHint": "Code filled from the link. Enter your WhatsApp number.",
@@ -837,7 +817,6 @@
     "catalogDescription": "Catalog of quality laptops, smartphones and gadgets with honest A/B/C grading, full specs and transparent prices. Filter by category, brand, specs and budget.",
     "categoryTitle": "Quality {name}, New to Refurbished",
     "categoryDescription": "Quality {name} with honest grading, Check QC and a 1-month warranty. Transparent product info, easy ordering on WhatsApp, delivery across Jabodetabek.",
-    "ogAlt": "TechRevive: quality laptops, smartphones and gadgets",
     "orgDescription": "TechRevive is a direct supplier of quality laptops, smartphones and gadgets, from new to refurbished, with Check QC, a 1-month warranty and delivery across Greater Jakarta (Jabodetabek)."
   },
   "compare": {
@@ -884,7 +863,6 @@
     "skip": "Skip",
     "show": "Show matching units",
     "close": "Close",
-    "later": "Maybe later",
     "hint": "Your answers are not stored on our server and you can change them anytime.",
     "q": {
       "purpose": "What will you use it for?",

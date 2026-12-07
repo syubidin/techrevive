@@ -93,11 +93,6 @@
     "ctaTitle": "Belum menemukan yang dicari?",
     "ctaDesc": "Sebutkan kebutuhan dan anggaran Anda. Tim kami carikan unit yang cocok dan siapkan untuk Anda.",
     "ctaButton": "Hubungi kami",
-    "whyIcons": [
-      "badge-check",
-      "shield-check",
-      "message-circle"
-    ],
     "stepIcons": [
       "search",
       "message-circle",
@@ -193,11 +188,8 @@
     "next": "Berikutnya",
     "activeFilters": "Filter aktif",
     "clearAll": "Hapus semua",
-    "showResults": "Tampilkan hasil",
     "closeFilters": "Tutup filter",
     "sortLabel": "Urutkan",
-    "searching": "Hasil untuk",
-    "filtersCount": "Filter ({n})",
     "sortRelevance": "Paling cocok",
     "compareTip": "Tips: tekan ikon bandingkan di kartu produk untuk melihat 2 sampai 4 unit berdampingan.",
     "legendTitle": "Arti status",
@@ -235,8 +227,6 @@
     "no": "Tidak",
     "breadcrumbCatalog": "Katalog",
     "orderNow": "Pesan sekarang",
-    "factsTitle": "Ringkasan unit",
-    "gradeGuide": "Apa arti grade?",
     "noWarrantyTitle": "Garansi 1 bulan penuh",
     "trustTitle": "Belanja dengan tenang",
     "gallery": "Galeri foto",
@@ -273,9 +263,7 @@
     "C": "Grade C — ada cacat fisik"
   },
   "cta": {
-    "checkAndOrder": "Pesan Sekarang",
-    "sending": "Menyiapkan WhatsApp…",
-    "copyMessage": "Salin pesan"
+    "sending": "Menyiapkan WhatsApp…"
   },
   "form": {
     "name": "Nama",
@@ -445,11 +433,9 @@
   },
   "common": {
     "whatsapp": "WhatsApp",
-    "chatWa": "Chat WhatsApp",
     "back": "Kembali",
     "home": "Beranda",
     "viewAll": "Lihat semua",
-    "learnMore": "Selengkapnya",
     "contactUs": "Hubungi kami"
   },
   "availabilityShort": {
@@ -570,13 +556,8 @@
     "waButton": "Chat via WhatsApp",
     "waText": "Halo TechRevive, saya ingin bertanya.",
     "phoneTitle": "Telepon",
-    "hoursTitle": "Jam layanan",
-    "areaTitle": "Area layanan",
     "areaDesc": "Jabodetabek (diantar tim kami atau lewat kurir).",
-    "responseTitle": "Waktu respons",
-    "responseDesc": "Maksimal 15 menit di jam kerja.",
     "socialTitle": "Sosial media",
-    "noSocial": "Segera hadir.",
     "formTitle": "Kirim pesan lewat email",
     "formDesc": "Isi formulir ini dan kami balas ke email Anda.",
     "name": "Nama",
@@ -730,7 +711,6 @@
     "copyCode": "Salin kode",
     "copyLink": "Salin tautan",
     "copied": "Tersalin",
-    "saveHint": "Simpan kode ini untuk melacak pesanan. Nomor WhatsApp tetap diminta demi keamanan.",
     "codeLabel": "Kode pesanan",
     "newSearch": "Cek pesanan lain",
     "prefillHint": "Kode terisi dari tautan. Masukkan nomor WhatsApp Anda.",
@@ -837,7 +817,6 @@
     "catalogDescription": "Katalog laptop, smartphone, dan gadget berkualitas dengan grade jujur A/B/C, spesifikasi lengkap, dan harga transparan. Filter berdasarkan kategori, merk, spesifikasi, dan budget.",
     "categoryTitle": "{name} Berkualitas, Baru hingga Refurbished",
     "categoryDescription": "Pilihan {name} berkualitas dengan grade jujur, lolos Check QC, dan garansi 1 bulan. Info produk transparan, pesan praktis via WhatsApp, diantar Jabodetabek.",
-    "ogAlt": "TechRevive: laptop, smartphone, dan gadget berkualitas",
     "orgDescription": "TechRevive adalah supplier langsung laptop, smartphone, dan gadget berkualitas, baru hingga refurbished, dengan Check QC, garansi 1 bulan, dan pengantaran Jabodetabek."
   },
   "compare": {
@@ -884,7 +863,6 @@
     "skip": "Lewati",
     "show": "Lihat unit yang cocok",
     "close": "Tutup",
-    "later": "Nanti saja",
     "hint": "Jawaban tidak disimpan di server dan bisa diubah kapan saja.",
     "q": {
       "purpose": "Untuk apa perangkatnya?",
